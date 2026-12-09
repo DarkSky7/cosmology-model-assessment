@@ -37,21 +37,35 @@ Two things this stage bought, both worth more than the code:
 
 **Spent: ≈$0.20** (measured, this session).
 
-## Stage 1b — data ingest + null test  ▶ next
+## Stage 1b — data ingest + null test  ▶ next  (revised down: reuse, don't reinvent)
 
-Ingest, with full citations in the code:
-- SNe Ia: a **binned** Hubble diagram (stat + systematics covariance) — binned first,
-  because the unbinned Pantheon+ release is ~2 GB and buys nothing for a screening test.
-- BAO: DESI DR2 measurements of D_M/r_d, D_H/r_d, D_V/r_d.
-- CMB: **compressed** shift parameters (R, ℓ_A, ω_b, ω_c) rather than the full Planck
-  TT,TE,EE likelihood — 10x cheaper and adequate for a verdict.
-- H(z): cosmic-chronometer compilation.
-- fσ8: only if the model's perturbation sector is specified (usually it is not — Stage 3).
+Mike's instruction — maximise use of existing public resources — changes this stage a
+lot, and for the better. Verified 2026-12-08 against the Cobaya docs:
 
-Then: χ² over (Ω_m, c) or (Ω_m, w), and the report gives **Δχ², ΔAIC, ΔBIC, and the
-decisive number: is c distinguishable from its Λ-like value at all?**
+| need | existing implementation | licence |
+|---|---|---|
+| SNe Ia | `sn.pantheonplusshoes`, `sn.desy5`, `sn.jla` (Cobaya likelihoods, incl. systematics) | LGPL |
+| BAO | `bao.desi_dr2` (plus DESI DR1/DR2 variants) | LGPL |
+| CMB | `planck_2018_*` likelihoods, or compressed shift parameters | LGPL |
+| sampling / evidence | Cobaya samplers: MCMC, `dynesty`, `polychord` | LGPL |
+| theory | CAMB (tabulated `w(a)` via `use_tabulated_w`) or CLASS (custom fluid modules) | LGPL |
+| plots / tables | `getdist` | LGPL |
 
-Effort: **1.5–2.5 days**. Turns: 3–5. **Projected: $0.6–1.2 off-peak.**
+**Consequence: essentially no data ingest has to be written.** The prior plan (hand-rolled
+Pantheon+ parsing, BAO covariance assembly, compressed-CMB ingest, ~1.5–2.5 days) mostly
+disappears. What remains uniquely ours is the part no package provides: mapping an
+entropic model to a tabulated `H(z)`, the comparison logic, and the refusal rules.
+
+Revised Stage 1b: wire those likelihoods to our `Theory` hook, run a **ΛCDM and a
+w0waCDM fit as the control**, and report Δχ² / ΔAIC / ΔBIC plus whether the model's extra
+parameter is distinguishable from its ΛCDM value at all.
+
+Effort: **0.5–1 day** (was 1.5–2.5). Turns: 2–3. **Projected: $0.3–0.6 off-peak.**
+
+Practical note for this box: `pip` is absent but `uv` is present, so the environment is
+`uv venv` + `uv pip install cobaya camb getdist` — the LGPL dependencies stay external,
+imported as libraries; our MIT code is never linked into them and any modification we make
+to them must be published (we plan none).
 
 Risk: dataset licensing/citation hygiene, and the temptation to cherry-pick a sample
 combination — the DESI evolving-DE significance itself swings 2.8σ→4.2σ purely by
@@ -92,11 +106,16 @@ Turns: 4–8. **Projected: $0.8–2.0** tokens, plus local compute (electricity,
 |---|---|---|---|---|
 | 0 estimate | done | — | 0.01 | 0.009 |
 | 1a model layer | done | 0.5 d | 0.15 | 0.20 |
-| 1b ingest + null test | next | 1.5–2.5 d | 0.6–1.2 | — |
+| 1b likelihoods + null test | next | 0.5–1 d | 0.3–0.6 | — |
 | 2 validation | — | 1–2 d | 0.4–0.9 | — |
 | 3 refusal logic | — | 0.5–1 d | 0.2–0.5 | — |
 | 4 full inference (opt) | — | 4–8 d | 0.8–2.0 | — |
-| **narrow slice (0–3)** | | **3.5–6 d** | **$1.2–2.8** | **$0.21 so far** |
+| **narrow slice (0–3)** | | **2.5–4 d** | **$0.9–2.2** | **$0.21 so far** |
+
+Reuse moved the total down, not up: the first estimate assumed we would write data ingest
+and a sampler wrapper by hand. Cobaya plus CAMB/CLASS already provide both under LGPL, so
+those days are gone. Stage 4 is the only place the old cost survives — not because of code
+but because of CPU hours.
 
 The honest headline: **the tokens are not the cost.** The whole narrow slice is a few
 dollars of inference; the real budgets are your attention for validation and, at Stage 4,
