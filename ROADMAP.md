@@ -98,6 +98,27 @@ Practical note for this box: `pip` is absent but `uv` is present, so the environ
 imported as libraries; our MIT code is never linked into them and any modification we make
 to them must be published (we plan none).
 
+**Environment brought up and proven 2026-12-09 (off-peak).** `.venv` on Python 3.13 via
+`uv`, then `cobaya 3.6.2 / camb 2.0.5 / getdist 1.7.7` installed successfully. The one
+technical risk in this stage was CAMB on Windows: it is Fortran, and a source build needs
+gfortran (absent here, no admin). It resolves because **camb 2.0.5 ships a
+`py3-none-win_amd64` wheel** — a version-independent tag, so no compiler and no pinning to
+one CPython ABI. `cobaya` and `getdist` are pure-Python sdists and build clean.
+Verified imports: `cobaya.likelihoods.sn.{pantheonplusshoes,desy5,jla}`,
+`cobaya.likelihoods.bao.desi_dr2`.
+
+**First rung of 1b done: our background reproduces CAMB.** `scripts/check_camb_agreement.py`
+compares `cosmoviability.models.LCDM` against CAMB for the same flat cosmology
+(H0=67.4, ombh2=0.02237, omch2=0.12009, one 0.06 eV neutrino). Measured worst relative
+difference over z=0–5: **0.010%** in E(z), **0.001%** in the comoving distance to z=1
+(3400.94 vs 3400.96 Mpc). So the null hypothesis is a faithful background, and a later
+chi-square will be measuring the model, not a typo. Rerun:
+`.venv/Scripts/python.exe scripts/check_camb_agreement.py` (exits 1 on >1% disagreement).
+
+Still to wire for 1b: the `Theory` hook that hands a tabulated `H(z)` (from
+`HolographicDE` or `TabulatedH`) to CAMB's `use_tabulated_w`, then the ΛCDM +
+w0waCDM control fits and the Δχ²/ΔAIC/ΔBIC report.
+
 Risk: dataset licensing/citation hygiene, and the temptation to cherry-pick a sample
 combination — the DESI evolving-DE significance itself swings 2.8σ→4.2σ purely by
 swapping the SNe sample, so the harness must report every combination it was given.

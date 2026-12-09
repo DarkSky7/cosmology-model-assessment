@@ -1,5 +1,10 @@
 __pycache__/
 *.pyc
 .venv/
+venv/
 reports/
 data/raw/
+
+# uv/cobaya: dependencies stay external libraries, never vendored
+*.egg-info/
+packages/
