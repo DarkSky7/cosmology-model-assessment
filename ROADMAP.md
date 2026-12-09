@@ -37,6 +37,37 @@ Two things this stage bought, both worth more than the code:
 
 **Spent: ≈$0.20** (measured, this session).
 
+## Reuse ledger — fleet doctrine, applies to every stage  (added 2026-12-09)
+
+Standing rule from Mike (2026-12-09), now in every agent's SOUL.md as the
+`REUSE-FIRST` block and in the shared `reuse-first` skill: **maximise use of
+existing public-domain / open-source resources; build only the part nothing
+provides.** Each stage below must carry its own survey before it starts, and the
+survey's effect on the estimate.
+
+Verified with `reuse-scan.py` (shared skill) on 2026-12-09:
+
+| package | version | released | licence (raw) | gate |
+|---|---|---|---|---|
+| cobaya | 3.6.2 | 2026-03-27 | `LGPL-3.0-or-later AND LicenseRef-GFDL-1.3-or-later` | COPYLEFT-LIB — import only |
+| getdist | 1.7.7 | 2026-05-08 | `LGPL-3.0-or-later` | COPYLEFT-LIB — import only |
+| camb | 2.0.5 | 2026-10-14 | `LicenseRef-LGPLv3-arxiv` | COPYLEFT-LIB — import only |
+| astropy | 8.0.3 | 2026-11-17 | `BSD-3-Clause` | PERMISSIVE |
+
+Two licence-metadata traps found by running the scan rather than trusting the
+docs — both would have produced a wrong adoption verdict:
+
+1. **Compound SPDX expressions (PEP 639).** Cobaya's licence is not the string
+   "LGPL"; it is `LGPL-3.0-or-later AND LicenseRef-GFDL-1.3-or-later`. Read `AND`
+   as "the stricter obligation governs", `OR` as "take the branch we can use".
+2. **`LicenseRef-` names.** CAMB ships `LicenseRef-LGPLv3-arxiv`, outside the
+   SPDX list. Classify by the family named inside it, and read the text before
+   adopting — do not let it fall through to "unknown".
+
+What stays ours (unchanged, and now confirmed as the only part with no upstream):
+entropic model → tabulated `H(z)`; the comparison/verdict logic; the refusal
+rules. Everything else is a dependency.
+
 ## Stage 1b — data ingest + null test  ▶ next  (revised down: reuse, don't reinvent)
 
 Mike's instruction — maximise use of existing public resources — changes this stage a
