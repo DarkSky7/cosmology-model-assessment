@@ -20,7 +20,7 @@ Run everything with the project venv:
 |---|---|---|---|
 | L0 | is the theory bridge faithful? | `verify_theory.py` (5 checks) | yes — identity against CAMB, convergence with grid refinement |
 | L1 | is the estimator unbiased and correctly normalised? | `verify_fitkit.py` (L1, L1b, L2, L3) | yes — bias bounds, χ²/dof, Δχ² calibration |
-| L2 | is the *data* plumbing right? | fixed-cosmology χ² vs Cobaya's own value | **not yet built** |
+| L2 | is the *data* plumbing right? | `check_likelihood_plumbing.py` | yes — point counts, per-point D_A/H vs Cobaya, Δχ² |
 | L3 | does it reproduce someone else's published fit? | Stage 2 | yes — published value ± published error |
 | L4 | what is the false-positive rate on the real data? | mocks drawn from the real data's noise | yes — quantified rate |
 | L5 | does the report refuse to over-claim? | negative test on the reporter | yes — a fixture that *must* be refused |
@@ -65,21 +65,37 @@ cosmology, fitted back with M marginalised analytically:
   BAO measurement → χ² **4251 vs 0**. AIC/BIC match hand arithmetic, and equal χ² with a
   free extra parameter is penalised (ΔAIC +4, ΔBIC +7).
 
-## L2 — real-likelihood plumbing (NOT YET BUILT — the next thing to verify)
+## L2 — real-likelihood plumbing (DONE, 2026-12-10)
 
-The synthetic levels prove the arithmetic; they cannot prove that Cobaya is being handed
-the right quantities. The planned check is a **cross-instrument comparison on a fixed
-cosmology**: evaluate `sn.pantheonplushoes` and `bao.desi_dr2` at a *fixed* parameter set
-through (a) Cobaya's own CAMB theory and (b) our `theory.py` background, and require the
-identical χ². Two independent routes to one number; disagreement names the broken route.
+`scripts/check_likelihood_plumbing.py`, on the real likelihoods (data in `DESI/`):
 
-Also required here, because they are silent when wrong:
-- print the likelihood versions, the data file paths and the number of data points used —
-  a likelihood that quietly failed to load returns a real number for zero data;
-- assert the data point count matches the published one (Pantheon+ 1701 light curves,
-  DESI DR2 13 measurements) rather than trusting the config;
-- assert `r_drag` is read in Mpc, not Mpc/h, by comparing against the same value from
-  Cobaya's CAMB theory.
+- **Counts.** Pantheon+SH0ES: **1657** points in use out of **1701** published — the SH0ES
+  variant masks to `zcmb > 0.01 | is_calibrator`. Both numbers are asserted, so a mask
+  change cannot pass as a data change. DESI DR2: **13** of 13.
+- **Finite χ² at a fixed cosmology.** SNe **1494.964**, BAO **28.907** (C1) and
+  **1478.803 / 33.363** (C2).
+- **Point-by-point agreement with Cobaya's own CAMB theory.** SNe D_A over all 1657
+  redshifts: worst relative difference **4.4e-16**. BAO D_A **1.7e-15**, H(z) **0.0** over
+  the 7 redshifts.
+- **Δχ² between two cosmologies: −16.161436 both ways**, relative agreement **5.6e-14**.
+  A difference, not an absolute value, because a likelihood may carry cosmology-independent
+  normalisation constants — and because `χ²_SN` here *is* the quadratic form
+  `d C⁻¹ d` (measured: A = 1494.9641 = −2 log p exactly).
+
+Two traps caught while building it, both of which would have been reported as a
+disagreement between pipelines:
+
+1. **The provider kept the previous cosmology.** Cobaya accumulates results inside the
+   theory object, so comparing our background against `likes` from the *same* model while
+   varying the cosmology tests the provider, not the pipeline. It reported a **3.7%**
+   "disagreement" at C2 that was entirely this. Each cosmology now gets its own likelihood
+   collection. (Two cosmologies were what exposed it; a single-cosmology test passes
+   silently.)
+2. **`model.likelihood` iterates names, not objects.** The first version called
+   `.get_name()` on a `str`.
+
+`get_size()` returns `None` on these likelihoods, so counts are read from the data arrays
+(`len(zcmb)`) rather than trusted from an accessor that answers nothing.
 
 ## L3 — reproduce a published result (Stage 2, the real gate)
 

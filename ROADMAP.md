@@ -140,11 +140,16 @@ The directory is git-ignored — third-party data keeps its own licence and cita
 The full verification ladder (what each level can and cannot catch, and the three checks
 that failed on their first run) is `docs/VERIFICATION.md`.
 
-Remaining for 1b: **L2 real-likelihood plumbing** — evaluate `sn.pantheonplusshoes` and
-`bao.desi_dr2` at a fixed cosmology through both Cobaya's own CAMB theory and our
-`theory.py` and require the identical χ² (two independent routes to one number), assert the
-data counts (Pantheon+ 1701, DESI DR2 13) and that `r_drag` is read in Mpc — then the
-ΛCDM + w0waCDM control fits and the Δχ²/ΔAIC/ΔBIC report.
+Remaining for 1b: the **ΛCDM + w0waCDM control fits** on Pantheon+SH0ES + DESI DR2 and the
+Δχ²/ΔAIC/ΔBIC report, plus the same fit for HolographicDE through the tabulated-w bridge.
+
+**L2 real-likelihood plumbing verified 2026-12-10** (data in `DESI/`, git-ignored):
+`scripts/check_likelihood_plumbing.py` asserts the point counts (Pantheon+SH0ES **1657** in
+use of 1701 published after the `zcmb>0.01 | calibrator` mask; DESI DR2 **13** of 13),
+reproduces Cobaya's own distances **point by point** (SNe D_A over all 1657 redshifts:
+worst relative difference **4.4e-16**; BAO D_A 1.7e-15, H(z) 0.0), and matches Δχ² between
+two cosmologies to **5.6e-14**. Reference values at H0=67.4/ombh2=0.02237/omch2=0.12009:
+SNe χ² **1494.964**, BAO χ² **28.907**.
 
 Risk: dataset licensing/citation hygiene, and the temptation to cherry-pick a sample
 combination — the DESI evolving-DE significance itself swings 2.8σ→4.2σ purely by
