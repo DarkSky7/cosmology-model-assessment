@@ -1,0 +1,128 @@
+# How we will know this works
+
+The failure mode of scientific code is not an exception — it is a plausible number. Every
+check below exists because it *can* come back the wrong way; a check that cannot fail is a
+demonstration, not a measurement. Each level below states what it catches, what it cannot
+catch, and the measured result as of the date shown.
+
+Run everything with the project venv:
+
+```
+.venv/Scripts/python.exe scripts/verify_theory.py
+.venv/Scripts/python.exe scripts/verify_fitkit.py
+.venv/Scripts/python.exe scripts/check_camb_agreement.py
+.venv/Scripts/python.exe tests/test_models.py
+```
+
+## The ladder
+
+| level | question | instrument | can it fail? |
+|---|---|---|---|
+| L0 | is the theory bridge faithful? | `verify_theory.py` (5 checks) | yes — identity against CAMB, convergence with grid refinement |
+| L1 | is the estimator unbiased and correctly normalised? | `verify_fitkit.py` (L1, L1b, L2, L3) | yes — bias bounds, χ²/dof, Δχ² calibration |
+| L2 | is the *data* plumbing right? | fixed-cosmology χ² vs Cobaya's own value | **not yet built** |
+| L3 | does it reproduce someone else's published fit? | Stage 2 | yes — published value ± published error |
+| L4 | what is the false-positive rate on the real data? | mocks drawn from the real data's noise | yes — quantified rate |
+| L5 | does the report refuse to over-claim? | negative test on the reporter | yes — a fixture that *must* be refused |
+
+## L0 — theory bridge (DONE, 2026-12-10)
+
+`cosmoviability/theory.py` expresses a model as w(a) and hands it to CAMB via
+`use_tabulated_w`, so the model and the controls run through one code path and differ only
+in the w(a) table. Five checks in `scripts/verify_theory.py`:
+
+- **V1 identity.** A model whose w(a) is exactly −1, routed through the bridge, must
+  reproduce CAMB's own ΛCDM. Measured: E(z) **0.00e+00**, D_C **< 1e-6 Mpc**, r_drag
+  **5.8e-16** relative. This is the strongest check available: the correct answer is
+  produced independently inside CAMB.
+- **V2 convergence.** For HolographicDE (c=2), refining the w(a) table must shrink the
+  error against a fine reference: **3.5e-3 → 4.0e-4 → 4.5e-5 → 5.3e-6 → 6.0e-7** for
+  n = 8…128. A table sampled in z instead of a would look acceptable at one resolution and
+  never converge; this check would catch it.
+- **V3 sensitivity.** H0 +1% must move D_C(z=1) by **0.632%** — i.e. the harness is
+  measuring, not returning zero.
+- **V4 refusal.** Descending a, two samples, a > 1, and mismatched lengths all raise.
+  No extrapolation, because an interpolated tail manufactures agreement with data the
+  model never addressed.
+- **V5 no double-count.** The model's Ω_m is overridden by the CAMB densities (to 1e-12)
+  while its own free knob (`c`) is preserved, and Ω_m + Ω_DE0 + Ω_r = 1 to 1e-15. Without
+  this a model carrying its own default Ω_m silently outvotes the sampled ombh2/omch2.
+
+## L1 — estimator (DONE, 2026-12-10)
+
+`scripts/verify_fitkit.py`, synthetic SNe (800 points, σ = 0.12 mag) generated from a known
+cosmology, fitted back with M marginalised analytically:
+
+- **L1 recovery.** Ω_m bias **−0.0046**, mean χ²/dof **0.991**.
+- **L1b degeneracy (a measured fact, not an assumption).** Shifting H0 by 5% and
+  re-optimising Ω_m costs Δχ² = **0.00**. SNe alone *cannot* see H0 — M absorbs it. Any H0
+  statement therefore needs BAO or CMB, and the report must never quote an H0 from SNe.
+- **L2 calibration.** Fitting one extra parameter (constant w) to true-ΛCDM mocks over 40
+  realisations: mean Δχ² = **0.786** (χ²₁ has mean 1) and **0 of 40** exceed 3.84 (expect
+  ~2). A harness that always answers "no evidence" returns mean 0 and fails this; one that
+  double-counts the data returns ~2 and fails it the other way.
+- **L3 controls.** Ω_m +20% → Δχ² **+47**; w = −0.8 → Δχ² **+48**; a Mpc→Mpc/h slip in a
+  BAO measurement → χ² **4251 vs 0**. AIC/BIC match hand arithmetic, and equal χ² with a
+  free extra parameter is penalised (ΔAIC +4, ΔBIC +7).
+
+## L2 — real-likelihood plumbing (NOT YET BUILT — the next thing to verify)
+
+The synthetic levels prove the arithmetic; they cannot prove that Cobaya is being handed
+the right quantities. The planned check is a **cross-instrument comparison on a fixed
+cosmology**: evaluate `sn.pantheonplushoes` and `bao.desi_dr2` at a *fixed* parameter set
+through (a) Cobaya's own CAMB theory and (b) our `theory.py` background, and require the
+identical χ². Two independent routes to one number; disagreement names the broken route.
+
+Also required here, because they are silent when wrong:
+- print the likelihood versions, the data file paths and the number of data points used —
+  a likelihood that quietly failed to load returns a real number for zero data;
+- assert the data point count matches the published one (Pantheon+ 1701 light curves,
+  DESI DR2 13 measurements) rather than trusting the config;
+- assert `r_drag` is read in Mpc, not Mpc/h, by comparing against the same value from
+  Cobaya's CAMB theory.
+
+## L3 — reproduce a published result (Stage 2, the real gate)
+
+No new features until this passes. ΛCDM to SNe+BAO must land within the published errors
+of a published analysis, and a w0waCDM contour must sit inside a published one. A fit that
+misses by many sigma is a bug in the wiring, not a discovery — the burden of proof runs
+the other way.
+
+## L4 — false-positive rate on the real data
+
+The L2 calibration test runs on synthetic noise. The version that decides whether a result
+is believable re-runs it on **mocks drawn from the real data's own noise and selection**
+(SNe redshifts, BAO points and covariances), giving the false-positive rate for the actual
+dataset and sample combination. This is what turns "Δχ² = 9" into "Δχ² = 9 against a
+distribution whose 95th percentile is 3.8".
+
+## L5 — the refusal layer
+
+The report is a measurement too, and it must be tested for the failure it is there to
+prevent. Fixtures that *must* be refused: a sample combination whose Δχ² disagrees with
+another combination by more than the quoted error (the DESI evolving-DE significance swings
+2.8σ → 4.2σ purely by swapping the SNe sample), a run with no convergence diagnostics, and
+a run that would emit a single scalar "verdict". A reporter that never refuses has not been
+tested.
+
+## Three of these checks failed on their first run — the failures are the point
+
+Recorded because each one would have made the suite look green while measuring nothing:
+
+1. **A zero denominator reported a catastrophe.** The identity test compared D_C(z=0) —
+   exactly 0 — relatively, giving `inf`. Fixed by comparing distances in Mpc absolutely.
+2. **The mock generator and the fitter shared the same broken table.** The synthetic
+   redshift grid was built as `logspace(-4, …) − 1`, which starts at z = −0.9999 and is
+   not ascending; `np.interp` silently returned garbage. Recovery still passed, because
+   both sides used it. Fixed with an explicit ascending-grid assertion — the lesson is that
+   a self-consistent round trip proves nothing about correctness.
+3. **The thresholds were ratios to a noise floor.** The negative controls demanded
+   χ² > 10 × χ²_min, i.e. 8450 against a floor of 845, and "failed" while rejecting the
+   wrong cosmology at 7σ. χ²_min ≈ dof is irreducible noise; the instrument is Δχ².
+
+## What a pass does not mean
+
+These checks say the machinery is faithful, unbiased and calibrated. They say nothing about
+whether the *data* are the right data, whether the covariance is the published one, or
+whether the model is interesting. Those are Stage 2/3 questions, and the honest report has
+to keep them separate from a χ².

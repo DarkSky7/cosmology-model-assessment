@@ -59,6 +59,11 @@ class Model:
 
     name = "model"
     params = {}
+    #: constructor arguments that are this model's OWN physics, as opposed to the
+    #: cosmological densities (Omega_m/Omega_r) that a Boltzmann code must dictate.
+    #: `theory.rebuild_with_densities` uses this so a model can never double-count
+    #: the matter density.
+    free_knobs = ()
 
     def E(self, z):                      # noqa: N802 - physics notation
         raise NotImplementedError
@@ -120,6 +125,7 @@ class HolographicDE(Model):
     """
 
     name = "HolographicDE"
+    free_knobs = ("c",)
 
     def __init__(self, Omega_m=0.315, c=1.0, Omega_r=9.2e-5, a_min=1e-3, steps=4000):
         if c <= 0:

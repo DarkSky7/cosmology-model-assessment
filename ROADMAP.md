@@ -115,9 +115,36 @@ difference over z=0–5: **0.010%** in E(z), **0.001%** in the comoving distance
 chi-square will be measuring the model, not a typo. Rerun:
 `.venv/Scripts/python.exe scripts/check_camb_agreement.py` (exits 1 on >1% disagreement).
 
-Still to wire for 1b: the `Theory` hook that hands a tabulated `H(z)` (from
-`HolographicDE` or `TabulatedH`) to CAMB's `use_tabulated_w`, then the ΛCDM +
-w0waCDM control fits and the Δχ²/ΔAIC/ΔBIC report.
+**Theory bridge built and verified 2026-12-10.** `cosmoviability/theory.py` expresses a
+model as w(a) and hands it to CAMB via `use_tabulated_w`, so the model and the controls run
+through one code path and differ only in the w(a) table — a Δχ² can then never be a
+difference of integrators. Ω_m is never a free model parameter: it is derived from
+`ombh2/omch2` so a model cannot double-count the matter density. `w0waCDM` is available
+natively as the second control.
+
+Verified by `scripts/verify_theory.py` (5 checks, all pass): identity against native CAMB
+with w = −1 — E(z) exactly equal, D_C within 1e-6 Mpc, r_drag to 6e-16; convergence with
+grid refinement (3.5e-3 → 6.0e-7 for n = 8…128 on HolographicDE c=2); a 1% H0 change moving
+D_C by 0.63%; malformed tables refused; densities provably taken from CAMB.
+
+**Estimator verified 2026-12-10.** `cosmoviability/fitkit.py` (χ², analytic M
+marginalisation, AIC/BIC) and `scripts/verify_fitkit.py`: injection-recovery gives Ω_m bias
+−0.0046 at χ²/dof 0.991; a 5% H0 shift costs Δχ² = 0.00, which *measures* the SNe-only
+H0–M degeneracy instead of assuming it; and fitting one extra parameter to 40 true-ΛCDM
+mocks gives mean Δχ² 0.786 with 0 of 40 above 3.84, so the statistic is calibrated rather
+than permanently silent.
+
+**Data location decided:** Cobaya's `packages_path` is `DESI/` beside the repo on `F:`.
+The directory is git-ignored — third-party data keeps its own licence and citation.
+
+The full verification ladder (what each level can and cannot catch, and the three checks
+that failed on their first run) is `docs/VERIFICATION.md`.
+
+Remaining for 1b: **L2 real-likelihood plumbing** — evaluate `sn.pantheonplusshoes` and
+`bao.desi_dr2` at a fixed cosmology through both Cobaya's own CAMB theory and our
+`theory.py` and require the identical χ² (two independent routes to one number), assert the
+data counts (Pantheon+ 1701, DESI DR2 13) and that `r_drag` is read in Mpc — then the
+ΛCDM + w0waCDM control fits and the Δχ²/ΔAIC/ΔBIC report.
 
 Risk: dataset licensing/citation hygiene, and the temptation to cherry-pick a sample
 combination — the DESI evolving-DE significance itself swings 2.8σ→4.2σ purely by

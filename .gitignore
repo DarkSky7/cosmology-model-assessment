@@ -8,3 +8,6 @@ data/raw/
 # uv/cobaya: dependencies stay external libraries, never vendored
 *.egg-info/
 packages/
+
+# Cobaya packages_path: third-party likelihood data, downloaded, never committed
+DESI/
