@@ -68,7 +68,7 @@ What stays ours (unchanged, and now confirmed as the only part with no upstream)
 entropic model → tabulated `H(z)`; the comparison/verdict logic; the refusal
 rules. Everything else is a dependency.
 
-## Stage 1b — data ingest + null test  ▶ next  (revised down: reuse, don't reinvent)
+## Stage 1b — data ingest + null test  ✅ done 2026-12-11  (revised down: reuse, don't reinvent)
 
 Mike's instruction — maximise use of existing public resources — changes this stage a
 lot, and for the better. Verified 2026-12-08 against the Cobaya docs:
@@ -155,11 +155,71 @@ Risk: dataset licensing/citation hygiene, and the temptation to cherry-pick a sa
 combination — the DESI evolving-DE significance itself swings 2.8σ→4.2σ purely by
 swapping the SNe sample, so the harness must report every combination it was given.
 
+## Stage 1b close-out — control fits on real data (2026-12-11)
+
+`scripts/run_fit.py` — ΛCDM and w0waCDM through the real Pantheon+ / DESI DR2
+likelihoods, three dataset combinations, **26 self-checks, all pass**;
+`reports/control_fits.{md,json}`. 72 s wall for six fits.
+
+**The two published anchors — this is the L3 gate in miniature:**
+
+- BAO-only flat ΛCDM: **Ω_m = 0.2958** vs published **0.2975 ± 0.0086**
+  (DESI DR2 Results II, arXiv:2503.14738 Eq. 17) → **−0.19σ**. Reproduces someone
+  else's fit within its error.
+- BAO-only w0waCDM: **w0 = −0.180**, inside the published interval
+  [−0.65, −0.13] (Eq. 23). Weaker anchor: their number is a marginalised posterior
+  on a flat banana, ours is a best-fit point on the same banana.
+
+**Δχ² of w0waCDM vs ΛCDM, same dataset (the only comparison a nested model is
+entitled to):**
+
+- Pantheon+ + BAO: Δχ² **−4.90**, ΔAIC −0.90, **ΔBIC +9.86** → no model-selection
+  preference once 2 extra parameters are paid for.
+- Pantheon+SH0ES + BAO: Δχ² **−13.68**, ΔAIC −9.68, **ΔBIC +1.16**.
+- The SNe sample alone moves the preference by a factor ~3 — the fleet's C5 rule
+  (report every combination, never the best) reproduced from our own harness.
+
+**Three lessons that cost a run each, recorded so they are not re-learned:**
+
+1. **Never hand a background-only dataset a parameter it cannot see.** ω_b h² was
+   freed; the minimiser pinned it to the prior bound (0.028) in *every* fit and used
+   it to reconcile H0 = 73.4 with BAO (BAO χ² came out 11 for 13 points — over-fit
+   by an unphysical direction). Now fixed at 0.02237 and labelled ASSUMED.
+2. **A Δχ² = 1 test must be run along covariance *eigenvectors*, not one parameter
+   at a time.** The Hessian gives the marginalised covariance; moving a single
+   parameter with the others held fixed is the *conditional* direction, and for
+   correlated parameters the two differ by 1/(1−ρ²). The first version "failed" at
+   Δχ² = 18 while being correct.
+3. **χ²/dof has no textbook value.** Its spread is √(2/dof): at dof = 9, 0.62 is
+   within 1σ; for Pantheon+ the reference point in
+   `check_likelihood_plumbing.py` gives 1494.964/1657 = **0.902 before any
+   fitting**, so χ²/dof < 1 is a property of that covariance, not a failed fit.
+
+**New refusal, discovered by the tool itself:** a parameter whose 1σ step exits the
+prior box, or whose principal axis is non-quadratic, is **not quoted as a
+measurement** — it is reported as bounded or unmeasured. This is why DESI publishes
+`wa < −1.34` rather than an error bar for BAO alone; our harness now reaches that
+conclusion on its own (BAO-only w0waCDM flags 2 parameters this way, and
+Pantheon+SH0ES w0waCDM flags wa).
+
+**Stage 3 is now specified:** `docs/CRITERIA.md` — pre-registered criteria C1–C9,
+the SOLVED/SIDESTEPPED/ASSUMED/UNMENTIONED/FAILED ledger (adopted with attribution
+from Loader–Oppenheim–Osborne, CC-BY-4.0), the arXiv/data-version discipline, and
+the machine-readable `criteria.json` schema. `run_fit.py` already emits that ledger.
+
 ## Stage 2 — validation against published results
+
 
 The harness is worthless until it reproduces someone else's numbers: ΛCDM fit to the
 SNe-only Hubble diagram, and a w0waCDM contour that matches a published analysis within
 its stated errors. No new features until this passes.
+
+**Partly satisfied 2026-12-11** — the BAO-only anchors in the 1b close-out reproduce two
+published numbers (Ω_m at −0.19σ; w0 inside the published interval). What remains is the
+*contour* comparison, and it needs CMB added to reach a combination anyone has published:
+our SNe+BAO fits have no published counterpart, because DESI's headline numbers all
+include CMB. Until then, those rows are internally validated only — which is exactly the
+distinction `docs/CRITERIA.md` §3 exists to keep visible.
 
 Effort: **1–2 days**. Turns: 2–4. **Projected: $0.4–0.9.**
 
@@ -190,8 +250,8 @@ Turns: 4–8. **Projected: $0.8–2.0** tokens, plus local compute (electricity,
 |---|---|---|---|---|
 | 0 estimate | done | — | 0.01 | 0.009 |
 | 1a model layer | done | 0.5 d | 0.15 | 0.20 |
-| 1b likelihoods + null test | next | 0.5–1 d | 0.3–0.6 | — |
-| 2 validation | — | 1–2 d | 0.4–0.9 | — |
+| 1b likelihoods + null test | done | 0.5–1 d | 0.3–0.6 | — |
+| 2 validation | partly | 1–2 d | 0.4–0.9 | — |
 | 3 refusal logic | — | 0.5–1 d | 0.2–0.5 | — |
 | 4 full inference (opt) | — | 4–8 d | 0.8–2.0 | — |
 | **narrow slice (0–3)** | | **2.5–4 d** | **$0.9–2.2** | **$0.21 so far** |
