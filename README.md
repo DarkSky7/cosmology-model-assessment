@@ -7,10 +7,28 @@ inference engine.
 Target model family: entropic / holographic dark energy, where the entropy of a
 cosmological horizon is invoked in place of a cosmological constant.
 
-**Status: Stage 1a** — the model layer exists and is tested; there is no likelihood
-layer yet, so this cannot currently produce a verdict. See `ROADMAP.md` for the staged
-plan, effort, and measured/projected spend; `COST-COMPLEXITY-ESTIMATE.md` for why the
-plan is deliberately narrow.
+**Status: Stage 1b closed (2026-12-11)** — model layer, w(a) theory bridge, likelihood
+plumbing on real data (Pantheon+/SH0ES + DESI DR2 BAO) and the ΛCDM / w0waCDM control
+fits all run; `reports/control_fits.md` is the current artifact. Two published anchors are
+reproduced (BAO-only Ω_m at −0.19σ, w0 inside the DESI interval), but **Stage 2 is only
+partly satisfied**: a *contour* comparison still needs CMB added, so every SNe+BAO row is
+internally validated only. No verdict on any candidate model is produced yet. See
+`ROADMAP.md` for the staged plan, effort and measured/projected spend; `docs/VERIFICATION.md`
+for the L0–L5 ladder; `docs/CRITERIA.md` for the pre-registered pass/fail criteria;
+`COST-COMPLEXITY-ESTIMATE.md` for why the plan is deliberately narrow.
+
+## Verifying it
+
+```bash
+.venv/Scripts/python.exe -m pytest -q          # 20 offline unit tests
+.venv/Scripts/python.exe scripts/run_fit.py    # control fits on real data, ~70 s, 26 self-checks
+python scripts/check_camb_agreement.py         # theory bridge vs CAMB's own ΛCDM
+python scripts/check_likelihood_plumbing.py    # our χ² vs Cobaya's, 1657 SNe + 13 BAO
+```
+
+`pytest` is not a dependency of the package; install it into the venv with
+`uv pip install pytest --python .venv/Scripts/python.exe`. Data lives in `DESI/` (122 MB,
+git-ignored); `scripts/install_likelihood_data.py` fetches it.
 
 ## Why it is narrow on purpose
 
@@ -24,8 +42,15 @@ framework — it is the smallest thing that can say *"this model is indistinguis
 
 ```
 cosmoviability/models.py      LCDM | HolographicDE (Li 2004 event horizon) | TabulatedH
-tests/test_models.py          14 offline tests pinning the physics limits
-scripts/spend.py              what the work actually cost (DeepSeek token accounting)
+cosmoviability/theory.py      CAMB Theory hook: a model's w(a) -> use_tabulated_w
+cosmoviability/fitkit.py      chi2, analytic M marginalisation, Delta-chi2/AIC/BIC
+                              (likelihoods themselves come from Cobaya, not this package)
+scripts/run_fit.py            control fits + 26 self-checks -> reports/control_fits.{md,json}
+scripts/verify_theory.py      L0: bridge reproduces CAMB's own Lambda-CDM
+scripts/check_likelihood_plumbing.py  L2: our chi2 vs Cobaya's on real data
+tests/                        20 offline unit tests (test_models, test_fitkit)
+docs/VERIFICATION.md          the L0-L5 verification ladder
+docs/CRITERIA.md              pre-registered criteria C1-C9 + ledger schema
 ROADMAP.md                    stages, effort, projected spend
 COST-COMPLEXITY-ESTIMATE.md   the Stage-0 estimate and its source ledger
 ```
@@ -33,8 +58,9 @@ COST-COMPLEXITY-ESTIMATE.md   the Stage-0 estimate and its source ledger
 ## Quickstart
 
 ```bash
-python tests/test_models.py        # offline, no data files, no network
-python scripts/spend.py --days 3   # measured spend, at published rates
+.venv/Scripts/python.exe -m pytest -q        # offline, no data files, no network
+.venv/Scripts/python.exe scripts/run_fit.py  # needs DESI/ data, ~70 s
+python scripts/spend.py --days 3             # measured spend, at published rates
 ```
 
 ```python
