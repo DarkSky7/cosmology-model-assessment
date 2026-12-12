@@ -2,7 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-reports/
+reports/*
+!reports/*.md
 data/raw/
 
 # uv/cobaya: dependencies stay external libraries, never vendored

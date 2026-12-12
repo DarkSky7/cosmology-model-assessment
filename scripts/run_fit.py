@@ -65,12 +65,16 @@ BOUNDS = {
     "omch2": (0.08, 0.16),
     "w": (-3.0, 0.0),
     "wa": (-3.0, 3.0),
+    # Only freed when a compressed-CMB prior is present -- that prior is what
+    # constrains omega_b h^2, so the "don't hand a parameter to a dataset that
+    # cannot see it" rule is satisfied rather than bypassed.
+    "ombh2": (0.0200, 0.0255),
 }
 
 LCDM = ["H0", "omch2"]
 W0WA = ["H0", "omch2", "w", "wa"]
 
-START = {"H0": 68.0, "omch2": 0.12, "w": -1.0, "wa": 0.0}
+START = {"H0": 68.0, "omch2": 0.12, "w": -1.0, "wa": 0.0, "ombh2": 0.02237}
 
 DATASETS = {
     "bao": {
@@ -96,7 +100,7 @@ ANCHOR_W0 = (-0.48, 0.35, -0.17)   # central, upper, lower
 BIG = 1e12
 
 
-def build(free, like_block, ppf=False):
+def build(free, like_block, ppf=False, n_extra=0):
     from cobaya.model import get_model
 
     extra = {"num_massive_neutrinos": 1}
@@ -121,7 +125,9 @@ def build(free, like_block, ppf=False):
     for like in dict(model.likelihood.items()).values():
         z = getattr(like, "zcmb", None)
         n_data += len(z) if z is not None else 13
-    return model, n_data
+    # A compressed-CMB prior contributes 3 gaussian constraints, which the
+    # zcmb/13 heuristic above cannot know -- the caller states the count.
+    return model, n_data + n_extra
 
 
 class Objective:
@@ -182,11 +188,13 @@ def hessian(f, theta0, h_rel=2e-3):
     return H
 
 
-def fit(model_name, free, ds_key, ppf=False):
-    ds = DATASETS[ds_key]
+def fit(model_name, free, ds_key, ppf=False, adaptive_hessian=False):
+    # ds_key may be a key into DATASETS (Stage 1b rows) or a dataset dict (Stage 2
+    # CMB rows, which live in run_cmb_fits.py). Behaviour for a key is unchanged.
+    ds = DATASETS[ds_key] if isinstance(ds_key, str) else ds_key
     print("\n=== %s on %s  (k=%d: %s) ===" % (model_name, ds["label"], len(free),
                                              ", ".join(free)), flush=True)
-    model, n_data = build(free, ds["like"], ppf=ppf)
+    model, n_data = build(free, ds["like"], ppf=ppf, n_extra=ds.get("n_extra", 0))
     obj = Objective(model, free)
 
     x0 = np.array([START[p] for p in free], dtype=float)
@@ -197,19 +205,56 @@ def fit(model_name, free, ds_key, ppf=False):
     chi2_min = float(best.fun)
     theta = np.asarray(best.x, dtype=float)
 
-    H = hessian(obj.chi2, theta)
-    hessian_ok = True
-    try:
-        cov = 2.0 * np.linalg.inv(H)
-        err = np.sqrt(np.diag(cov))
-        if not np.all(np.isfinite(err)) or np.any(np.diag(cov) < 0):
-            raise np.linalg.LinAlgError("non-positive covariance")
-        eigval = np.linalg.eigvalsh(cov)
-        hessian_ok = bool(np.all(eigval > 0))
-    except np.linalg.LinAlgError:
-        cov = None
-        err = np.full(len(free), np.nan)
-        hessian_ok = False
+    # The finite-difference step must sometimes be CHOSEN, not assumed. A tight
+    # compressed-CMB prior makes chi2 curve on a ~1e-4 relative scale in theta_*, and
+    # at h_rel=2e-3 the Hessian is then noise-dominated: measured 2026-12-12, H0 and wa
+    # came back FLAT on BAO+CMB and one CHW leg came back non-positive-definite, purely
+    # from step size. Stage 1b keeps the historical single step so its published report
+    # stays byte-reproducible; Stage 2 opts in to the ladder below.
+    def _cov_of(Ht):
+        try:
+            c = 2.0 * np.linalg.inv(Ht)
+            e = np.sqrt(np.diag(c))
+            if not np.all(np.isfinite(e)) or np.any(np.diag(c) < 0):
+                return None
+            if not np.all(np.linalg.eigvalsh(c) > 0):
+                return None
+            return c, e
+        except np.linalg.LinAlgError:
+            return None
+
+    def _axis_kinds(c):
+        """PASS / BOUNDED / FLAT along each covariance eigenvector (same rule as below)."""
+        vals, vecs = np.linalg.eigh(c)
+        out = []
+        for i in range(len(free)):
+            step = np.sqrt(max(vals[i], 0.0)) * vecs[:, i]
+            up = obj.chi2(theta + step) - chi2_min
+            dn = obj.chi2(theta - step) - chi2_min
+            if up > BIG / 2 or dn > BIG / 2:
+                out.append("BOUNDED")
+            elif not (0.8 <= max(abs(up), abs(dn)) <= 1.25):
+                out.append("FLAT")
+            else:
+                out.append("PASS")
+        return out
+
+    h_rel_used = 2e-3
+    H = cov = None
+    err = np.full(len(free), np.nan)
+    hessian_ok = False
+    for h_rel in ((2e-3, 1e-3, 5e-4, 2e-4) if adaptive_hessian else (2e-3,)):
+        Ht = hessian(obj.chi2, theta, h_rel=h_rel)
+        got = _cov_of(Ht)
+        h_rel_used = h_rel
+        if got is None:
+            continue
+        H, (cov, err) = Ht, got
+        hessian_ok = True
+        if not adaptive_hessian or "FLAT" not in _axis_kinds(cov):
+            break
+    print("  hessian h_rel=%g%s" % (h_rel_used,
+                                    "" if hessian_ok else "  (no positive-definite covariance)"))
 
     # Correlation matrix -- it is the reason a single-parameter dchi2 is not 1.
     corr = None
@@ -261,6 +306,7 @@ def fit(model_name, free, ds_key, ppf=False):
         if (v - lo) < 1e-4 * (hi - lo) or (hi - v) < 1e-4 * (hi - lo):
             at_bound.append(p)
 
+    omh2 = theta[free.index("ombh2")] if "ombh2" in free else OMBH2
     out = {
         "model": model_name, "dataset": ds_key, "dataset_label": ds["label"],
         "free": list(free), "k": len(free), "n_data": n_data,
@@ -275,12 +321,13 @@ def fit(model_name, free, ds_key, ppf=False):
                        "reliable": p not in unreliable}
                    for i, (p, v) in enumerate(zip(free, theta))},
         "unreliable": unreliable,
-        "omega_m": float((OMBH2 + theta[free.index("omch2")])
+        "omega_m": float((omh2 + theta[free.index("omch2")])
                          / (theta[free.index("H0")] / 100.0) ** 2),
         "corr": corr,
         "aic": fitkit.aic(chi2_min, len(free)),
         "bic": fitkit.bic(chi2_min, len(free), n_data),
         "hessian_ok": hessian_ok, "at_bound": at_bound,
+        "hessian_h_rel": h_rel_used,
         "eig_checks": eig_checks, "n_eval": obj.n_eval,
     }
     print("  chi2_min %.4f  dof %d  chi2/dof %.3f  (%d evals)"
