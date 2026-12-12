@@ -271,9 +271,9 @@ def _write_markdown(rep):
         for p in ("H0", "ombh2", "omch2", "w", "wa"):
             if p in f["params"]:
                 s = f["params"][p]
-                ps.append("%s=%s%s" % (p, _f(s["value"], 5),
+                ps.append("%s=%s%s" % (p, "%.6g" % s["value"],
                                        "" if s["sigma"] is None
-                                       else "&plusmn;%s" % _f(s["sigma"], 4)))
+                                       else " \u00b1 %.4g" % s["sigma"]))
         A("| %s | %s | %d | %s | %d | %s | %s |"
           % (f["model"], f["dataset_label"], f["k"], _f(f["chi2_min"], 2), f["dof"],
              _f(f["chi2_per_dof"], 3), "; ".join(ps)))

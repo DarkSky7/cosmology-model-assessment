@@ -1,6 +1,6 @@
 # Stage 2 - CMB leg: control fits against published contours
 
-**Generated:** 2026-12-12 15:30:17   **wall:** 142 s
+**Generated:** 2026-12-12 15:33:10   **wall:** 140 s
 
 **Estimator:** minimisation (Powell -> L-BFGS-B) + finite-difference Hessian, errors marginalised (inverse Hessian).
 
@@ -14,12 +14,12 @@
 
 | model | dataset | k | chi2 | dof | chi2/dof | key params |
 |---|---|---|---|---|---|---|
-| Lambda-CDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 3 | 14.29 | 26 | 0.550 | H0=68.52218&plusmn;0.2993; ombh2=0.02253&plusmn;0.0001; omch2=0.11820&plusmn;0.0007 |
-| w0waCDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 5 | 6.88 | 24 | 0.287 | H0=64.10836; ombh2=0.02237&plusmn;0.0001; omch2=0.12036&plusmn;0.0010; w=-0.47286&plusmn;0.1356; wa=-1.56854&plusmn;0.4365 |
-| Lambda-CDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 3 | 15.23 | 26 | 0.586 | H0=68.35256&plusmn;0.2975; ombh2=0.02241&plusmn;0.0001; omch2=0.11736&plusmn;0.0007 |
-| w0waCDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 5 | 7.15 | 24 | 0.298 | H0=63.63525; ombh2=0.02225&plusmn;0.0001; omch2=0.11956&plusmn;0.0010; w=-0.43623&plusmn;0.0854; wa=-1.67061&plusmn;0.3092 |
-| Lambda-CDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 3 | 1421.02 | 1616 | 0.879 | H0=68.24568&plusmn;0.2916; ombh2=0.02239&plusmn;0.0001; omch2=0.11759&plusmn;0.0006 |
-| w0waCDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 5 | 1413.42 | 1614 | 0.876 | H0=67.49164&plusmn;0.5882; ombh2=0.02231&plusmn;0.0001; omch2=0.11866&plusmn;0.0010; w=-0.85282&plusmn;0.0480; wa=-0.52376&plusmn;0.1836 |
+| Lambda-CDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 3 | 14.29 | 26 | 0.550 | H0=68.5222 ± 0.2993; ombh2=0.0225262 ± 0.0001242; omch2=0.118197 ± 0.0006693 |
+| w0waCDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 5 | 6.88 | 24 | 0.287 | H0=64.1084; ombh2=0.0223712 ± 0.0001364; omch2=0.12036 ± 0.001011; w=-0.472858 ± 0.1356; wa=-1.56854 ± 0.4365 |
+| Lambda-CDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 3 | 15.23 | 26 | 0.586 | H0=68.3526 ± 0.2975; ombh2=0.0224117 ± 0.000121; omch2=0.117357 ± 0.0006547 |
+| w0waCDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 5 | 7.15 | 24 | 0.298 | H0=63.6352; ombh2=0.0222468 ± 0.0001331; omch2=0.119564 ± 0.0009683; w=-0.43623 ± 0.08539; wa=-1.67061 ± 0.3092 |
+| Lambda-CDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 3 | 1421.02 | 1616 | 0.879 | H0=68.2457 ± 0.2916; ombh2=0.0223905 ± 0.0001202; omch2=0.117588 ± 0.0006449 |
+| w0waCDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 5 | 1413.42 | 1614 | 0.876 | H0=67.4916 ± 0.5882; ombh2=0.0223133 ± 0.000132; omch2=0.118662 ± 0.0009635; w=-0.852821 ± 0.04804; wa=-0.523759 ± 0.1836 |
 
 Omega_m (derived): bao_cmb_chw|lcdm = 0.2997; bao_cmb_chw|w0wa = 0.3473; bao_cmb_eu|lcdm = 0.2992; bao_cmb_eu|w0wa = 0.3502; pp_bao_cmb_eu|lcdm = 0.3005; pp_bao_cmb_eu|w0wa = 0.3095
 
