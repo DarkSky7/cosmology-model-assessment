@@ -7,21 +7,25 @@ inference engine.
 Target model family: entropic / holographic dark energy, where the entropy of a
 cosmological horizon is invoked in place of a cosmological constant.
 
-**Status: Stage 1b closed (2026-12-11)** — model layer, w(a) theory bridge, likelihood
-plumbing on real data (Pantheon+/SH0ES + DESI DR2 BAO) and the ΛCDM / w0waCDM control
-fits all run; `reports/control_fits.md` is the current artifact. Two published anchors are
-reproduced (BAO-only Ω_m at −0.19σ, w0 inside the DESI interval), but **Stage 2 is only
-partly satisfied**: a *contour* comparison still needs CMB added, so every SNe+BAO row is
-internally validated only. No verdict on any candidate model is produced yet. See
-`ROADMAP.md` for the staged plan, effort and measured/projected spend; `docs/VERIFICATION.md`
-for the L0–L5 ladder; `docs/CRITERIA.md` for the pre-registered pass/fail criteria;
-`COST-COMPLEXITY-ESTIMATE.md` for why the plan is deliberately narrow.
+**Status: Stage 2 closed (2026-12-12)** — the published-contour gate is passed. Two
+*published* CMB compressions are wired (`cosmoviability/cmb.py`): DESI DR2 Eq. A1/A2 on
+(theta*, omega_b, omega_bc) and Chen-Huang-Wang 2019 on (R, l_A, omega_b). On DESI DR2
+BAO + CMB we reproduce DESI's own Table V row: w0 = -0.4362 vs -0.43 +- 0.22,
+wa = -1.6706 vs -1.72 +- 0.64, H0 = 63.64 vs 63.7, Om = 0.3502 vs 0.353 +- 0.022, with
+Delta-chi2(LambdaCDM - w0wa) = 8.08 against their published 8.0; the two independent
+compressions agree on w0/wa at 0.23/0.19 combined sigma. See `reports/stage2_cmb.md`
+(11/11 checks). **Not closed:** our marginalised errors are ~half DESI's (Hessian ellipse
+vs a curved posterior, and ns/As/tau fixed) — that gap is Stage 4. No verdict on any
+candidate model is produced yet. `ROADMAP.md` = staged plan and spend;
+`docs/VERIFICATION.md` = the L0-L5 ladder; `docs/CRITERIA.md` = pre-registered C1-C9.
 
 ## Verifying it
 
 ```bash
 .venv/Scripts/python.exe -m pytest -q          # 20 offline unit tests
-.venv/Scripts/python.exe scripts/run_fit.py    # control fits on real data, ~70 s, 26 self-checks
+.venv/Scripts/python.exe scripts/run_fit.py    # Stage 1b control fits, ~70 s, 26 self-checks
+.venv/Scripts/python.exe scripts/verify_cmb.py # CMB compression vs its published sources, 11 checks
+.venv/Scripts/python.exe scripts/run_cmb_fits.py  # Stage 2 gate vs DESI Table V, ~140 s
 python scripts/check_camb_agreement.py         # theory bridge vs CAMB's own ΛCDM
 python scripts/check_likelihood_plumbing.py    # our χ² vs Cobaya's, 1657 SNe + 13 BAO
 ```
