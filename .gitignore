@@ -5,6 +5,7 @@ venv/
 reports/*
 !reports/*.md
 !reports/criteria.json
+!reports/figures/
 !reports/figures/*.png
 data/raw/
 
