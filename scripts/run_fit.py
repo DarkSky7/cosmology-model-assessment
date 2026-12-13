@@ -483,7 +483,7 @@ def main():
         "fits": fits, "diffs": diffs, "skipped": skipped,
         "criteria": ledger,
         "nested_in_lcdm": True,
-        "refusals": ["bayes_factor", "growth_prediction", "single_dataset_verdict",
+        "refusals": ["bayes_factor", "growth_prediction", "single_combination_verdict",
                      "posterior_credible_interval",
                      "gaussian_error_on_a_flat_or_prior_bounded_parameter"],
         "checks": checks,

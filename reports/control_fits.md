@@ -84,7 +84,7 @@ C6 is UNMENTIONED by design: a background-only model has no perturbation sector,
 
 - bayes_factor
 - growth_prediction
-- single_dataset_verdict
+- single_combination_verdict
 - posterior_credible_interval
 - gaussian_error_on_a_flat_or_prior_bounded_parameter
 
@@ -117,4 +117,4 @@ C6 is UNMENTIONED by design: a background-only model has no perturbation sector,
 - ppshoes_bao|w0wa: SNe chi2/point 0.880 within [0.85,0.95] (measured baseline 0.902) — PASS (0.8797)
 - C5: SNe-sample variation in w0 reported (both samples fitted) — PASS (3.0000)
 
-Wall time: 64 s.
+Wall time: 111 s.

@@ -1,0 +1,73 @@
+{
+  "assessment": {
+    "model": "Lambda-CDM + w0waCDM controls fitted through the same harness; no candidate model assessed yet",
+    "spec_revision": "cosmoviability 0.1 + stage2 CMB leg (2026-12-12)",
+    "data_release": "DESI DR2 (arXiv:2503.14738 v3); Pantheon+ (M marg.); Planck-era compressed CMB priors (DESI Eq.A1/A2; CHW 2019)",
+    "date": "2026-12-12"
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "status": "SOLVED",
+      "evidence": "verify_theory.py, verify_cmb.py"
+    },
+    {
+      "id": "C2",
+      "status": "SOLVED",
+      "evidence": "check_likelihood_plumbing.py"
+    },
+    {
+      "id": "C3",
+      "status": "SOLVED",
+      "evidence": "verify_fitkit.py L1/L1b"
+    },
+    {
+      "id": "C4",
+      "status": "SOLVED",
+      "evidence": "w0/wa pulls vs DESI DR2 Eq.24 reported as sigma"
+    },
+    {
+      "id": "C5",
+      "status": "SOLVED",
+      "evidence": "12 combinations fitted and all reported: bao_cmb_chw|lcdm, bao_cmb_chw|w0wa, bao_cmb_eu|lcdm, bao_cmb_eu|w0wa, bao|lcdm, bao|w0wa, pp_bao_cmb_eu|lcdm, pp_bao_cmb_eu|w0wa, pp_bao|lcdm, pp_bao|w0wa, ppshoes_bao|lcdm, ppshoes_bao|w0wa",
+      "measured": 12.0
+    },
+    {
+      "id": "C6",
+      "status": "UNMENTIONED",
+      "evidence": null,
+      "note": "background-only model: no perturbation sector, so growth/CMB predictions are REFUSED rather than estimated"
+    },
+    {
+      "id": "C7",
+      "status": "SOLVED",
+      "evidence": "flat priors declared in BOUNDS; prior-vs-posterior widths in mcmc_posterior.md",
+      "measured": 4.492919864498863,
+      "note": "prior/posterior width = 4.5 for the tightest parameter (wa): not prior-dominated"
+    },
+    {
+      "id": "C8",
+      "status": "SOLVED",
+      "evidence": "w0waCDM contains Lambda-CDM at (w=-1, wa=0): a good fit is not evidence for the extension"
+    },
+    {
+      "id": "C9",
+      "status": "SOLVED",
+      "evidence": "5 non-quadratic/bounded parameter axes had their sigma suppressed rather than quoted: bao|w0wa:wa=BOUNDED, bao|w0wa:H0=BOUNDED, ppshoes_bao|w0wa:wa=FLAT, bao_cmb_eu|w0wa:H0=FLAT, bao_cmb_chw|w0wa:H0=FLAT",
+      "measured": 5.0
+    }
+  ],
+  "refusals": [
+    "bayes_factor",
+    "confirmed_model",
+    "gaussian_error_on_a_flat_or_prior_bounded_parameter",
+    "growth_prediction",
+    "single_combination_verdict",
+    "viability_score"
+  ],
+  "verdict": "no_verdict_criterion_unmentioned",
+  "nested_in_lcdm": true,
+  "claims": {
+    "chi2_min": 5.618407664705054
+  }
+}

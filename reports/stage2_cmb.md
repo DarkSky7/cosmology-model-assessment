@@ -1,6 +1,6 @@
 # Stage 2 - CMB leg: control fits against published contours
 
-**Generated:** 2026-12-12 15:33:10   **wall:** 140 s
+**Generated:** 2026-12-12 16:16:06   **wall:** 164 s
 
 **Estimator:** minimisation (Powell -> L-BFGS-B) + finite-difference Hessian, errors marginalised (inverse Hessian).
 
@@ -60,7 +60,7 @@ The central values reproduce DESI's published row, but our marginalised errors a
 
 - bayes_factor
 - growth_prediction
-- single_dataset_verdict
+- single_combination_verdict
 - posterior_credible_interval
 - gaussian_error_on_a_flat_or_prior_bounded_parameter
 

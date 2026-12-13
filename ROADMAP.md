@@ -207,30 +207,54 @@ the SOLVED/SIDESTEPPED/ASSUMED/UNMENTIONED/FAILED ledger (adopted with attributi
 from Loader–Oppenheim–Osborne, CC-BY-4.0), the arXiv/data-version discipline, and
 the machine-readable `criteria.json` schema. `run_fit.py` already emits that ledger.
 
-## Stage 2 — validation against published results
+## Stage 2 — validation against published results  ✅ CLOSED 2026-12-12
 
+The harness is worthless until it reproduces someone else's numbers. Closed by adding
+compressed CMB (DESI DR2 Eq. A1/A2 and Chen-Huang-Wang 2019) — see
+`reports/stage2_cmb.md`, 11/11 checks:
 
-The harness is worthless until it reproduces someone else's numbers: ΛCDM fit to the
-SNe-only Hubble diagram, and a w0waCDM contour that matches a published analysis within
-its stated errors. No new features until this passes.
+- **BAO + CMB, w0waCDM vs DESI DR2 Table V:** w0 = −0.4362 (published −0.43 ± 0.22),
+  wa = −1.6706 (−1.72 ± 0.64), H0 = 63.64 (63.7 +1.7/−2.2), Ω_m = 0.3502 (0.353 ± 0.022)
+- **Δχ²(ΛCDM − w0wa) = 8.08** against DESI's published 8.0 for the same combination
+- **Cross-compression:** the two independent CMB compressions agree on w0/wa at 0.23/0.19
+  combined σ
+- **Open, and stated as such:** our marginalised errors are ~half DESI's (0.085 vs 0.22;
+  0.309 vs 0.64). Whether that is Gaussianisation or model content is what the posterior
+  sampling below measures.
 
-**Partly satisfied 2026-12-11** — the BAO-only anchors in the 1b close-out reproduce two
-published numbers (Ω_m at −0.19σ; w0 inside the published interval). What remains is the
-*contour* comparison, and it needs CMB added to reach a combination anyone has published:
-our SNe+BAO fits have no published counterpart, because DESI's headline numbers all
-include CMB. Until then, those rows are internally validated only — which is exactly the
-distinction `docs/CRITERIA.md` §3 exists to keep visible.
+## Stage 2b — posterior sampling (error-scale gap)  2026-12-12
 
-Effort: **1–2 days**. Turns: 2–4. **Projected: $0.4–0.9.**
+Same model and likelihoods, sampled instead of approximated: 6 independent Metropolis
+chains, Cobaya, proposal seeded from a fresh Hessian at the best fit (a diagonal proposal
+accepted only 4–9% of steps; the full covmat gets 25–33%). Deliverable
+`reports/mcmc_posterior.md`: posterior marginals, cross-chain R−1, ESS, and the measured
+widening against the Hessian ellipse. This is the check that decides whether Stage 2's
+σ was the wrong object or the wrong model — the answer is recorded whether it is
+flattering or not.
 
-## Stage 3 — refusal logic and the honest report
+Effort: **0.5 day**. The lesson worth keeping: sample the posterior before defending a
+Hessian, because "our error bar is half the published one" is a measurement, not a
+nuisance.
 
-Encode what the tool must *not* say: no single "viability score", no Bayes factor
-without a stated prior and convergence diagnostics, no CMB/growth prediction when the
-perturbation sector is unspecified, no verdict from one dataset combination. This is the
-stage that decides whether the output is a result or a horoscope.
+## Stage 3 — refusal logic and the honest report  ✅ IMPLEMENTED 2026-12-12
 
-Effort: **0.5–1 day**. Turns: 1–2. **Projected: $0.2–0.5.**
+Encoding what the tool must *not* say, as executable code rather than prose:
+
+- `cosmoviability/refusals.py` — closed sets for criteria (C1–C9), statuses, verdicts and
+  refusals (each refusal carries its reason); `validate_ledger()` and
+  `scan_report_text()` return violation *messages*, never bare booleans.
+- `scripts/build_criteria.py` — builds `reports/criteria.json`, computes C5/C7/C9 from
+  data, validates the ledger, scans every shipped report, and exits non-zero on any
+  violation. It also checks that each report's own refusal bullets are names in the closed
+  set — that check immediately caught real drift: reports emitted `single_dataset_verdict`
+  where the spec says `single_combination_verdict`.
+- `tests/test_refusals.py` — 22 negative tests, six of them mutations of our own ledger.
+
+The load-bearing row is **C6 UNMENTIONED** (no perturbation sector → growth/CMB prediction
+refused), which forces the verdict to `no_verdict_criterion_unmentioned`. That is the spec
+refusing to let this harness over-claim even about itself.
+
+Effort: **0.5 day** as projected.
 
 ## Stage 4 (optional) — full inference: Cobaya/CLASS + nested sampling
 

@@ -32,6 +32,13 @@ Each is measured by code that already exists, so "passing" is a number, not an o
 | **C6** | Is a growth/CMB prediction even defined? | declared in the model spec | if only H(z) is specified → **prediction refused**, not estimated |
 | **C7** | Is the posterior prior-dominated? | prior width vs posterior width | ratio reported; if prior-dominated, interval labelled uninformative |
 | **C8** | Is ΛCDM a member of the candidate family? | model spec | if yes, stated up front: "a good fit is not evidence for the candidate" |
+| **C9** | Is every quoted σ a real measurement (quadratic surface, interior minimum)? | eigen-axis classification in `run_fit.fit` (`PASS`/`BOUNDED`/`FLAT`) | σ quoted only on `PASS` axes; a `BOUNDED` axis gets a one-sided limit and a `FLAT`/non-quadratic axis gets no σ at all |
+
+**C9 was missing from this table until 2026-12-12** although the Stage 1b report was already
+emitting it — spec and implementation had drifted, which is exactly the failure mode this
+document is meant to prevent. Stage 3 added it here; the ledger validator
+(`cosmoviability/refusals.py`) now rejects any criterion id that is not in the closed set,
+so the next drift fails loudly instead of silently.
 
 **C8 is the one that bites.** A family containing ΛCDM as a special case is a *nested* model: it
 can fit beautifully while being structurally untestable. This must be printed in the report
@@ -127,3 +134,35 @@ method with attribution and vendor none of their text. Our three tests are speci
 background-level cosmology (C1–C3 have no counterpart in their quantum-gravity setting), and
 their microstate-counting and diffeomorphism tests have no counterpart here — that asymmetry is
 the honest reason we borrow the *shape* of the audit and not its contents.
+
+## 7. Implemented (Stage 3, 2026-12-12)
+
+The spec above is prose; prose cannot enforce prose. It is now executable:
+
+- **`cosmoviability/refusals.py`** — the closed sets (`CRITERIA` C1–C9, `STATUSES`,
+  `VERDICTS`, `REFUSALS` with a reason attached to each), plus
+  `validate_ledger()` and `scan_report_text()`. Every rule returns a *violation message*,
+  not a boolean, so a failure names the offending row or sentence.
+- **`scripts/build_criteria.py`** — assembles `reports/criteria.json` from the measurement
+  reports, computes C5/C7/C9 from data rather than asserting them, validates the ledger,
+  and scans every shipped report. Exit code is non-zero on any violation, so it can gate
+  a release.
+- **`tests/test_refusals.py`** — 22 negative tests. Every rule is exercised with input that
+  MUST fail, including six mutations of our own real ledger (`drop criterion`, `wrong
+  status`, `positive verdict during UNMENTIONED`, `refusals wiped`, `evidence number
+  smuggled in`, `version dropped`). A validator that has only ever seen valid data is
+  decoration.
+
+Two enforcement details worth knowing, because both were bugs first:
+
+1. **A report must be free to say what it refuses to say.** The text scanner forgives a hit
+   only when the negation is *adjacent* (12 characters), so "- no viability score is
+   defined" passes while "there is no doubt that this confirms the model" still fails.
+2. **A sampled posterior is quoted only with diagnostics.** `posterior_credible_interval`
+   stays in `refusals` until the chains report R−1 < 0.05 on w0 and wa and ESS > 500;
+   before that the ledger refuses the interval instead of approximating it with a Hessian.
+
+Current ledger (2026-12-12): C1–C5, C8, C9 SOLVED; **C6 UNMENTIONED by design** (no
+perturbation sector → growth/CMB prediction refused); C7 measured once the posterior
+exists. Because C6 is UNMENTIONED, the verdict is forced to
+`no_verdict_criterion_unmentioned` — the spec's §5 rule doing its job on our own output.

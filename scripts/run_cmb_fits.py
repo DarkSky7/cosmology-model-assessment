@@ -213,7 +213,7 @@ def main():
     # ---------------- refusals must be present, not asserted in prose
     refusals = sorted({r for f in fits.values() if "error" not in f
                        for r in ("bayes_factor", "posterior_credible_interval",
-                                 "growth_prediction", "single_dataset_verdict")})
+                                 "growth_prediction", "single_combination_verdict")})
 
     rep = {
         "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -318,7 +318,7 @@ def _write_markdown(rep):
         A("- not available (fit failed)\n")
 
     A("## Refused by this report\n")
-    for r in ("bayes_factor", "growth_prediction", "single_dataset_verdict",
+    for r in ("bayes_factor", "growth_prediction", "single_combination_verdict",
               "posterior_credible_interval",
               "gaussian_error_on_a_flat_or_prior_bounded_parameter"):
         A("- %s" % r)
