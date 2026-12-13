@@ -526,6 +526,13 @@ class Space:
             # instead of to this report's display rounding
             "mean_residual_full": (float(np.mean([r["residual_full"] for r in scored]))
                                    if scored else None),
+            # When nothing is scorable the view's losses are unknown, and that must be
+            # said out loud: this project's contract is that a view ships WITH its
+            # losses, so an unquantifiable loss is a result, not an empty panel.
+            "loss_unavailable": (None if scored else
+                                 f"no dimension reaches the 4 complete cases required, so "
+                                 f"the losses of this view CANNOT be quantified. Report "
+                                 f"the view only together with this statement."),
             "unscorable": [r for r in out if r["residual"] is None],
         }
 
@@ -708,7 +715,16 @@ class Space:
         }
 
     def _sufficiency(self, n_entities, n_dims):
-        """State plainly whether this space can support a projection claim."""
+        """State plainly whether this space can support a projection claim.
+
+        Judged on **independent candidates**, not entities. Measured failure: with
+        the third model added, the configuration space had 21 entities from 3
+        independent candidates and this function returned ``sufficient: True``
+        ("21 entities across 75 eligible dimensions") while ``_independence()``
+        simultaneously reported ``pseudo_replicated: True``. The tool contradicted
+        its own doctrine -- exactly the failure it exists to catch. Nineteen of those
+        twenty-one entities are repeat measurements of three models.
+        """
         n_ind = len({c for c, _ in self._entity.values()})
         if n_dims < 2:
             return {"sufficient": False,
@@ -723,14 +739,14 @@ class Space:
                               f"entities): no pair ranking, no PCA, no rank stability, "
                               f"and no class discrimination is computable. The queue is "
                               f"the bottleneck, not the navigation."}
-        if n_entities < 3:
-            return {"sufficient": False,
-                    "reason": f"{n_entities} entities: no pair ranking, no PCA, and "
-                              f"no rank stability are computable. The queue is the "
-                              f"bottleneck, not the navigation."}
-        if n_entities < 12:
+        if n_ind < 12:
             return {"sufficient": "marginal",
-                    "reason": f"{n_entities} entities is enough to compute, too few to "
-                              f"trust: treat every score as provisional."}
+                    "reason": f"{n_ind} independent candidates across {n_entities} "
+                              f"entities. A pair ranking is now computable, but every "
+                              f"within-combination pair rests on n={n_ind} points -- "
+                              f"below the 4 complete cases information_loss() needs -- so "
+                              f"a view can be drawn while its losses cannot be quantified. "
+                              f"Treat any ordering as provisional and lean on the "
+                              f"declared axes, not the score."}
         return {"sufficient": True,
-                "reason": f"{n_entities} entities across {n_dims} eligible dimensions."}
+                "reason": f"{n_ind} independent candidates across {n_entities} entities."}

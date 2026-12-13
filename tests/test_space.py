@@ -278,15 +278,70 @@ def test_real_store_has_no_gaussian_sigma_on_a_bounded_axis(real):
     assert bad == []
 
 
+def test_sufficiency_judges_on_independent_candidates_not_entities():
+    """Three models measured three ways is nine entities and THREE samples.
+
+    Measured failure this guards: with a third model added, the real configuration
+    space held 21 entities from 3 independent candidates and reported
+    ``sufficient: True`` ("21 entities across 75 eligible dimensions") while
+    ``_independence()`` flagged ``pseudo_replicated: True`` in the same report. The
+    tool contradicted its own doctrine. Sufficiency must be judged on the number of
+    independent units, because that is what a rank or a PCA is actually computed on.
+    """
+    e = synthetic.build()
+    keep = [c["id"] for c in e["candidates"][:3]]
+    small = {**e,
+             "candidates": [c for c in e["candidates"] if c["id"] in keep],
+             "measurements": [m for m in e["measurements"] if m["candidate_id"] in keep],
+             "criterion_profiles": [c for c in e["criterion_profiles"]
+                                    if c["candidate_id"] in keep]}
+    sp = Space(small, "configuration")
+    rep = sp.report()
+    assert rep["independence"]["n_independent_candidates"] == 3
+    assert rep["independence"]["pseudo_replicated"] is True
+    assert rep["n_entities"] > 3
+    assert rep["sufficiency"]["sufficient"] == "marginal", rep["sufficiency"]
+    assert "independent" in rep["sufficiency"]["reason"]
+
+
+def test_unquantifiable_loss_is_stated_not_blanked():
+    """With too few complete cases the loss panel must say so, not return None."""
+    e = synthetic.build()
+    keep = [c["id"] for c in e["candidates"][:3]]
+    small = {**e,
+             "candidates": [c for c in e["candidates"] if c["id"] in keep],
+             "measurements": [m for m in e["measurements"] if m["candidate_id"] in keep],
+             "criterion_profiles": [c for c in e["criterion_profiles"]
+                                    if c["candidate_id"] in keep]}
+    sp = Space(small, "configuration")
+    loss = sp.information_loss("chi2@synth_a", "n_data@synth_a")
+    if loss["mean_residual"] is None:
+        assert loss["loss_unavailable"] and "CANNOT be quantified" in loss["loss_unavailable"]
+    else:
+        assert loss["loss_unavailable"] is None
+
+
 @needs_real
-def test_real_space_is_honestly_insufficient(real):
-    """Two evaluated models cannot support a projection claim, and must say so."""
-    for level in ("configuration", "candidate"):
-        rep = Space(real, level).report()
-        if level == "configuration":
-            assert rep["independence"]["n_independent_candidates"] < 3
-            assert rep["sufficiency"]["sufficient"] is False
-            assert rep["top_pairs"] == []
+def test_real_space_sufficiency_matches_its_population(real):
+    """The stated sufficiency must match the population that actually exists.
+
+    With three evaluated models the configuration space is ``marginal``: pairs are
+    computable but each rests on n=3 points, which is below what information_loss
+    needs, so the view's losses cannot be quantified. The candidate space still
+    refuses, because 15 of 18 candidates are deferred with no measurements.
+    """
+    conf = Space(real, "configuration").report()
+    cand = Space(real, "candidate").report()
+    assert conf["independence"]["n_independent_candidates"] >= 3, \
+        "w0CDM should have made this three independent candidates"
+    assert conf["independence"]["pseudo_replicated"] is True
+    assert conf["sufficiency"]["sufficient"] == "marginal", conf["sufficiency"]
+    assert conf["top_pairs"], "a view is now rankable"
+    # a view can be drawn, but its losses must be declared unquantifiable, not blank
+    loss = conf["best_view_information_loss"]
+    assert loss["mean_residual"] is None and loss["loss_unavailable"]
+    # the candidate space is still mostly unmeasured and must refuse
+    assert cand["sufficiency"]["sufficient"] is False
 
 
 @needs_real

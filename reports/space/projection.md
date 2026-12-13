@@ -8,7 +8,7 @@ A navigable, high-dimensional record of every fitness measure this harness has p
 
 A **queue of public papers** feeds it: `scripts/refresh_queue.py` verifies each arXiv ID against the live API before storing it, and only papers that *propose a model* spawn candidates — data releases, priors, methods and anchors are inputs, not candidates.
 
-**Queue:** `deferred` 15, `evaluated` 2
+**Queue:** `deferred` 15, `evaluated` 3
 
 ## Why this space has many dimensions, and cannot have one
 
@@ -47,21 +47,53 @@ The composite score is `discrimination × (1-|r|) × coverage`, falling back to 
 
 Point = **(model, dataset combination)**. A model has no bare `w0` — it has `w0` given a combination — and `C5` forbids a verdict resting on one combination, so the combination is part of the measurement's address rather than a footnote.
 
-- entities: **13** (2 independent candidate(s))
-- dimensions: **139** total, **88** eligible at coverage ≥ 0.5
+- entities: **21** (3 independent candidate(s))
+- dimensions: **139** total, **75** eligible at coverage ≥ 0.5
 - class axis for discrimination: `family` (HEURISTIC)
-- **sufficient for a projection claim: False** — 2 independent candidate(s) (from 13 entities): no pair ranking, no PCA, no rank stability, and no class discrimination is computable. The queue is the bottleneck, not the navigation.
-- **pseudo-replication warning:** 13 entities from 2 independent candidate(s): entity-level statistics describe measurements of the same models under different conditions and must NOT be read as 13 independent samples.
+- **sufficient for a projection claim: marginal** — 3 independent candidates across 21 entities. A pair ranking is now computable, but every within-combination pair rests on n=3 points -- below the 4 complete cases information_loss() needs -- so a view can be drawn while its losses cannot be quantified. Treat any ordering as provisional and lean on the declared axes, not the score.
+- **pseudo-replication warning:** 21 entities from 3 independent candidate(s): entity-level statistics describe measurements of the same models under different conditions and must NOT be read as 21 independent samples.
 
-_No view is rankable on this space._
+### Ranked views
 
-View sensitivity: **not computable** — fewer than 2 scored pairs; nothing to compare
+| view | n | coverage | \|r\| | discrimination | salience | score | basis |
+|---|---|---|---|---|---|---|---|
+| `delta_bic_vs_lcdm@bao_cmb_eu` × `n_extra_params@bao_cmb_eu` | 3 | 1 | 0.313 | -- | 2.06 | 1.42 | salience |
+| `delta_bic_vs_lcdm@bao_cmb_chw` × `n_extra_params@bao_cmb_chw` | 3 | 1 | 0.175 | -- | 1.59 | 1.32 | salience |
+| `delta_aic_vs_lcdm@pp_bao_cmb_eu` × `delta_bic_vs_lcdm@pp_bao_cmb_eu` | 3 | 1 | 0.353 | -- | 1.64 | 1.06 | salience |
+| `delta_bic_vs_lcdm@bao_cmb_chw` × `delta_chi2_vs_lcdm@bao_cmb_chw` | 3 | 1 | 0.605 | -- | 2.01 | 0.796 | salience |
+| `delta_bic_vs_lcdm@bao_cmb_eu` × `delta_chi2_vs_lcdm@bao_cmb_eu` | 3 | 1 | 0.707 | -- | 2.59 | 0.759 | salience |
+| `delta_aic_vs_lcdm@pp_bao_cmb_eu` × `sigma_H0@pp_bao_cmb_eu` | 3 | 1 | 0.311 | -- | 1.03 | 0.712 | salience |
+| `delta_bic_vs_lcdm@bao_cmb_eu` × `n_free_params@bao_cmb_eu` | 3 | 1 | 0.313 | -- | 1.03 | 0.708 | salience |
+| `delta_aic_vs_lcdm@bao_cmb_chw` × `n_extra_params@bao_cmb_chw` | 3 | 1 | 0.668 | -- | 2.05 | 0.679 | salience |
 
-PCA: **refused** — need >=3 complete cases across all 88 dimensions; have 0
+**Chosen view:** `delta_bic_vs_lcdm@bao_cmb_eu` × `n_extra_params@bao_cmb_eu` (score basis `salience`).
+
+What this view cannot show (mean residual --):
+
+
+_linear recoverability on complete cases; a 'lost' dimension is one that is not a linear combination of the two axes, not one that is invisible_
+
+### View sensitivity
+
+Mean Spearman agreement between the top-8 views: **0.214**
+
+| entity | best | worst | range |
+|---|---|---|---|
+| `w0wa_cpl@bao_cmb_eu` | 1 | 3 | 2 |
+| `w0wa_cpl@bao_cmb_chw` | 1 | 3 | 2 |
+| `lcdm@bao_cmb_eu` | 1 | 2 | 1 |
+| `lcdm@bao_cmb_chw` | 1 | 2 | 1 |
+| `lcdm@pp_bao_cmb_eu` | 1 | 2 | 1 |
+| `w0wa_cpl@pp_bao_cmb_eu` | 1 | 2 | 1 |
+| `w0_const@bao_cmb_eu` | 2 | 3 | 1 |
+| `w0_const@bao_cmb_chw` | 2 | 3 | 1 |
+| `w0_const@pp_bao_cmb_eu` | 3 | 3 | 0 |
+
+PCA: **refused** — need >=3 complete cases across all 75 dimensions; have 0
 
 ### Where the numbers come from, and where they do not
 
-`measured` 187, `not_applicable` 10, `refused` 7, `unavailable` 61
+`measured` 233, `not_applicable` 17, `refused` 7, `unavailable` 160
 
 A dimension that exists but carries no number is stored with its reason. An unmentioned criterion is a finding in this project; a silently missing measurement would be the same kind of dishonesty, so absence is a recorded value.
 
@@ -69,16 +101,16 @@ A dimension that exists but carries no number is stored with its reason. An unme
 
 Point = **model**. Only aggregate/candidate-level quantities live here: the declared composite axes and the criteria profile.
 
-- entities: **17** (17 independent candidate(s))
+- entities: **18** (18 independent candidate(s))
 - dimensions: **18** total, **0** eligible at coverage ≥ 0.5
 - class axis for discrimination: `family` (HEURISTIC)
-- **sufficient for a projection claim: False** — 17 candidate(s) but only 0 eligible dimension(s): the population is mostly unmeasured, so nothing can be paired or projected. Fill the queue (or lower --min-coverage, which trades off honestly) before reading anything into this space.
+- **sufficient for a projection claim: False** — 18 candidate(s) but only 0 eligible dimension(s): the population is mostly unmeasured, so nothing can be paired or projected. Fill the queue (or lower --min-coverage, which trades off honestly) before reading anything into this space.
 
 _No view is rankable on this space._
 
 ### Where the numbers come from, and where they do not
 
-`measured` 12, `not_applicable` 1, `not_computed` 4, `unavailable` 272
+`measured` 19, `not_applicable` 1, `not_computed` 6, `unavailable` 280
 
 A dimension that exists but carries no number is stored with its reason. An unmentioned criterion is a finding in this project; a silently missing measurement would be the same kind of dishonesty, so absence is a recorded value.
 

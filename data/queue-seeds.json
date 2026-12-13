@@ -60,6 +60,16 @@
 
   "candidates": [
     {
+      "slug": "w0_const",
+      "name": "w0CDM (constant w)",
+      "source_arxiv_id": null,
+      "family": "constant_w",
+      "n_free_params": 3,
+      "declares_perturbations": false,
+      "is_nested_in_lcdm": true,
+      "notes": "Constant-w dark energy: one-parameter extension of LCDM with wa fixed at 0. Enqueued for a structural reason, not a physical one -- it gives the evaluation space a THIRD INDEPENDENT candidate, and with only two no pair ranking, PCA or rank stability is computable at all. Cited by family name with no arXiv ID, for the same reason CPL has none: the IDs I checked against the live API did not match, and an unverified ID is worse than a missing one."
+    },
+    {
       "slug": "lcdm",
       "name": "Lambda-CDM",
       "source_arxiv_id": null,

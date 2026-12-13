@@ -40,7 +40,12 @@ from cosmoviability.queue import Store                      # noqa: E402
 DEFAULT_DB = ROOT / "data" / "space.db"
 DEFAULT_REPORTS = ROOT / "reports"
 
-MODEL_SLUG = {"Lambda-CDM": "lcdm", "w0waCDM": "w0wa_cpl"}
+MODEL_SLUG = {"Lambda-CDM": "lcdm", "w0CDM": "w0_const", "w0waCDM": "w0wa_cpl"}
+
+# Fit keys in the reports are f"{combo}|{tag}". Mapping slug -> tag matters: the
+# first version of this file looked the tag up with a two-way ternary, so a third
+# model would silently have read the wrong fit.
+TAG_BY_SLUG = {"lcdm": "lcdm", "w0_const": "w0", "w0wa_cpl": "w0wa"}
 
 # DESI DR2 Results II (arXiv:2503.14738) Table V / Eqs. 23-25, for the ONE
 # combination that has a published counterpart. Used only to compute a
@@ -124,11 +129,23 @@ def _record_fit(store, cid, combo, fit, *, source):
                                  reason="no Gaussian sigma on wa (C9)", source=source)
 
 
-def _deltas(fits, combo):
-    """(model - LCDM) deltas recomputed from the raw fits; None if a side is missing."""
-    m = fits.get(f"{combo}|w0wa")
+def _deltas(fits, combo, tag="w0wa"):
+    """(model - LCDM) deltas for ONE model, recomputed from the raw fits.
+
+    ``tag`` selects the model, because the deltas are not a property of the
+    combination. The first version computed the w0wa-vs-LCDM deltas once per
+    combination and recorded them against EVERY candidate -- so LCDM carried a
+    nonzero delta_aic_vs_lcdm equal to w0wa's. Harmless while the composites were
+    only ever read for the extended model, wrong the moment a third candidate exists.
+    """
     r = fits.get(f"{combo}|lcdm")
-    if not m or not r:
+    if not r:
+        return None
+    if tag == "lcdm":                       # a model against itself
+        return {"delta_chi2": 0.0, "n_extra_params": 0,
+                "delta_aic": 0.0, "delta_bic": 0.0}
+    m = fits.get(f"{combo}|{tag}")
+    if not m:
         return None
     dk = m["k"] - r["k"]
     dchi2 = m["chi2_min"] - r["chi2_min"]
@@ -156,24 +173,29 @@ def ingest_fits(store, reports, *, verbose=True):
         if verbose:
             print(f"{label}: {len(fits)} fits over {len(combos)} combinations")
         for combo in combos:
-            d = _deltas(fits, combo)
-            if d is None:
+            # reference pair for the cross-check below; per-model deltas are
+            # computed inside the loop
+            d_w0wa = _deltas(fits, combo, "w0wa")
+            if fits.get(f"{combo}|lcdm") is None:
                 checks.append({"check": f"{label}:{combo}", "ok": False,
-                               "detail": "one model missing; no delta computable"})
+                               "detail": "no LCDM fit in this combination; deltas undefined"})
                 continue
-            for model_name, slug in MODEL_SLUG.items():
-                fit = fits.get(f"{combo}|{'w0wa' if slug == 'w0wa_cpl' else 'lcdm'}")
+            for slug, tag in TAG_BY_SLUG.items():
+                fit = fits.get(f"{combo}|{tag}")
                 if not fit:
                     continue
+                dm = _deltas(fits, combo, tag)
+                if dm is None:
+                    continue
                 cid = store.candidate_id(slug)
-                _record_fit(store, cid, combo, fit, source=f"{label}:{combo}|{slug}")
-                store.record_measure(cid, "n_extra_params", d["n_extra_params"],
+                _record_fit(store, cid, combo, fit, source=f"{label}:{combo}|{tag}")
+                store.record_measure(cid, "n_extra_params", dm["n_extra_params"],
                                      combo=combo, source=label)
-                store.record_measure(cid, "delta_chi2_vs_lcdm", d["delta_chi2"],
+                store.record_measure(cid, "delta_chi2_vs_lcdm", dm["delta_chi2"],
                                      combo=combo, source=label)
-                store.record_measure(cid, "delta_aic_vs_lcdm", d["delta_aic"],
+                store.record_measure(cid, "delta_aic_vs_lcdm", dm["delta_aic"],
                                      combo=combo, source=label)
-                store.record_measure(cid, "delta_bic_vs_lcdm", d["delta_bic"],
+                store.record_measure(cid, "delta_bic_vs_lcdm", dm["delta_bic"],
                                      combo=combo, source=label)
                 store.record_measure(cid, "delta_dic_vs_lcdm", combo=combo,
                                      status="unavailable",
@@ -183,11 +205,11 @@ def ingest_fits(store, reports, *, verbose=True):
                 combos_by_candidate.setdefault(slug, set()).add(combo)
 
             # cross-check against the report's own diff block, when it has one
-            if "diffs" in doc and combo in doc["diffs"]:
+            if d_w0wa is not None and "diffs" in doc and combo in doc["diffs"]:
                 rep = doc["diffs"][combo]
-                for key, mine in (("delta_chi2", d["delta_chi2"]),
-                                  ("delta_aic", d["delta_aic"]),
-                                  ("delta_bic", d["delta_bic"])):
+                for key, mine in (("delta_chi2", d_w0wa["delta_chi2"]),
+                                  ("delta_aic", d_w0wa["delta_aic"]),
+                                  ("delta_bic", d_w0wa["delta_bic"])):
                     theirs = rep.get(key)
                     if theirs is None:
                         continue

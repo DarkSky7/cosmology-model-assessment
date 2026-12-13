@@ -64,6 +64,12 @@ OUT_JSON = os.path.join(REPORTS, "stage2_cmb.json")
 
 LCDM_CMB = ["H0", "omch2", "ombh2"]
 W0WA_CMB = ["H0", "omch2", "ombh2", "w", "wa"]
+# Constant-w dark energy: the cheapest genuinely-independent third candidate. It
+# adds one column (w) and fixes nothing else, so the population in the evaluation
+# space goes from 2 to 3 independent models and the projection machinery stops
+# being structurally uncomputable. `wa` is absent from the free list, so CAMB holds
+# it at 0 and this is exactly a one-parameter extension of LCDM.
+W0_CMB = ["H0", "omch2", "ombh2", "w"]
 
 EU_PRIOR = "cosmoviability.cmb.DESIEarlyUniverseCMB"
 CHW_PRIOR = "cosmoviability.cmb.CHW2019DistancePriors"
@@ -112,6 +118,7 @@ def main():
     fits = {}
     for ds_key in ("bao_cmb_eu", "bao_cmb_chw", "pp_bao_cmb_eu"):
         for tag, name, free, ppf in (("lcdm", "Lambda-CDM", LCDM_CMB, False),
+                                     ("w0", "w0CDM", W0_CMB, True),
                                      ("w0wa", "w0waCDM", W0WA_CMB, True)):
             key = "%s|%s" % (ds_key, tag)
             try:

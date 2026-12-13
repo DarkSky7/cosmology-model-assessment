@@ -1,6 +1,6 @@
 # Stage 2 - CMB leg: control fits against published contours
 
-**Generated:** 2026-12-12 16:16:06   **wall:** 164 s
+**Generated:** 2026-12-13 01:54:24   **wall:** 185 s
 
 **Estimator:** minimisation (Powell -> L-BFGS-B) + finite-difference Hessian, errors marginalised (inverse Hessian).
 
@@ -15,13 +15,16 @@
 | model | dataset | k | chi2 | dof | chi2/dof | key params |
 |---|---|---|---|---|---|---|
 | Lambda-CDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 3 | 14.29 | 26 | 0.550 | H0=68.5222 ± 0.2993; ombh2=0.0225262 ± 0.0001242; omch2=0.118197 ± 0.0006693 |
+| w0CDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 4 | 13.88 | 25 | 0.555 | H0=69.1042 ± 0.9442; ombh2=0.0224929 ± 0.0001353; omch2=0.118642 ± 0.0009541; w=-1.02528 ± 0.03895 |
 | w0waCDM | DESI DR2 BAO + CHW 2019 (R,l_A,wb) distance priors | 5 | 6.88 | 24 | 0.287 | H0=64.1084; ombh2=0.0223712 ± 0.0001364; omch2=0.12036 ± 0.001011; w=-0.472858 ± 0.1356; wa=-1.56854 ± 0.4365 |
 | Lambda-CDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 3 | 15.23 | 26 | 0.586 | H0=68.3526 ± 0.2975; ombh2=0.0224117 ± 0.000121; omch2=0.117357 ± 0.0006547 |
+| w0CDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 4 | 14.72 | 25 | 0.589 | H0=68.9934 ± 1.018; ombh2=0.022373 ± 0.0001322; omch2=0.117844 ± 0.0009747; w=-1.02788 ± 0.04206 |
 | w0waCDM | DESI DR2 BAO + DESI (theta*,wb,wbc)CMB prior | 5 | 7.15 | 24 | 0.298 | H0=63.6352; ombh2=0.0222468 ± 0.0001331; omch2=0.119564 ± 0.0009683; w=-0.43623 ± 0.08539; wa=-1.67061 ± 0.3092 |
 | Lambda-CDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 3 | 1421.02 | 1616 | 0.879 | H0=68.2457 ± 0.2916; ombh2=0.0223905 ± 0.0001202; omch2=0.117588 ± 0.0006449 |
+| w0CDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 4 | 1420.20 | 1615 | 0.879 | H0=67.7895 ± 0.5776; ombh2=0.0224286 ± 0.0001274; omch2=0.117101 ± 0.000838; w=-0.978303 ± 0.02356 |
 | w0waCDM | Pantheon+ (M marg.) + DESI DR2 BAO + DESI CMB prior | 5 | 1413.42 | 1614 | 0.876 | H0=67.4916 ± 0.5882; ombh2=0.0223133 ± 0.000132; omch2=0.118662 ± 0.0009635; w=-0.852821 ± 0.04804; wa=-0.523759 ± 0.1836 |
 
-Omega_m (derived): bao_cmb_chw|lcdm = 0.2997; bao_cmb_chw|w0wa = 0.3473; bao_cmb_eu|lcdm = 0.2992; bao_cmb_eu|w0wa = 0.3502; pp_bao_cmb_eu|lcdm = 0.3005; pp_bao_cmb_eu|w0wa = 0.3095
+Omega_m (derived): bao_cmb_chw|lcdm = 0.2997; bao_cmb_chw|w0 = 0.2955; bao_cmb_chw|w0wa = 0.3473; bao_cmb_eu|lcdm = 0.2992; bao_cmb_eu|w0 = 0.2946; bao_cmb_eu|w0wa = 0.3502; pp_bao_cmb_eu|lcdm = 0.3005; pp_bao_cmb_eu|w0 = 0.3036; pp_bao_cmb_eu|w0wa = 0.3095
 
 ## Stage 2 criteria (pre-registered, then graded)
 
