@@ -1,0 +1,112 @@
+{
+  "_comment": [
+    "Seed queue for the evaluation space. Every entry is VERIFIED against the live",
+    "arXiv API before it is stored: `expect` must appear in the returned title, or",
+    "the paper is refused and the mismatch printed. This is the anti-fabrication",
+    "gate -- an arXiv ID conjured from memory is indistinguishable from a real one",
+    "in a citation, and this project must not be able to do that.",
+    "",
+    "Two IDs were checked and REJECTED while building this file, which is why the",
+    "gate exists:",
+    "  2411.06000  believed to be 'Ge et al.' CMB compression -> actually SPT-3G",
+    "              CMB lensing. Not enqueued.",
+    "  gr-qc/0101002 believed to be Chevallier-Polarski 2001 -> actually 'Toward",
+    "              Quantum Gravity II'. Not enqueued; the CPL parametrisation is",
+    "              therefore cited by name only, with no arXiv ID.",
+    "",
+    "`role` is one of: candidate_source | data | prior | method | anchor.",
+    "A paper is not a model: `data`/`prior`/`anchor` papers are inputs to the",
+    "harness, not things to evaluate. Only candidate_source papers spawn candidates."
+  ],
+
+  "papers": [
+    {
+      "arxiv_id": "2503.14738",
+      "role": "anchor",
+      "expect": "DESI DR2 Results II",
+      "why": "The published analysis this harness gates against: Table V, Eqs. 23-25, Appendix A compressed CMB prior."
+    },
+    {
+      "arxiv_id": "2503.14739",
+      "role": "data",
+      "expect": "DESI DR2 Results I",
+      "why": "BAO measurements from Lyman-alpha; same data release as the anchor."
+    },
+    {
+      "arxiv_id": "2404.03002",
+      "role": "anchor",
+      "expect": "DESI 2024 VI",
+      "why": "DESI DR1 extended-dark-energy constraints; the comparison point for the DR1->DR2 shift."
+    },
+    {
+      "arxiv_id": "1808.05724",
+      "role": "prior",
+      "expect": "Distance Priors from Planck Final Release",
+      "why": "Chen-Huang-Wang 2019 compression: our independent (R, l_A, omega_b) CMB check."
+    },
+    {
+      "arxiv_id": "1807.06209",
+      "role": "anchor",
+      "expect": "Planck 2018 results. VI",
+      "why": "Planck 2018 cosmological parameters; the LCDM reference the tension is measured against."
+    },
+    {
+      "arxiv_id": "2404.07312",
+      "role": "method",
+      "expect": "parameter compression",
+      "why": "Compression vs full-modelling systematics -- directly relevant to how far our compressed-prior results can be trusted."
+    }
+  ],
+
+  "candidates": [
+    {
+      "slug": "lcdm",
+      "name": "Lambda-CDM",
+      "source_arxiv_id": null,
+      "family": "reference",
+      "n_free_params": 2,
+      "declares_perturbations": false,
+      "is_nested_in_lcdm": true,
+      "notes": "Reference model. Not sourced from a paper: it is the assumed baseline, and its two numbers here (ombh2 fixed from Planck, M marginalised) are declared in the reports."
+    },
+    {
+      "slug": "w0wa_cpl",
+      "name": "w0waCDM (CPL parametrisation)",
+      "source_arxiv_id": null,
+      "family": "cpl_parametrisation",
+      "n_free_params": 4,
+      "declares_perturbations": false,
+      "is_nested_in_lcdm": true,
+      "notes": "Chevallier & Polarski 2001 + Linder 2003, cited by name. Deliberately NO arXiv ID: the two candidates I checked (gr-qc/0101002 and one other) were different papers, and an unverified ID is worse than none."
+    }
+  ],
+
+  "discovery": [
+    {
+      "query": "all:\"DESI\" AND all:\"dark energy\" AND all:\"tension\"",
+      "role": "candidate_source",
+      "max_results": 8,
+      "family_keywords": {
+        "quintessence": "quintessence",
+        "kinetic": "kinetic",
+        "modified_gravity": "modified gravity",
+        "neutrino": "neutrino",
+        "parametrisation_study": "parameterization",
+        "reconstruction": "reconstruction"
+      }
+    },
+    {
+      "query": "abs:\"w0waCDM\" OR abs:\"w_0 w_a\"",
+      "role": "candidate_source",
+      "max_results": 8,
+      "family_keywords": {
+        "quintessence": "quintessence",
+        "kinetic": "kinetic",
+        "modified_gravity": "modified gravity",
+        "neutrino": "neutrino",
+        "parametrisation_study": "parameterization",
+        "reconstruction": "reconstruction"
+      }
+    }
+  ]
+}

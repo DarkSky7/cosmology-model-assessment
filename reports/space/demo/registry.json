@@ -1,0 +1,351 @@
+{
+ "composites": [
+  {
+   "direction": "higher_better",
+   "formula": "1 - mean over combinations of abs(log(sigma_ratio_vs_published))",
+   "id": "agreement_with_published_precision",
+   "label": "agrees with published precision",
+   "reading": "1.0 = extracts the same information as the published analysis. Below 1 means this pipeline's errors are too tight, which is a property of the inference, not of the model.",
+   "requires": [
+    "sigma_ratio_vs_published"
+   ]
+  },
+  {
+   "direction": "higher_better",
+   "formula": "min over combinations of constraining_power",
+   "id": "constraining_power",
+   "label": "constraining power (prior/posterior width)",
+   "reading": "Higher = the data, not the prior, are setting the constraint (C7).",
+   "requires": [
+    "constraining_power"
+   ]
+  },
+  {
+   "direction": "neutral",
+   "formula": "max over combinations of w0_pull_vs_lcdm",
+   "id": "departure_from_lcdm",
+   "label": "departure from LCDM (max sigma pull)",
+   "reading": "Higher = stronger measured departure from w=-1. NOT merit: this axis is the subject of the study, not its verdict.",
+   "requires": [
+    "w0_pull_vs_lcdm"
+   ]
+  },
+  {
+   "direction": "higher_better",
+   "formula": "-(max over combinations of delta_aic_vs_lcdm)",
+   "id": "evidence_vs_lcdm",
+   "label": "evidence vs LCDM (worst combination)",
+   "reading": "Higher = the candidate is favoured over LCDM by AIC on its weakest combination. Using the worst combination rather than the best is C5 applied to a coordinate: a preference that exists on one sample only is not allowed to become a coordinate.",
+   "requires": [
+    "delta_aic_vs_lcdm",
+    "delta_bic_vs_lcdm"
+   ]
+  },
+  {
+   "direction": "higher_better",
+   "formula": "-(n_free_params)",
+   "id": "parsimony_penalty",
+   "label": "parsimony penalty",
+   "reading": "Higher = fewer parameters. Plain complexity, kept as its own axis so it can be seen rather than folded into a score.",
+   "requires": [
+    "n_extra_params",
+    "n_free_params"
+   ]
+  },
+  {
+   "direction": "neutral",
+   "formula": "max(w0) - min(w0) over combinations",
+   "id": "w0_spread_across_combos",
+   "label": "instability of w0 across combinations",
+   "reading": "Higher = the candidate's own answer moves when the dataset changes. The C5 diagnostic as a coordinate.",
+   "requires": [
+    "w0"
+   ]
+  }
+ ],
+ "directions": [
+  "lower_better",
+  "higher_better",
+  "lower_abs_better",
+  "neutral"
+ ],
+ "families": [
+  "fit",
+  "evidence",
+  "tension",
+  "outcome",
+  "diagnostic",
+  "cost",
+  "metadata"
+ ],
+ "measurement_statuses": [
+  "measured",
+  "refused",
+  "not_computed",
+  "unavailable",
+  "not_applicable"
+ ],
+ "measures": [
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "outcome",
+   "id": "H0",
+   "label": "H0",
+   "reading": "Predicted expansion rate today.",
+   "unit": "km/s/Mpc"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "fit",
+   "id": "chi2",
+   "label": "chi-square at the minimum",
+   "reading": "Goodness of fit in the model's own units. NOT comparable across parameterisations with different free parameters -- use delta_aic for that.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "fit",
+   "id": "chi2_per_dof",
+   "label": "reduced chi-square",
+   "reading": "chi2/dof. Diagnostic only; the likelihood is not Gaussian in the SNe systematics, so a value near 1 is not a validation.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "higher_better",
+   "family": "diagnostic",
+   "id": "constraining_power",
+   "label": "prior width / posterior width",
+   "reading": "C7. A ratio near 1 means the posterior is the prior in disguise, and the quoted constraint is not one.",
+   "unit": "ratio"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "cost",
+   "id": "cpu_seconds",
+   "label": "CPU time",
+   "reading": "Parallelism-corrected cost.",
+   "unit": "s"
+  },
+  {
+   "combo_scoped": false,
+   "direction": "higher_better",
+   "family": "metadata",
+   "id": "declares_perturbations",
+   "label": "declares a perturbation sector",
+   "reading": "C6. 0 means no growth or CMB prediction is defined for this candidate, so those dimensions are 'not_applicable' rather than missing.",
+   "unit": "bool"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "evidence",
+   "id": "delta_aic_vs_lcdm",
+   "label": "Delta AIC (model - LCDM)",
+   "reading": "AIC_model - AIC_LCDM. Negative favours the candidate. Assumes the two models are nested or at least share a likelihood normalisation.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "evidence",
+   "id": "delta_bic_vs_lcdm",
+   "label": "Delta BIC (model - LCDM)",
+   "reading": "BIC_model - BIC_LCDM. Penalises parameters harder than AIC; quoted for the same combinations so the two can disagree out loud.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "higher_better",
+   "family": "evidence",
+   "id": "delta_chi2_vs_lcdm",
+   "label": "Delta chi-square (LCDM - model)",
+   "reading": "Positive means the candidate fits better than LCDM on this combination. Not an evidence statement: you cannot compare 1 free parameter with 2 without the penalty term.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "evidence",
+   "id": "delta_dic_vs_lcdm",
+   "label": "Delta DIC (model - LCDM)",
+   "reading": "Deviance information criterion. Only defined where a posterior exists; absent otherwise rather than approximated from a Hessian.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "fit",
+   "id": "dof",
+   "label": "degrees of freedom",
+   "reading": "n_data - n_free_params for this combination.",
+   "unit": "count"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "diagnostic",
+   "id": "hessian_over_posterior_sigma",
+   "label": "Hessian sigma / posterior sigma",
+   "reading": "How much of the constraint was Gaussiansation. Measured at 0.39-0.48 for this pipeline before the MCMC leg.",
+   "unit": "ratio"
+  },
+  {
+   "combo_scoped": false,
+   "direction": "higher_better",
+   "family": "metadata",
+   "id": "is_nested_in_lcdm",
+   "label": "contains LCDM as a member",
+   "reading": "C8. If false, a Delta-chi-square against LCDM is comparing non-nested models and the likelihood-ratio reading does not apply.",
+   "unit": "bool"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "higher_better",
+   "family": "diagnostic",
+   "id": "min_ess",
+   "label": "minimum effective sample size",
+   "reading": "Below ~500 the tail quantiles are noise.",
+   "unit": "count"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "fit",
+   "id": "n_data",
+   "label": "number of data points",
+   "reading": "Size of the combination's likelihood.",
+   "unit": "count"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "evidence",
+   "id": "n_extra_params",
+   "label": "extra parameters over LCDM",
+   "reading": "Parsimony cost, the currency of AIC/BIC.",
+   "unit": "count"
+  },
+  {
+   "combo_scoped": false,
+   "direction": "neutral",
+   "family": "metadata",
+   "id": "n_free_params",
+   "label": "free parameters",
+   "reading": "Model complexity, before any data are fitted.",
+   "unit": "count"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "outcome",
+   "id": "omega_m",
+   "label": "Omega_m",
+   "reading": "Predicted matter density today.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "diagnostic",
+   "id": "r_minus_one",
+   "label": "Gelman-Rubin R-1",
+   "reading": "Chain convergence. Above ~0.01 the posterior numbers are not usable and are stored as refused.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "outcome",
+   "id": "sigma_H0",
+   "label": "sigma(H0)",
+   "reading": "Absent where the H0 principal axis is BOUNDED/FLAT rather than quadratic.",
+   "unit": "km/s/Mpc"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "outcome",
+   "id": "sigma_omega_m",
+   "label": "sigma(Omega_m)",
+   "reading": "As sigma_H0.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "diagnostic",
+   "id": "sigma_ratio_vs_published",
+   "label": "our sigma / published sigma",
+   "reading": "Comparability diagnostic against the published analysis. 1.0 means the same amount of information was extracted. It is NOT a quality score: a value below 1 was measured here to be the signature of a Hessian ellipse standing in for a banana, not of a better fit.",
+   "unit": "ratio"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "outcome",
+   "id": "sigma_w0",
+   "label": "sigma(w0)",
+   "reading": "Lower means better constrained. Only present when the axis is quadratic and interior (C9); a one-sided limit is stored as a refusal instead.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "outcome",
+   "id": "sigma_wa",
+   "label": "sigma(wa)",
+   "reading": "As sigma_w0, including the C9 restriction.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "outcome",
+   "id": "w0",
+   "label": "w0 (dark-energy EoS today)",
+   "reading": "An output, not a merit. This project exists because the distance from -1 is contested, so no direction can be assigned.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "tension",
+   "id": "w0_pull_vs_lcdm",
+   "label": "|w0+1| / sigma(w0)",
+   "reading": "Distance of w0 from -1 in its own sigma. Rising = greater departure from LCDM. That is a fact about the data, not a merit ordering, and it moves by more than a factor of two between SNe samples (C5).",
+   "unit": "sigma"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "outcome",
+   "id": "wa",
+   "label": "wa (EoS evolution)",
+   "reading": "As w0: a coordinate the model predicts.",
+   "unit": "dimensionless"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "neutral",
+   "family": "tension",
+   "id": "wa_pull_vs_lcdm",
+   "label": "|wa| / sigma(wa)",
+   "reading": "As w0_pull_vs_lcdm.",
+   "unit": "sigma"
+  },
+  {
+   "combo_scoped": true,
+   "direction": "lower_better",
+   "family": "cost",
+   "id": "wall_seconds",
+   "label": "wall clock",
+   "reading": "How long the evaluation took. A refused candidate that cost 3 seconds and one that cost 3 hours are different findings.",
+   "unit": "s"
+  }
+ ]
+}

@@ -95,6 +95,55 @@ mine.H(1.5)   # ValueError: outside the tabulated range — refusing to extrapol
    Ω_DE → 1. At the observed Ω_DE ≈ 0.685, c = 1 predicts w ≈ −0.885. Conversely
    c → ∞ gives w → −1/3, not −1.
 
+## The evaluation space — a queue of papers, navigable in many dimensions
+
+Beyond the fixed control fits, the harness now keeps a **navigable space**: a queue
+of public papers, every fitness measure recorded as a typed and *addressed*
+measurement, and a projection layer that lets you look at the space two or three
+dimensions at a time **with an account of what each view loses**.
+
+Read [`docs/SPACE.md`](docs/SPACE.md) for the design argument. The short version:
+
+- **A model has no bare `w0`** — it has `w0` *given a dataset combination*, because
+  C5 forbids a verdict resting on one combination. So the space's unit is the
+  configuration (model × combination), not the model.
+- **High dimensionality is forced, not chosen.** This repo already refuses a
+  `viability_score`; if a candidate cannot be collapsed to one number, every 2-D
+  picture is a lossy projection, so the projection ships with its losses.
+- **Dimension selection is audited, not asserted.** Pairs are scored on coverage,
+  redundancy (|r|), Fisher discrimination and salience — reported separately, never
+  collapsed. Every view reports `1 − R²` for every other dimension, and
+  `rank_stability` reports each entity's rank *range* across the top-k views instead
+  of a rank.
+- **Absence is a value.** A dimension that exists but was not measured is stored as
+  `refused` / `not_computed` / `not_applicable` **with a reason**.
+- **Papers are fetched, never recalled.** Every arXiv ID must match an `expect`
+  substring in the title returned by the live API, or it is refused. Two IDs recalled
+  from memory were wrong while building this and neither reached the store.
+
+```bash
+python scripts/refresh_queue.py            # verify seeds against the live arXiv API
+python scripts/ingest_fitness.py           # reports/*.json -> typed measurements
+python scripts/project_space.py            # write the space artifacts
+python scripts/build_space_site.py         # write the navigator
+python scripts/navigate_space.py check     # consistency checks, exit 1 on failure
+```
+
+Open **`reports/space/index.html`** in any browser — no server, no CDN. Switch axes,
+see the coverage/status mix and the information-loss panel for that view. The
+navigator recomputes the projection statistics in JavaScript and compares them with
+the Python that generated the file; the `match` badge is two independent
+implementations agreeing to ~1e-9.
+
+**Current state, stated plainly:** 139 dimensions measured over 13 configurations
+from **2 evaluated models**, and 17 queued candidates (15 deferred — no
+implementation). Both spaces correctly report `sufficient: false`, because two
+independent models cannot support a pair ranking, a PCA or a rank stability. The
+machinery is therefore demonstrated on `cosmoviability/synthetic.py`, a clearly
+labelled 40-candidate population with planted structure that is never mixed with real
+measurements — select "synthetic calibration population" in the navigator to see it
+working. The queue is the bottleneck, not the navigation.
+
 ## Rules of honesty (binding on every stage)
 
 - χ²/dof ≈ 1 is never evidence — any free amplitude achieves it.

@@ -18,3 +18,15 @@ DESI/
 
 # MCMC chains are regenerable (scripts/run_mcmc.py) and large
 chains/
+
+# The measurement store is DERIVED (arXiv fetch + the committed reports), so it is
+# a working file, not an artifact of record -- same split as chains/ vs reports/.
+data/space.db
+data/space.db-wal
+data/space.db-shm
+
+# The space artifacts ARE the record: the navigator, the JSON export, the registry
+# and the view report. reports/* ignores the directory, so it must be re-included
+# before its contents can be.
+!reports/space/
+!reports/space/**

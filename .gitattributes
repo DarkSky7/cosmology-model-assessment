@@ -1,19 +1,11 @@
-# Normalise to LF in the repository; git checks out CRLF on Windows if the user
-# prefers it. Without this, a Windows author and a Linux contributor produce
-# whole-file diffs on every touch.
+# Normalise line endings: this repo is authored on Windows (git-bash) and tested on
+# Linux in CI. Without this, every edit rewrites whole files and diffs become noise.
 * text=auto eol=lf
 
-*.py    text eol=lf
-*.md    text eol=lf
-*.yml   text eol=lf
-*.json  text eol=lf
-*.toml  text eol=lf
-LICENSE text eol=lf
-
-*.bat   text eol=crlf
-*.cmd   text eol=crlf
-*.ps1   text eol=crlf
-*.vbs   text eol=crlf
-*.png   binary
-*.zip   binary
-*.crx   binary
+# The navigator is generated but the binary-ish nothing here; keep JSON/MD/HTML LF so
+# the tracked artifacts are byte-stable across machines.
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.yml  text eol=lf
