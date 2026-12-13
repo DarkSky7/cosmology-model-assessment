@@ -5,6 +5,7 @@ venv/
 reports/*
 !reports/*.md
 !reports/criteria.json
+!reports/figures/*.png
 data/raw/
 
 # uv/cobaya: dependencies stay external libraries, never vendored
@@ -13,3 +14,6 @@ packages/
 
 # Cobaya packages_path: third-party likelihood data, downloaded, never committed
 DESI/
+
+# MCMC chains are regenerable (scripts/run_mcmc.py) and large
+chains/

@@ -1,6 +1,0 @@
-sampler:
-  mcmc:
-    converged: false
-    Rminus1_last: 0.0327545879089209
-    burn_in: 0
-    mpi_size: 0
