@@ -1,0 +1,75 @@
+# f*sigma8 RSD compilation -- Kazantzidis & Perivolaropoulos 2018, Table II
+# arXiv:1803.01337v4 (2018). 63 points published 2006-2018.
+# Extracted mechanically by scripts/extract_rsd_table.py from pdftotext -layout
+# output; NOT transcribed by hand and NOT taken from any secondary source.
+# source_pdf_sha256: d17a9d8f1386ba343987a406d55970d0c0b8ffaae3ca4219270dd407dc0068ff
+# columns: index,dataset,z,fsigma8,sigma,ref,year
+# NOT carried: the per-point fiducial cosmology (the Alcock-Paczynski correction
+#   of their Eq. 1.7, measured by the authors at <=3%% for z<1, is not applied).
+#   Points are NOT independent (overlapping samples and repeat analyses of the
+#   same survey) and no full covariance exists -- diagonal errors are an
+#   approximation the source paper also makes, and it over-counts information.
+index,dataset,z,fsigma8,sigma,ref,year
+1,SDSS-LRG,0.35,0.44,0.05,[75],2006
+2,VVDS,0.77,0.49,0.18,[75],2009
+3,2dFGRS,0.17,0.51,0.06,[75],2009
+4,2MRS,0.02,0.314,0.048,[77],2010
+5,SnIa+IRAS,0.02,0.398,0.065,[79],2011
+6,SDSS-LRG-200,0.25,0.3512,0.0583,[80],2011
+7,SDSS-LRG-200,0.37,0.4602,0.0378,[80],2011
+8,SDSS-LRG-60,0.25,0.3665,0.0601,[80],2011
+9,SDSS-LRG-60,0.37,0.4031,0.0586,[80],2011
+10,WiggleZ,0.44,0.413,0.08,[46],2012
+11,WiggleZ,0.6,0.39,0.063,[46],2012
+12,WiggleZ,0.73,0.437,0.072,[46],2012
+13,6dFGS,0.067,0.423,0.055,[81],2012
+14,SDSS-BOSS,0.3,0.407,0.055,[82],2012
+15,SDSS-BOSS,0.4,0.419,0.041,[82],2012
+16,SDSS-BOSS,0.5,0.427,0.043,[82],2012
+17,SDSS-BOSS,0.6,0.433,0.067,[82],2012
+18,Vipers,0.8,0.47,0.08,[83],2013
+19,SDSS-DR7-LRG,0.35,0.429,0.089,[84],2013
+20,GAMA,0.18,0.36,0.09,[86],2013
+21,GAMA,0.38,0.44,0.06,[86],2013
+22,BOSS-LOWZ,0.32,0.384,0.095,[87],2013
+23,SDSS DR10 and DR11,0.32,0.48,0.1,[87],2013
+24,SDSS DR10 and DR11,0.57,0.417,0.045,[87],2013
+25,SDSS-MGS,0.15,0.49,0.145,[89],2015
+26,SDSS-veloc,0.1,0.37,0.13,[90],2015
+27,FastSound,1.4,0.482,0.116,[92],2015
+28,SDSS-CMASS,0.59,0.488,0.06,[94],2016
+29,BOSS DR12,0.38,0.497,0.045,[2],2016
+30,BOSS DR12,0.51,0.458,0.038,[2],2016
+31,BOSS DR12,0.61,0.436,0.034,[2],2016
+32,BOSS DR12,0.38,0.477,0.051,[95],2016
+33,BOSS DR12,0.51,0.453,0.05,[95],2016
+34,BOSS DR12,0.61,0.41,0.044,[95],2016
+35,Vipers v7,0.76,0.44,0.04,[55],2016
+36,Vipers v7,1.05,0.28,0.08,[55],2016
+37,BOSS LOWZ,0.32,0.427,0.056,[96],2016
+38,BOSS CMASS,0.57,0.426,0.029,[96],2016
+39,Vipers,0.727,0.296,0.0765,[97],2016
+40,6dFGS+SnIa,0.02,0.428,0.0465,[98],2016
+41,Vipers,0.6,0.48,0.12,[99],2016
+42,Vipers,0.86,0.48,0.1,[99],2016
+43,Vipers PDR-2,0.6,0.55,0.12,[100],2016
+44,Vipers PDR-2,0.86,0.4,0.11,[100],2016
+45,SDSS DR13,0.1,0.48,0.16,[101],2016
+46,2MTF,0.001,0.505,0.085,[102],2017
+47,Vipers PDR-2,0.85,0.45,0.11,[103],2017
+48,BOSS DR12,0.31,0.469,0.098,[49],2017
+49,BOSS DR12,0.36,0.474,0.097,[49],2017
+50,BOSS DR12,0.4,0.473,0.086,[49],2017
+51,BOSS DR12,0.44,0.481,0.076,[49],2017
+52,BOSS DR12,0.48,0.482,0.067,[49],2017
+53,BOSS DR12,0.52,0.488,0.065,[49],2017
+54,BOSS DR12,0.56,0.482,0.067,[49],2017
+55,BOSS DR12,0.59,0.481,0.066,[49],2017
+56,BOSS DR12,0.64,0.486,0.07,[49],2017
+57,SDSS DR7,0.1,0.376,0.038,[104],2017
+58,SDSS-IV,1.52,0.42,0.076,[105],2018
+59,SDSS-IV,1.52,0.396,0.079,[106],2018
+60,SDSS-IV,0.978,0.379,0.176,[107],2018
+61,SDSS-IV,1.23,0.385,0.099,[107],2018
+62,SDSS-IV,1.526,0.342,0.07,[107],2018
+63,SDSS-IV,1.944,0.364,0.106,[107],2018

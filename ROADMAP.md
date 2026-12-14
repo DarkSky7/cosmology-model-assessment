@@ -266,6 +266,55 @@ interactive.
 
 Turns: 4–8. **Projected: $0.8–2.0** tokens, plus local compute (electricity, not tokens).
 
+## Stage 5 — growth sector (f·σ8), the cheapest needle into C6   ✅ 2026-12-14
+
+Not a numbered stage in the original plan: it is the first observable that touches
+**C6 (perturbation sector)**, which until now was UNMENTIONED by design and forced the
+verdict to `no_verdict_criterion_unmentioned`. Chosen over the alternative proposal
+(amplituhedron / positive-geometry forms) because it reuses everything in place —
+see `docs/AMPLITUHEDRON-ASSESSMENT.md` for that survey and its (measured) dead ends.
+
+What was added: `cosmoviability/rsd.py`, the growth axis in `cosmoviability/theory.py`
+(f·σ8 on the *same* CAMB run as the background), `scripts/verify_growth.py` (6 checks),
+`scripts/run_growth_fit.py` → `reports/growth.md`, and the 63-point dataset in
+`data/rsd/kp2018_fsigma8.csv`, machine-extracted from the publisher's PDF by
+`scripts/extract_rsd_table.py`.
+
+**Published anchors reproduced** (Kazantzidis & Perivolaropoulos 2018, arXiv:1803.01337v4):
+
+- ΛCDM best fit **Ω_m = 0.2739 (+0.0371/−0.0335), σ8 = 0.7794** against their
+  **0.28 / 0.78**
+- tension with Planck15 **6.06 → 1.69 σ** on full → 20 most recent points; theirs
+  4.97 → 0.94 σ (different σ-distance convention, ours is √(ΔᵀC⁻¹Δ); both reported)
+- χ²/dof = 0.51 — error bars are larger than the scatter, which is the same conclusion
+  the source paper reaches and is *why* this is an anchor, not a precision measurement
+
+**Growth alone does not constrain (w0, wa)**: 13 of 25 grid points sit within Δχ² < 1
+and ΛCDM is at Δχ² = 0.80 inside that grid. A single (w0,wa) pair from this dataset would
+be manufactured.
+
+**Three traps this leg cost, each measured**
+
+1. **The growth equation needs its source term.** `D'' + (2 + dlnE/dlna) D' = 0` has no
+   growing mode: the first oracle returned a smooth D(z) and f(0) = 0.18 against a true
+   0.53. With `− (3/2) Ω_m(a) D` restored, CAMB agrees to **0.18%** and γ(z=0) = 0.553.
+2. **CAMB's redshift order.** `camb/model.py` does `sorted(redshifts, reverse=True)` and
+   then prints *"re-sorted (earliest first)"*. The arrays are **descending in z**. An
+   ascending axis was silently right only for the middle element of a 3-z run; the axis
+   is now read from `results.Params.Transfer.PK_redshifts`, never recomputed.
+3. **A published table is not a published dataset.** A web extraction returned a *summary*
+   of Table II, and an arXiv ID recalled from memory (1801.00745) was a quantum-crypto
+   paper. The table is now parsed from the PDF with count/continuity/spot-value assertions
+   and a checksum.
+
+**C6 is NOT closed and must not be upgraded on this evidence.** Linear growth amplitude
+only: no lensing, no C_ℓ spectra, no scale dependence. The honest move is a spec split
+(C6a measured, C6b UNMENTIONED), which touches the machine-validated `refusals.py` ledger
+and is therefore a deliberate decision, not a side effect of this stage.
+
+Effort: ~0.5 day. **Spent: $0.10 off-peak** (`scripts/spend.py --days 1`, measured —
+this session, including the assessment conversation that produced the go-ahead).
+
 ---
 
 ## Running total (token spend, off-peak)
@@ -278,6 +327,7 @@ Turns: 4–8. **Projected: $0.8–2.0** tokens, plus local compute (electricity,
 | 2 validation | partly | 1–2 d | 0.4–0.9 | — |
 | 3 refusal logic | — | 0.5–1 d | 0.2–0.5 | — |
 | 4 full inference (opt) | — | 4–8 d | 0.8–2.0 | — |
+| 5 growth sector (f·σ8) | done 12-14 | 0.5 d | — | 0.10 |
 | **narrow slice (0–3)** | | **2.5–4 d** | **$0.9–2.2** | **$0.21 so far** |
 
 Reuse moved the total down, not up: the first estimate assumed we would write data ingest

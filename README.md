@@ -16,14 +16,30 @@ Delta-chi2(LambdaCDM - w0wa) = 8.08 against their published 8.0; the two indepen
 compressions agree on w0/wa at 0.23/0.19 combined sigma. See `reports/stage2_cmb.md`
 (11/11 checks). **Not closed:** our marginalised errors are ~half DESI's (Hessian ellipse
 vs a curved posterior, and ns/As/tau fixed) — that gap is Stage 4. No verdict on any
-candidate model is produced yet. `ROADMAP.md` = staged plan and spend;
+candidate model is produced yet.
+
+**Growth sector added (2026-12-14).** The harness could not previously see the
+perturbation sector at all, which is why C6 is UNMENTIONED and the verdict is forced to
+`no_verdict_criterion_unmentioned`. `cosmoviability/rsd.py` now wires the 63-point
+f*sigma8 RSD compilation of Kazantzidis & Perivolaropoulos 2018 (arXiv:1803.01337v4,
+Table II — machine-extracted from the PDF, not retyped), computed by CAMB on the *same*
+run as the background. It reproduces the published fit: Omega_m = 0.274, sigma8 = 0.779
+against their 0.28 / 0.78, and the published collapse of the Planck15 tension with
+publication year (ours 6.06 -> 1.69 sigma for the 20 most recent points; theirs
+4.97 -> 0.94). **C6 is not closed** — this is the linear growth amplitude only: no
+lensing, no spectra, no scale dependence. The proposed C6a/C6b split is argued in
+`reports/growth.md` and deliberately *not* applied to the validated ledger.
+
+`ROADMAP.md` = staged plan and spend;
 `docs/VERIFICATION.md` = the L0-L5 ladder; `docs/CRITERIA.md` = pre-registered C1-C9.
 
 ## Verifying it
 
 ```bash
-.venv/Scripts/python.exe -m pytest -q          # 20 offline unit tests
+.venv/Scripts/python.exe -m pytest -q          # 83 offline unit tests
 .venv/Scripts/python.exe scripts/run_fit.py    # Stage 1b control fits, ~70 s, 26 self-checks
+.venv/Scripts/python.exe scripts/verify_growth.py   # growth sector rung 0, 6 checks
+.venv/Scripts/python.exe scripts/run_growth_fit.py  # f*sigma8 fit + report, ~2.5 min
 .venv/Scripts/python.exe scripts/verify_cmb.py # CMB compression vs its published sources, 11 checks
 .venv/Scripts/python.exe scripts/run_cmb_fits.py  # Stage 2 gate vs DESI Table V, ~140 s
 python scripts/check_camb_agreement.py         # theory bridge vs CAMB's own ΛCDM
@@ -49,10 +65,16 @@ cosmoviability/models.py      LCDM | HolographicDE (Li 2004 event horizon) | Tab
 cosmoviability/theory.py      CAMB Theory hook: a model's w(a) -> use_tabulated_w
 cosmoviability/fitkit.py      chi2, analytic M marginalisation, Delta-chi2/AIC/BIC
                               (likelihoods themselves come from Cobaya, not this package)
+cosmoviability/rsd.py         f*sigma8 likelihood: analytic sigma8 marginalisation,
+                              publication-year split, tension metric, growth shape
+data/rsd/kp2018_fsigma8.csv   63-point RSD compilation, machine-extracted from the PDF
 scripts/run_fit.py            control fits + 26 self-checks -> reports/control_fits.{md,json}
+scripts/extract_rsd_table.py  PDF -> CSV (count, index continuity, spot values asserted)
+scripts/verify_growth.py      growth rung 0: CAMB vs independent ODE, ordering trap, dataset
+scripts/run_growth_fit.py     f*sigma8 fit -> reports/growth.{md,json}
 scripts/verify_theory.py      L0: bridge reproduces CAMB's own Lambda-CDM
 scripts/check_likelihood_plumbing.py  L2: our chi2 vs Cobaya's on real data
-tests/                        20 offline unit tests (test_models, test_fitkit)
+tests/                        offline unit tests (test_models, test_fitkit, test_refusals, ...)
 docs/VERIFICATION.md          the L0-L5 verification ladder
 docs/CRITERIA.md              pre-registered criteria C1-C9 + ledger schema
 ROADMAP.md                    stages, effort, projected spend

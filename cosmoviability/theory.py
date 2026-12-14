@@ -55,12 +55,29 @@ def omega_r_of(H0, ombh2=0.02237):
     return gamma * (1.0 + 0.22710731766 * NEFF_DEFAULT) / h2
 
 
-def _base_params(H0, ombh2, omch2):
+def growth_axis(growth_zs=None):
+    """The redshift grid CAMB will actually use for growth, ascending, z=0 included.
+
+    Kept as one function so the axis handed to `set_matter_power` is computed once.
+    `Background` still prefers the axis CAMB reports back over this reconstruction --
+    see the comment in `Background.__init__` for why.
+    """
+    zs = [] if growth_zs is None else [float(z) for z in growth_zs]
+    return np.array(sorted(set([0.0] + zs)), dtype=float)
+
+
+def _base_params(H0, ombh2, omch2, growth_zs=None, dark_energy_model=None):
     pars = camb.CAMBparams()
     pars.set_cosmology(H0=H0, ombh2=ombh2, omch2=omch2, mnu=0.06,
                        num_massive_neutrinos=1)
-    pars.set_matter_power(redshifts=[0.0], kmax=0.1)
+    # Growth (f*sigma8) is rung on the SAME run as the background, so a growth
+    # residual can never be a difference of Boltzmann runs. Redshifts are sorted
+    # ascending BEFORE the call for a reason -- see `GrowthMixin`: CAMB re-sorts
+    # them internally and returns sigma8/fsigma8 in ITS order, not the caller's,
+    # which silently misaligns a data vector if you zip in the order you asked for.
+    pars.set_matter_power(redshifts=list(growth_axis(growth_zs)), kmax=0.4)
     return pars
+
 
 
 class Background:
@@ -71,7 +88,8 @@ class Background:
     classic way to get a 15% "detection").
     """
 
-    def __init__(self, results, H0, ombh2, omch2, label, w_at_0=None):
+    def __init__(self, results, H0, ombh2, omch2, label, w_at_0=None,
+                 growth_z=None):
         self._r = results
         self.H0 = H0
         self.ombh2 = ombh2
@@ -79,6 +97,51 @@ class Background:
         self.label = label
         self.w_at_0 = w_at_0
         self._derived = results.get_derived_params()
+        # Growth arrays come back from CAMB in ITS OWN redshift order, which is not the
+        # order the caller asked for -- and the order CAMB *prints* is a lie.
+        # camb/model.py does `zs = sorted(redshifts, reverse=True)` and then prints
+        # "redshifts have been re-sorted (earliest first)". The stored PK_redshifts --
+        # and therefore the order of get_sigma8()/get_fsigma8() -- is DESCENDING in z.
+        #
+        # So read the axis from CAMB itself instead of recomputing it. A recomputed axis
+        # is a second implementation of the same convention, and here it silently
+        # disagreed with the first: an ascending axis against descending arrays, which
+        # happened to give the right answer only for the middle element of a 3-z run.
+        if growth_z is None:
+            self.growth_z = np.asarray([], dtype=float)
+        else:
+            axis = getattr(getattr(results, "Params", None), "Transfer", None)
+            axis = getattr(axis, "PK_redshifts", None)
+            self.growth_z = np.asarray(
+                axis if axis is not None else growth_z, dtype=float)
+        if len(self.growth_z):
+            self._s8 = np.asarray(results.get_sigma8(), dtype=float)
+            self._fs8 = np.asarray(results.get_fsigma8(), dtype=float)
+            if len(self._s8) != len(self.growth_z):
+                raise RuntimeError("growth array length %d != redshift axis %d"
+                                   % (len(self._s8), len(self.growth_z)))
+
+    # -- growth --------------------------------------------------------------
+    def _growth_index(self, z):
+        i = int(np.argmin(np.abs(self.growth_z - float(z))))
+        if abs(self.growth_z[i] - float(z)) > 1e-9:
+            raise ValueError(
+                "z=%g was not computed in this run; available: %s"
+                % (z, np.array2string(self.growth_z, precision=4)))
+        return i
+
+    def sigma8(self, z):
+        """sigma8(z). NOTE: CAMB returns sigma8(z) for the redshifts it computed."""
+        return float(self._s8[self._growth_index(z)])
+
+    def fsigma8(self, z):
+        """f(z) * sigma8(z) = -d ln sigma8 / d ln(1+z) * sigma8(z)."""
+        return float(self._fs8[self._growth_index(z)])
+
+    def growth_ratio(self, z):
+        """D(z)/D(0), measured as sigma8(z)/sigma8(0) -- linear theory, so exact."""
+        return self.sigma8(z) / self.sigma8(0.0)
+
 
     # -- expansion -----------------------------------------------------------
     def H(self, z):
@@ -113,21 +176,34 @@ class Background:
 
 
 def lcdm(H0=67.4, ombh2=0.02237, omch2=0.12009):
-    """Native CAMB LambdaCDM — the control, and the reference for the identity test."""
+    """Native CAMB LambdaCDM -- the control, and the reference for the identity test."""
     res = camb.get_results(_base_params(H0, ombh2, omch2))
     return Background(res, H0, ombh2, omch2, "camb:LCDM", w_at_0=-1.0)
 
 
-def w0wa(H0=67.4, ombh2=0.02237, omch2=0.12009, w0=-1.0, wa=0.0):
-    """Native CAMB w0waCDM — the second control (two extra parameters vs LambdaCDM)."""
-    pars = _base_params(H0, ombh2, omch2)
-    pars.set_dark_energy(w=w0, wa=wa)
+def lcdm_growth(H0=67.4, ombh2=0.02237, omch2=0.12009, growth_zs=None):
+    """LambdaCDM with f*sigma8 computed on the same run (the f-sigma8 control)."""
+    res = camb.get_results(_base_params(H0, ombh2, omch2, growth_zs))
+    return Background(res, H0, ombh2, omch2, "camb:LCDM+growth", w_at_0=-1.0,
+                      growth_z=growth_axis(growth_zs))
+
+
+def w0wa(H0=67.4, ombh2=0.02237, omch2=0.12009, w0=-1.0, wa=0.0,
+         growth_zs=None, dark_energy_model=None):
+    """Native CAMB w0waCDM -- the second control (two extra parameters vs LambdaCDM)."""
+    pars = _base_params(H0, ombh2, omch2, growth_zs, dark_energy_model)
+    kw = {"w": w0, "wa": wa}
+    if dark_energy_model:
+        kw["dark_energy_model"] = dark_energy_model
+    pars.set_dark_energy(**kw)
     res = camb.get_results(pars)
     return Background(res, H0, ombh2, omch2,
-                      "camb:w0waCDM(w0=%g,wa=%g)" % (w0, wa), w_at_0=w0)
+                      "camb:w0waCDM(w0=%g,wa=%g)" % (w0, wa), w_at_0=w0,
+                      growth_z=growth_axis(growth_zs))
 
 
-def from_w_table(H0, ombh2, omch2, a, w, label="tabulated-w"):
+def from_w_table(H0, ombh2, omch2, a, w, label="tabulated-w", growth_zs=None,
+                 dark_energy_model=None):
     """CAMB run driven by an externally supplied w(a).
 
     `a` must be ascending and cover the range CAMB integrates over; `a_min` in
@@ -144,12 +220,15 @@ def from_w_table(H0, ombh2, omch2, a, w, label="tabulated-w"):
         raise ValueError("a must be strictly ascending")
     if not (a[0] > 0 and a[-1] <= 1.0 + 1e-12):
         raise ValueError("a must lie in (0, 1]")
-    pars = _base_params(H0, ombh2, omch2)
-    pars.set_dark_energy(use_tabulated_w=True,
-                         wde_a_array=a, wde_w_array=w)
+    pars = _base_params(H0, ombh2, omch2, growth_zs, dark_energy_model)
+    kw = {"use_tabulated_w": True, "wde_a_array": a, "wde_w_array": w}
+    if dark_energy_model:
+        kw["dark_energy_model"] = dark_energy_model
+    pars.set_dark_energy(**kw)
     res = camb.get_results(pars)
     return Background(res, H0, ombh2, omch2, label,
-                      w_at_0=float(np.interp(1.0, a, w)))
+                      w_at_0=float(np.interp(1.0, a, w)),
+                      growth_z=growth_axis(growth_zs))
 
 
 def w_table_from_model(model, n=64, a_min=1e-3):
@@ -189,10 +268,12 @@ def rebuild_with_densities(model, Omega_m, Omega_r):
                         % (cls.__name__, exc)) from exc
 
 
-def from_model(model, H0, ombh2, omch2, n=64, a_min=1e-3, label=None):
+def from_model(model, H0, ombh2, omch2, n=64, a_min=1e-3, label=None,
+               growth_zs=None, dark_energy_model=None):
     """Run a `models.Model` through CAMB with Omega_m fixed by the CAMB densities."""
     rebuilt = rebuild_with_densities(model, omega_m_of(H0, ombh2, omch2),
                                      omega_r_of(H0))
     a, w = w_table_from_model(rebuilt, n=n, a_min=a_min)
     return from_w_table(H0, ombh2, omch2, a, w,
-                        label=label or ("model:%s" % getattr(rebuilt, "name", "?")))
+                        label=label or ("model:%s" % getattr(rebuilt, "name", "?")),
+                        growth_zs=growth_zs, dark_energy_model=dark_energy_model)

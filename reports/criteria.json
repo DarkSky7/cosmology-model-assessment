@@ -3,7 +3,7 @@
     "model": "Lambda-CDM + w0waCDM controls fitted through the same harness; no candidate model assessed yet",
     "spec_revision": "cosmoviability 0.1 + stage2 CMB leg (2026-12-12)",
     "data_release": "DESI DR2 (arXiv:2503.14738 v3); Pantheon+ (M marg.); Planck-era compressed CMB priors (DESI Eq.A1/A2; CHW 2019)",
-    "date": "2026-12-12"
+    "date": "2026-12-14"
   },
   "criteria": [
     {
@@ -29,8 +29,8 @@
     {
       "id": "C5",
       "status": "SOLVED",
-      "evidence": "12 combinations fitted and all reported: bao_cmb_chw|lcdm, bao_cmb_chw|w0wa, bao_cmb_eu|lcdm, bao_cmb_eu|w0wa, bao|lcdm, bao|w0wa, pp_bao_cmb_eu|lcdm, pp_bao_cmb_eu|w0wa, pp_bao|lcdm, pp_bao|w0wa, ppshoes_bao|lcdm, ppshoes_bao|w0wa",
-      "measured": 12.0
+      "evidence": "15 combinations fitted and all reported: bao_cmb_chw|lcdm, bao_cmb_chw|w0, bao_cmb_chw|w0wa, bao_cmb_eu|lcdm, bao_cmb_eu|w0, bao_cmb_eu|w0wa, bao|lcdm, bao|w0wa, pp_bao_cmb_eu|lcdm, pp_bao_cmb_eu|w0, pp_bao_cmb_eu|w0wa, pp_bao|lcdm, pp_bao|w0wa, ppshoes_bao|lcdm, ppshoes_bao|w0wa",
+      "measured": 15.0
     },
     {
       "id": "C6",
