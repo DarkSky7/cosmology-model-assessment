@@ -72,12 +72,13 @@ The same model gives different answers on different SNe samples. Per CRITERIA C5
 | C3 | **SOLVED** | verify_fitkit.py L1/L1b |
 | C4 | **SOLVED** | diffs[*].w0_pull_sigma (distinguishability reported as sigma) |
 | C5 | **SOLVED** | diffs over 3 dataset combinations, no best-of-N |
-| C6 | **UNMENTIONED** | — |
+| C6a | **SIDESTEPPED** | linear growth amplitude measured separately: rsd.py + run_growth_fit.py (reports/growth.md); this report is background-level and does not exercise it |
+| C6b | **UNMENTIONED** | — |
 | C7 | **SOLVED** | flat priors stated in BOUNDS; ombh2 fixed and labelled ASSUMED |
 | C8 | **SOLVED** | w0waCDM contains Lambda-CDM at (w=-1, wa=0); stated in report header |
 | C9 | **SOLVED** | eigen-axis classification (PASS/BOUNDED/FLAT); non-quadratic or prior-bounded axes suppress the Gaussian error |
 
-C6 is UNMENTIONED by design: a background-only model has no perturbation sector, so any growth or CMB prediction is refused rather than estimated.
+C6a (linear growth amplitude) is measured in reports/growth.md; this background-level report leaves it SIDESTEPPED. C6b (C_l spectra, lensing, scale dependence) is UNMENTIONED by design, so any prediction at that level is refused rather than estimated.
 
 
 ## Refused by this report
@@ -117,4 +118,4 @@ C6 is UNMENTIONED by design: a background-only model has no perturbation sector,
 - ppshoes_bao|w0wa: SNe chi2/point 0.880 within [0.85,0.95] (measured baseline 0.902) — PASS (0.8797)
 - C5: SNe-sample variation in w0 reported (both samples fitted) — PASS (3.0000)
 
-Wall time: 111 s.
+Wall time: 91 s.

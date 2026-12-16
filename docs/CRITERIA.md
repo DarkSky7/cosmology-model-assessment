@@ -29,7 +29,8 @@ Each is measured by code that already exists, so "passing" is a number, not an o
 | **C3** | Is the estimator unbiased and correctly normalised? | `verify_fitkit.py` (L1) | injection-recovery bias within stated bound; Δχ² calibration on true-ΛCDM mocks |
 | **C4** | Do the data **distinguish** the extra parameter from its ΛCDM value? | `scripts/run_fit.py` | reported as a measurement in σ; "indistinguishable" is a *result*, not a failure |
 | **C5** | Does the verdict survive swapping datasets? | `run_fit.py`, every combination given | every combination reported; no best-of-N |
-| **C6** | Is a growth/CMB prediction even defined? | declared in the model spec | if only H(z) is specified → **prediction refused**, not estimated |
+| **C6a** | Is the linear growth amplitude (f·σ8) predicted and measured? | `cosmoviability/rsd.py`, `verify_growth.py`, `run_growth_fit.py` | the growth axis is computed on the model's own CAMB background and fitted to 63 RSD points; published anchors reproduced |
+| **C6b** | Is the full perturbation sector (C_ℓ spectra, lensing, scale dependence) specified? | declared in the model spec | if only H(z) + linear growth is specified → **prediction refused**, not estimated |
 | **C7** | Is the posterior prior-dominated? | prior width vs posterior width | ratio reported; if prior-dominated, interval labelled uninformative |
 | **C8** | Is ΛCDM a member of the candidate family? | model spec | if yes, stated up front: "a good fit is not evidence for the candidate" |
 | **C9** | Is every quoted σ a real measurement (quadratic surface, interior minimum)? | eigen-axis classification in `run_fit.fit` (`PASS`/`BOUNDED`/`FLAT`) | σ quoted only on `PASS` axes; a `BOUNDED` axis gets a one-sided limit and a `FLAT`/non-quadratic axis gets no σ at all |
@@ -97,7 +98,8 @@ L5 needs a fixture that **must be refused**, and that is only testable if the le
   "assessment": {"model": "...", "spec_revision": "...", "data_release": "...", "date": "..."},
   "criteria": [
     {"id": "C1", "status": "SOLVED", "evidence": "verify_theory.py", "measured": 5.8e-16},
-    {"id": "C6", "status": "UNMENTIONED", "evidence": null}
+    {"id": "C6a", "status": "SOLVED", "evidence": "run_growth_fit.py"},
+    {"id": "C6b", "status": "UNMENTIONED", "evidence": null}
   ],
   "nested_in_lcdm": true,
   "refusals": ["bayes_factor", "growth_prediction", "single_combination_verdict"],
@@ -119,7 +121,7 @@ Extending the rules already in `ROADMAP.md`:
 - No single "viability score".
 - No Bayes factor without a stated prior **and** convergence diagnostics. (Under Stage 1b we do
   *minimisation*, not nested sampling — so **no Bayes factor at all** until Stage 4.)
-- No growth/CMB prediction when the perturbation sector is unspecified (C6).
+- No growth/CMB prediction when the perturbation sector is unspecified (C6b). The linear f·σ8 amplitude (C6a) is measured and may be quoted; anything beyond it may not.
 - No verdict from one dataset combination (C5) — DESI's evolving-DE significance moves
   **2.8σ → 4.2σ** on the SNe sample alone.
 - **No verdict when any criterion is UNMENTIONED** — the report names the gap or refuses.
@@ -162,7 +164,9 @@ Two enforcement details worth knowing, because both were bugs first:
    stays in `refusals` until the chains report R−1 < 0.05 on w0 and wa and ESS > 500;
    before that the ledger refuses the interval instead of approximating it with a Hessian.
 
-Current ledger (2026-12-12): C1–C5, C8, C9 SOLVED; **C6 UNMENTIONED by design** (no
-perturbation sector → growth/CMB prediction refused); C7 measured once the posterior
-exists. Because C6 is UNMENTIONED, the verdict is forced to
-`no_verdict_criterion_unmentioned` — the spec's §5 rule doing its job on our own output.
+Current ledger (2026-12-15, after the C6 split): C1–C5, C6a, C7–C9 SOLVED; **C6b
+UNMENTIONED by design** (no C_ℓ spectra, lensing or scale dependence), which still forces
+the verdict to `no_verdict_criterion_unmentioned` — the spec's §5 rule doing its job on our
+own output. C6a was split out on 2026-12-14 when the linear growth amplitude was measured
+(`reports/growth.md`): a SOLVED row with a number behind it, added to the ledger without
+changing the verdict.

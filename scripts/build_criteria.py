@@ -29,7 +29,7 @@ from cosmoviability import refusals as R  # noqa: E402
 REPORTS = os.path.join(ROOT, "reports")
 OUT = os.path.join(REPORTS, "criteria.json")
 
-SCANNED = ("control_fits.md", "stage2_cmb.md", "mcmc_posterior.md")
+SCANNED = ("control_fits.md", "stage2_cmb.md", "mcmc_posterior.md", "growth.md")
 
 
 def load(name):
@@ -80,6 +80,7 @@ def main():
     control = load("control_fits.json")
     stage2 = load("stage2_cmb.json")
     mcmc = load("mcmc_posterior.json")
+    growth = load("growth.json")
 
     if not control and not stage2:
         raise SystemExit("no measurement reports found -- run run_fit.py / run_cmb_fits.py")
@@ -91,7 +92,8 @@ def main():
     combos = sorted(fits)
 
     post_ok, post_why = posterior_usable(mcmc)
-    led = R.build_ledger(fits, combos, posterior=(mcmc if post_ok else None))
+    led = R.build_ledger(fits, combos, posterior=(mcmc if post_ok else None),
+                         growth=growth)
 
     # ---- C7 computed, not asserted: prior width vs 68% posterior width
     if post_ok and mcmc.get("posterior"):

@@ -515,10 +515,15 @@ def _ledger(fits, diffs, bad):
          "evidence": "diffs[*].w0_pull_sigma (distinguishability reported as sigma)"},
         {"id": "C5", "status": status("ppshoes_bao" in diffs),
          "evidence": "diffs over 3 dataset combinations, no best-of-N"},
-        {"id": "C6", "status": "UNMENTIONED",
+        {"id": "C6a", "status": "SIDESTEPPED",
+         "evidence": "linear growth amplitude measured separately: rsd.py + "
+                     "run_growth_fit.py (reports/growth.md); this report is "
+                     "background-level and does not exercise it",
+         "note": "C6a is answered for the restricted case (linear f*sigma8 only)"},
+        {"id": "C6b", "status": "UNMENTIONED",
          "evidence": None,
-         "note": "no perturbation sector in a background-level model -> growth/CMB "
-                 "prediction REFUSED, so this row is deliberately unaddressed"},
+         "note": "no perturbation sector beyond the linear growth amplitude -> C_l "
+                 "spectra, lensing and scale-dependent growth predictions REFUSED"},
         {"id": "C7", "status": "SOLVED",
          "evidence": "flat priors stated in BOUNDS; ombh2 fixed and labelled ASSUMED"},
         {"id": "C8", "status": "SOLVED",
@@ -610,8 +615,10 @@ def _write_markdown(rep):
     A("|---|---|---|")
     for r in rep["criteria"]:
         A("| %s | **%s** | %s |" % (r["id"], r["status"], r.get("evidence") or "—"))
-    A("\nC6 is UNMENTIONED by design: a background-only model has no perturbation sector, "
-      "so any growth or CMB prediction is refused rather than estimated.\n")
+    A("\nC6a (linear growth amplitude) is measured in reports/growth.md; this "
+      "background-level report leaves it SIDESTEPPED. C6b (C_l spectra, lensing, scale "
+      "dependence) is UNMENTIONED by design, so any prediction at that level is refused "
+      "rather than estimated.\n")
 
     A("\n## Refused by this report\n")
     for r in rep["refusals"]:

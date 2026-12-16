@@ -1,15 +1,18 @@
-"""f*sigma8 growth-rate likelihood — the growth sector (criterion C6, linear part).
+"""f*sigma8 growth-rate likelihood — the growth sector (criterion C6a).
 
 WHY THIS EXISTS
     Every likelihood wired into this harness before now was *background-level*: SNe, BAO
     and the compressed CMB all measure geometry (H(z), distances, theta*). None of them
-    sees how structure grows. `docs/CRITERIA.md` therefore carries C6
-    (perturbation sector) as **UNMENTIONED by design**, and that single row is what forces
-    the whole report's verdict to `no_verdict_criterion_unmentioned`.
+    sees how structure grows. `docs/CRITERIA.md` therefore carried C6 (perturbation
+    sector) as **UNMENTIONED by design**, and that single row forced the whole report's
+    verdict to `no_verdict_criterion_unmentioned`.
 
-    An RSD measurement of f*sigma8(z) is the cheapest observable that touches C6: it is a
+    An RSD measurement of f*sigma8(z) is the cheapest observable that touches it: it is a
     growth quantity, it is published, and CAMB already computes it on the run that produces
-    the background. This module wires it. It does NOT close C6 -- see WHAT THIS DOES NOT DO.
+    the background. This module wires it, and since 2026-12-15 the criterion is split:
+    **C6a** = this linear growth amplitude (measured here), **C6b** = C_l spectra, lensing
+    and scale dependence (still UNMENTIONED, and still what forces the verdict). Measuring
+    C6a does NOT close C6b -- see WHAT THIS DOES NOT DO.
 
 THE MODEL SHAPE (and why the amplitude is free, not derived)
     f*sigma8(z) = sigma8(0) * f(z) * D(z)/D(0)
@@ -39,10 +42,10 @@ WHAT THIS DOES NOT DO -- stated here so no report can quietly forget it
     3. **Linear growth only.** No f_R, no scale dependence, no massive-neutrino free
        streaming beyond what CAMB includes, no non-linear RSD modelling. This is a null-test
        needle, not an RSD analysis pipeline.
-    4. **It does not close C6.** C6 asks for the perturbation sector; this is one corner of
-       it (linear growth amplitude). CMB lensing, the full C_l spectra and sigma8's own
-       scale dependence remain unmentioned. Do not upgrade C6 to SOLVED on the strength of
-       this module.
+    4. **It does not close C6b.** The criterion is split (2026-12-15): C6a is the linear
+       growth amplitude measured here; C6b is CMB lensing, the full C_l spectra and
+       sigma8's own scale dependence, which remain UNMENTIONED. Do not upgrade C6b on the
+       strength of this module.
 """
 
 import csv

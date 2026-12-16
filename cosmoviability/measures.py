@@ -187,8 +187,8 @@ MEASURES = {m.id: m for m in [
        "Model complexity, before any data are fitted."),
     _m("declares_perturbations", "declares a perturbation sector", "metadata",
        "bool", "higher_better",
-       "C6. 0 means no growth or CMB prediction is defined for this candidate, so "
-       "those dimensions are 'not_applicable' rather than missing."),
+       "C6b. 0 means no perturbation sector beyond the linear growth amplitude, so "
+       "C_l/lensing dimensions are 'not_applicable' rather than missing."),
     _m("is_nested_in_lcdm", "contains LCDM as a member", "metadata", "bool",
        "higher_better",
        "C8. If false, a Delta-chi-square against LCDM is comparing non-nested "

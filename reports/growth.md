@@ -47,9 +47,9 @@ Fitting (w0, wa) to f·σ8 with Ω_m fixed, **13 of 25** grid points lie within 
 
 **χ²/dof ≈ 0.51 is a measurement, not a nuisance.** It is far below 1, which says the quoted error bars are *larger* than the scatter — consistent with the source paper's own observation that f·σ8 error bars may be overestimated, and with our diagonal treatment of non-independent points. It is why the fit is quoted as a direction and an anchor, not as a competitive precision measurement.
 
-## C6 is still not closed
+## C6a is measured; C6b is still not closed
 
-This adds the **linear growth amplitude** to the perturbation sector and nothing else. Still missing, and still refused by the report: CMB lensing, the full C_ℓ spectra, scale-dependent growth, and any f_R. The honest ledger reading is a **proposed split** — C6a (linear growth) as a measured row, C6b (spectra, lensing, scale dependence) as UNMENTIONED — and that is a deliberate change to a machine-validated spec (`refusals.py`, `docs/CRITERIA.md`, `tests/test_refusals.py`), not a silent edit. Until that split is made, the verdict stays `no_verdict_criterion_unmentioned` on purpose.
+The criterion was **split on 2026-12-15** (`refusals.py`, `docs/CRITERIA.md`, `tests/test_refusals.py`, ROADMAP Stage 5b): **C6a** is the linear growth amplitude — this report, a SOLVED row with the numbers above behind it — and **C6b** is the rest of the perturbation sector, still UNMENTIONED. Still missing, and still refused by the report: CMB lensing, the full C_ℓ spectra, scale-dependent growth, and any f_R. Because C6b is UNMENTIONED, the verdict is still `no_verdict_criterion_unmentioned` on purpose.
 
 ## Reproduce
 

@@ -315,6 +315,29 @@ and is therefore a deliberate decision, not a side effect of this stage.
 Effort: ~0.5 day. **Spent: $0.10 off-peak** (`scripts/spend.py --days 1`, measured —
 this session, including the assessment conversation that produced the go-ahead).
 
+## Stage 5b — C6 split into C6a (measured) / C6b (UNMENTIONED)   ✅ 2026-12-15
+
+The deliberate, tested spec change Stage 5 left as Mike's call. On his go-ahead:
+
+- `cosmoviability/refusals.py`: closed set now carries **C6a** (linear growth amplitude,
+  instrument `rsd.py` + `run_growth_fit.py`) and **C6b** (C_ℓ spectra, lensing, scale
+  dependence, instrument: declared perturbation sector). `build_ledger(..., growth=...)`
+  marks C6a SOLVED only when a measured growth record is supplied — without one it stays
+  UNMENTIONED, so the split cannot become a free upgrade. `growth_prediction` refusal
+  reason rewritten to say what is computed (C6a) and what is refused (C6b).
+- `scripts/build_criteria.py` feeds `reports/growth.json` in and scans `growth.md` too.
+- `run_fit.py` (control fits, background-level) marks C6a SIDESTEPPED, C6b UNMENTIONED;
+  `run_growth_fit.py` report section retitled; `rsd.py` docstring, `synthetic.py`,
+  `measures.py`, `ingest_fitness.py` (C6a harness-level, C6b per candidate) follow.
+- `tests/test_refusals.py`: 4 new tests (C6 absent from the closed set, C6a not claimed
+  without a record, a growth record solves C6a while the verdict stays forced, a positive
+  verdict with C6b UNMENTIONED is rejected). **87 pass** (was 83).
+- Regenerated: `control_fits.{md,json}` (26 self-checks pass), `growth.{md,json}`,
+  `criteria.json` → **LEDGER VALID, REPORTS CLEAN**.
+
+Ledger now: C1–C5, **C6a**, C7–C9 SOLVED; **C6b UNMENTIONED**; verdict still
+`no_verdict_criterion_unmentioned` (C6b is the row that forces it).
+
 ---
 
 ## Running total (token spend, off-peak)

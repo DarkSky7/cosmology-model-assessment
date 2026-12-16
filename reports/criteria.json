@@ -3,7 +3,7 @@
     "model": "Lambda-CDM + w0waCDM controls fitted through the same harness; no candidate model assessed yet",
     "spec_revision": "cosmoviability 0.1 + stage2 CMB leg (2026-12-12)",
     "data_release": "DESI DR2 (arXiv:2503.14738 v3); Pantheon+ (M marg.); Planck-era compressed CMB priors (DESI Eq.A1/A2; CHW 2019)",
-    "date": "2026-12-14"
+    "date": "2026-12-15"
   },
   "criteria": [
     {
@@ -33,10 +33,17 @@
       "measured": 15.0
     },
     {
-      "id": "C6",
+      "id": "C6a",
+      "status": "SOLVED",
+      "evidence": "rsd.py + run_growth_fit.py: 63 RSD points; Omega_m=0.2739, sigma8=0.7794 vs published 0.28/0.78; Planck15 tension 6.06 -> 1.69 sigma (full -> latest, ours; theirs 4.97 -> 0.94); verify_growth.py 6 checks",
+      "note": "linear growth amplitude only: no lensing, no C_l spectra, no scale dependence -- that is C6b, which stays UNMENTIONED",
+      "measured": 0.2738722596872949
+    },
+    {
+      "id": "C6b",
       "status": "UNMENTIONED",
       "evidence": null,
-      "note": "background-only model: no perturbation sector, so growth/CMB predictions are REFUSED rather than estimated"
+      "note": "C_l spectra, CMB lensing and scale-dependent growth: the model specifies a background (plus, since 2026-12-14, the linear growth amplitude) and nothing else, so predictions at that level are REFUSED rather than estimated"
     },
     {
       "id": "C7",

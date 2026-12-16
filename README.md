@@ -19,16 +19,17 @@ vs a curved posterior, and ns/As/tau fixed) — that gap is Stage 4. No verdict 
 candidate model is produced yet.
 
 **Growth sector added (2026-12-14).** The harness could not previously see the
-perturbation sector at all, which is why C6 is UNMENTIONED and the verdict is forced to
+C6b part of the perturbation sector at all, which is why C6b is UNMENTIONED and the verdict is forced to
 `no_verdict_criterion_unmentioned`. `cosmoviability/rsd.py` now wires the 63-point
 f*sigma8 RSD compilation of Kazantzidis & Perivolaropoulos 2018 (arXiv:1803.01337v4,
 Table II — machine-extracted from the PDF, not retyped), computed by CAMB on the *same*
 run as the background. It reproduces the published fit: Omega_m = 0.274, sigma8 = 0.779
 against their 0.28 / 0.78, and the published collapse of the Planck15 tension with
 publication year (ours 6.06 -> 1.69 sigma for the 20 most recent points; theirs
-4.97 -> 0.94). **C6 is not closed** — this is the linear growth amplitude only: no
-lensing, no spectra, no scale dependence. The proposed C6a/C6b split is argued in
-`reports/growth.md` and deliberately *not* applied to the validated ledger.
+4.97 -> 0.94). **C6 is split (2026-12-15)**: C6a (linear growth amplitude, this
+result) is SOLVED, C6b (lensing, spectra, scale dependence) stays UNMENTIONED — the
+verdict is unchanged. The split is in `refusals.py`, `docs/CRITERIA.md` and
+`tests/test_refusals.py`.
 
 `ROADMAP.md` = staged plan and spend;
 `docs/VERIFICATION.md` = the L0-L5 ladder; `docs/CRITERIA.md` = pre-registered C1-C9.

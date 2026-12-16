@@ -314,23 +314,25 @@ def ingest_criteria(store, reports, *, verbose=True):
     C1/C2/C3 are harness plumbing and C4/C5 are per-combination; they are
     evaluated once for the assessment in reports/criteria.json.  Attributing them
     to every candidate would claim each model was separately audited, which is not
-    true.  C6 (perturbation sector) and C8 (LCDM nested) ARE model properties, so
-    those are recorded per candidate from the candidate's own declaration.
+    true.  C6a (linear f*sigma8, computed from whatever background CAMB gets) is
+    harness-level too; C6b (the rest of the perturbation sector) and C8 (LCDM
+    nested) ARE model properties, recorded per candidate from its own declaration.
     """
     doc = _load(reports / "criteria.json")
-    harness_level = {"C1", "C2", "C3", "C4", "C5", "C7", "C9"}
+    harness_level = {"C1", "C2", "C3", "C4", "C5", "C6a", "C7", "C9"}
     recorded = 0
     for slug in MODEL_SLUG.values():
         cid = store.candidate_id(slug)
         row = next((c for c in store.candidates() if c["slug"] == slug), {})
         dec = row.get("declares_perturbations")
         nested = row.get("is_nested_in_lcdm")
-        store.set_criterion(cid, "C6",
+        store.set_criterion(cid, "C6b",
                             "SOLVED" if dec else "UNMENTIONED",
                             "perturbation sector declared by the candidate spec"
                             if dec else
-                            "background-only H(z): no perturbation sector, so no "
-                            "growth or CMB prediction is defined (C6)")
+                            "background-only H(z) plus the linear growth amplitude "
+                            "(C6a): no C_l spectra, lensing or scale dependence, so "
+                            "predictions at that level are refused (C6b)")
         store.set_criterion(cid, "C8",
                             "SOLVED" if nested else "FAILED",
                             "contains LCDM at (w=-1, wa=0)" if nested
@@ -354,8 +356,8 @@ def ingest_criteria(store, reports, *, verbose=True):
                              reason="LCDM has no extra axis, so prior-vs-posterior "
                                     "width is not the question being asked")
     if verbose:
-        print(f"criteria: C6/C8 per candidate for {recorded} candidates; "
-              f"C1-C5,C7,C9 marked NOT_APPLICABLE per candidate (harness-level)")
+        print(f"criteria: C6b/C8 per candidate for {recorded} candidates; "
+              f"C1-C5,C6a,C7,C9 marked NOT_APPLICABLE per candidate (harness-level)")
     return doc.get("verdict")
 
 

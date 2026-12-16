@@ -95,7 +95,8 @@ def build(n=40, seed=11):
         # 3 candidates get the sparse dimension; the other 37 do not have a row at all
         if i < 3:
             add("delta_dic_vs_lcdm", rng.normal(0, 1), COMBOS[0])
-        for crit, st in (("C6", "SOLVED" if fam in ("alpha", "gamma") else "UNMENTIONED"),
+        for crit, st in (("C6a", "SOLVED" if fam in ("alpha", "gamma") else "UNMENTIONED"),
+                         ("C6b", "UNMENTIONED"),
                          ("C8", "SOLVED" if fam != "delta" else "FAILED")):
             criteria.append({"candidate_id": cid, "criterion_id": crit,
                              "status": st, "evidence": "synthetic",

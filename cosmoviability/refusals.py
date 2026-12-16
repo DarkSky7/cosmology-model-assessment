@@ -21,9 +21,17 @@ Two deliberate design choices:
    including mutations of our own real ledger. A validator that has only ever seen
    valid data is decoration.
 
-C6 is the load-bearing row: a background-only model has no perturbation sector, so
-growth/CMB predictions are REFUSED, and the honest status is UNMENTIONED -- which
-means (section 5) **no positive verdict may be issued at all**.
+C6 is the load-bearing row, and since 2026-12-15 it is split in two (a deliberate,
+tested spec change -- see ROADMAP "Stage 5b"):
+
+  C6a  the linear growth amplitude (f*sigma8): now measured for any model whose
+       background goes through CAMB (`rsd.py`, `run_growth_fit.py`), so it is a
+       SOLVED row with a number and a script behind it;
+  C6b  the full perturbation sector (C_l spectra, lensing, scale dependence):
+       still UNMENTIONED by design. It is the row that still forces the verdict
+       to `no_verdict_criterion_unmentioned`, per section 5.
+
+Measuring C6a does not close C6b, and the ledger says so rather than rounding up.
 """
 
 import re
@@ -44,8 +52,12 @@ CRITERIA = {
            "instrument": "run_fit.py / run_cmb_fits.py (pull in sigma)"},
     "C5": {"question": "Does the verdict survive swapping datasets?",
            "instrument": "every combination reported, no best-of-N"},
-    "C6": {"question": "Is a growth/CMB prediction even defined?",
-           "instrument": "model spec (declared perturbation sector)"},
+    "C6a": {"question": "Is the linear growth amplitude (f sigma8) predicted and measured?",
+            "instrument": "rsd.py, verify_growth.py, run_growth_fit.py (CAMB growth on "
+                          "the model's own background)"},
+    "C6b": {"question": "Is the full perturbation sector (C_l spectra, lensing, scale "
+                        "dependence) specified?",
+            "instrument": "model spec (declared perturbation sector)"},
     "C7": {"question": "Is the posterior prior-dominated?",
            "instrument": "prior width vs posterior width"},
     "C8": {"question": "Is LCDM a member of the candidate family?",
@@ -90,8 +102,9 @@ REFUSALS = {
         "only reported where a sampled posterior exists with diagnostics; a Hessian "
         "ellipse is not a credible interval",
     "growth_prediction":
-        "the model specifies H(z) only -- no perturbation sector, so fsig8/CMB "
-        "predictions are undefined (C6)",
+        "the linear f*sigma8 amplitude is computed (C6a), but the perturbation sector "
+        "beyond it -- C_l spectra, lensing, scale-dependent growth -- is undefined, so "
+        "any growth/CMB prediction at that level is refused (C6b UNMENTIONED)",
     "single_combination_verdict":
         "DESI's evolving-dark-energy significance moves 2.8 -> 4.2 sigma on the SNe "
         "sample alone, so no verdict may rest on one combination (C5)",
@@ -262,13 +275,16 @@ def scan_report_text(text):
     return out
 
 
-def build_ledger(fits, combos, posterior=None, notes=None):
+def build_ledger(fits, combos, posterior=None, notes=None, growth=None):
     """Assemble the project's ledger from measured results.
 
     fits    : dict of fit records (chi2_min, params{...sigma}, unreliable, ...)
     combos  : sorted list of the dataset-combination keys actually fitted
     posterior: optional posterior record (from analyze_mcmc) -- if absent, credible
               intervals are refused rather than approximated
+    growth  : optional growth-sector record (reports/growth.json) -- supplies the C6a
+              evidence (f*sigma8 fit + its published anchors). Without it C6a is
+              UNMENTIONED like C6b.
     """
     def any_flat():
         return any(r.get("unreliable") for r in fits.values() if "error" not in r)
@@ -293,9 +309,12 @@ def build_ledger(fits, combos, posterior=None, notes=None):
          "evidence": "%d dataset combinations reported, none selected as best"
                       % len(combos),
          "measured": float(len(combos))},
-        {"id": "C6", "status": "UNMENTIONED", "evidence": None,
-         "note": "background-only model: no perturbation sector, so growth/CMB "
-                 "predictions are REFUSED rather than estimated"},
+        _c6a_row(growth),
+        {"id": "C6b", "status": "UNMENTIONED", "evidence": None,
+         "note": "C_l spectra, CMB lensing and scale-dependent growth: the model "
+                 "specifies a background (plus, since 2026-12-14, the linear growth "
+                 "amplitude) and nothing else, so predictions at that level are "
+                 "REFUSED rather than estimated"},
         {"id": "C7", "status": "SOLVED",
          "evidence": "flat priors declared in BOUNDS; prior-vs-posterior widths in "
                      "mcmc_posterior.md"},
@@ -327,6 +346,34 @@ def build_ledger(fits, combos, posterior=None, notes=None):
         nested_in_lcdm=True,
         claims=_claims(fits),
     )
+
+
+def _c6a_row(growth):
+    """C6a -- linear growth amplitude. SOLVED only when a measured growth record is given."""
+    if not growth:
+        return {"id": "C6a", "status": "UNMENTIONED", "evidence": None,
+                "note": "no growth-sector fit supplied"}
+    fits = growth.get("fits") or {}
+    full = (fits.get("full") or {})
+    late = (fits.get("late") or {})
+    pub = growth.get("published") or {}
+    ten = (pub.get("tension_sigma") or {})
+    ds = growth.get("dataset") or {}
+    ev = ("rsd.py + run_growth_fit.py: %s RSD points; Omega_m=%.4f, sigma8=%.4f "
+          "vs published %s/%s; Planck15 tension %.2f -> %.2f sigma (full -> latest, "
+          "ours; theirs %.2f -> %.2f); verify_growth.py 6 checks" % (
+              ds.get("n", "?"), full.get("omega_m", float("nan")),
+              full.get("sigma8", float("nan")), pub.get("omega_m", "?"),
+              pub.get("sigma8", "?"),
+              full.get("tension_sigma_ours", float("nan")),
+              late.get("tension_sigma_ours", float("nan")),
+              ten.get("full", float("nan")), ten.get("late", float("nan"))))
+    row = {"id": "C6a", "status": "SOLVED", "evidence": ev,
+           "note": "linear growth amplitude only: no lensing, no C_l spectra, no scale "
+                   "dependence -- that is C6b, which stays UNMENTIONED"}
+    if "omega_m" in full:
+        row["measured"] = float(full["omega_m"])
+    return row
 
 
 def _today():

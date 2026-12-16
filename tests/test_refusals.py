@@ -65,7 +65,7 @@ def test_illegal_status_is_rejected():
 
 # ---------------------------------------------------------------- refusals
 def test_unmentioned_with_no_refusals_is_rejected():
-    led = valid_ledger()          # build_ledger makes C6 UNMENTIONED
+    led = valid_ledger()          # build_ledger leaves C6b UNMENTIONED
     led["refusals"] = []
     v = R.validate_ledger(led)
     assert any("refusals is empty" in m for m in v), v
@@ -95,7 +95,7 @@ def test_evidence_number_present_is_rejected():
 
 # ---------------------------------------------------------------- verdicts
 def test_verdict_during_unmentioned_is_rejected():
-    led = valid_ledger()          # C6 is UNMENTIONED
+    led = valid_ledger()          # C6b is UNMENTIONED
     led["verdict"] = "distinguishable_from_lcdm_at_stated_sigma"
     v = R.validate_ledger(led)
     assert any("UNMENTIONED" in m for m in v), v
@@ -113,6 +113,54 @@ def test_missing_version_is_rejected():
     led["assessment"]["data_release"] = ""
     v = R.validate_ledger(led)
     assert any("data_release" in m for m in v), v
+
+
+# ---------------------------------------------------------------- C6 split (2026-12-15)
+def test_c6_is_split_into_measured_and_unmentioned():
+    """C6a (linear f*sigma8) is measurable; C6b (the rest of the perturbation sector)
+    is the UNMENTIONED row. The old single C6 must be gone from the closed set."""
+    assert "C6a" in R.CRITERIA and "C6b" in R.CRITERIA
+    assert "C6" not in R.CRITERIA
+
+
+def test_c6a_is_only_claimed_with_a_growth_record():
+    """Without a growth record C6a must NOT be SOLVED -- the split must not become a
+    free upgrade."""
+    led = valid_ledger()
+    row = next(c for c in led["criteria"] if c["id"] == "C6a")
+    assert row["status"] == "UNMENTIONED", row
+
+
+def test_growth_record_solves_c6a_but_leaves_verdict_forced():
+    growth = {
+        "dataset": {"n": 63},
+        "fits": {"full": {"omega_m": 0.2739, "sigma8": 0.7794, "tension_sigma_ours": 6.06},
+                 "late": {"tension_sigma_ours": 1.69}},
+        "published": {"omega_m": 0.28, "sigma8": 0.78,
+                      "tension_sigma": {"full": 4.97, "late": 0.94}},
+    }
+    fits = {"bao_cmb_eu|w0wa": {"chi2_min": 7.15, "unreliable": {}, "at_bound": [],
+                                "params": {}}}
+    led = R.build_ledger(fits, ["bao_cmb_eu", "bao_cmb_chw"], growth=growth)
+    assert R.validate_ledger(led) == []
+    rows = {c["id"]: c for c in led["criteria"]}
+    assert rows["C6a"]["status"] == "SOLVED", rows["C6a"]
+    assert rows["C6a"]["measured"] == 0.2739
+    assert rows["C6b"]["status"] == "UNMENTIONED", rows["C6b"]
+    # C6b being UNMENTIONED still forces the refusal verdict
+    assert led["verdict"] == "no_verdict_criterion_unmentioned"
+
+
+def test_positive_verdict_with_c6b_unmentioned_is_rejected():
+    growth = {"dataset": {"n": 63},
+              "fits": {"full": {"omega_m": 0.27, "sigma8": 0.78}},
+              "published": {}}
+    fits = {"bao_cmb_eu|w0wa": {"chi2_min": 7.15, "unreliable": {}, "at_bound": [],
+                                "params": {}}}
+    led = R.build_ledger(fits, ["bao_cmb_eu", "bao_cmb_chw"], growth=growth)
+    led["verdict"] = "distinguishable_from_lcdm_at_stated_sigma"
+    v = R.validate_ledger(led)
+    assert any("C6b" in m for m in v), v
 
 
 # ---------------------------------------------------------------- text scanner
