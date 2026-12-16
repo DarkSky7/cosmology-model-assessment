@@ -97,11 +97,15 @@ MEASURES = {m.id: m for m in [
        combo_scoped=True),
 
     # -- evidence against the reference model ------------------------------
-    _m("delta_chi2_vs_lcdm", "Delta chi-square (LCDM - model)", "evidence",
-       "dimensionless", "higher_better",
-       "Positive means the candidate fits better than LCDM on this combination. "
-       "Not an evidence statement: you cannot compare 1 free parameter with 2 "
-       "without the penalty term.", combo_scoped=True),
+    _m("delta_chi2_vs_lcdm", "Delta chi-square (model - LCDM)", "evidence",
+       "dimensionless", "lower_better",
+       "MODEL minus LCDM, the same convention as the AIC/BIC rows below and as "
+       "synthetic.py (checked against the stored w0wa rows on 2026-12-16: pp_bao "
+       "delta_chi2 = -4.8997 because w0waCDM has the LOWER chi2). NEGATIVE means "
+       "the candidate fits better. The direction was 'higher_better' until "
+       "2026-12-16, which contradicted every stored value (the id is a stable key, "
+       "the direction was not). Still not an evidence statement: 1 free parameter "
+       "cannot be compared with 2 without the penalty term.", combo_scoped=True),
     _m("n_extra_params", "extra parameters over LCDM", "evidence", "count",
        "lower_better", "Parsimony cost, the currency of AIC/BIC.", combo_scoped=True),
     _m("delta_aic_vs_lcdm", "Delta AIC (model - LCDM)", "evidence", "dimensionless",
@@ -151,6 +155,19 @@ MEASURES = {m.id: m for m in [
        "Predicted matter density today.", combo_scoped=True),
     _m("sigma_omega_m", "sigma(Omega_m)", "outcome", "dimensionless", "lower_better",
        "As sigma_H0.", combo_scoped=True),
+    _m("holographic_c", "c (HolographicDE knob)", "outcome", "dimensionless",
+       "neutral",
+       "The one free knob of the event-horizon holographic DE model: "
+       "rho_DE = 3 c^2 M_p^2 / R_h^2 on the future event horizon. NOT a "
+       "Lambda-CDM parameter and not comparable to one (c -> infinity gives "
+       "w -> -1/3, and c = 1 reaches w = -1 only as Omega_DE -> 1, so the "
+       "family does not contain LCDM). Stored so a view can show which knob "
+       "value produced a fit, never as a merit ordering.", combo_scoped=True),
+    _m("sigma_holographic_c", "sigma(c), holographic knob", "outcome",
+       "dimensionless", "lower_better",
+       "Inverse-Hessian error on the knob where the axis is quadratic and "
+       "interior (C9); a bounded or flat axis is stored as a refusal, not a "
+       "number.", combo_scoped=True),
 
     # -- inference-quality diagnostics ------------------------------------
     _m("constraining_power", "prior width / posterior width", "diagnostic",

@@ -740,13 +740,25 @@ class Space:
                               f"and no class discrimination is computable. The queue is "
                               f"the bottleneck, not the navigation."}
         if n_ind < 12:
+            # The loss panel needs 4 complete cases, and a combination-scoped view
+            # only ever has as many complete cases as it has candidates measured ON
+            # THAT COMBINATION -- so say which combinations can carry a loss number
+            # instead of asserting "n < 4" from the candidate count alone (that
+            # wording went stale the moment the fourth candidate was evaluated:
+            # n_ind = 4 is not "below 4", yet the chosen view still had n = 3).
+            per_combo = {c: len(v) for c, v in self._by_combo.items() if c is not None}
+            can = sorted(c for c, n in per_combo.items() if n >= 4)
+            cannot = sorted(c for c, n in per_combo.items() if n < 4)
+            detail = (f"information_loss() needs 4 complete cases per combination: "
+                      f"quantifiable on {can or 'none'}")
+            if cannot:
+                detail += (f"; NOT on {cannot} (fewer than 4 candidates measured "
+                           f"there), where a view can be drawn but its losses cannot "
+                           f"be quantified")
             return {"sufficient": "marginal",
                     "reason": f"{n_ind} independent candidates across {n_entities} "
-                              f"entities. A pair ranking is now computable, but every "
-                              f"within-combination pair rests on n={n_ind} points -- "
-                              f"below the 4 complete cases information_loss() needs -- so "
-                              f"a view can be drawn while its losses cannot be quantified. "
+                              f"entities. A pair ranking is now computable; {detail}. "
                               f"Treat any ordering as provisional and lean on the "
-                              f"declared axes, not the score."}
+                              f"declared axes, not the score.", "per_combo": per_combo}
         return {"sufficient": True,
                 "reason": f"{n_ind} independent candidates across {n_entities} entities."}

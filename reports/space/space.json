@@ -12,37 +12,37 @@
    "class_provenance": "heuristic",
    "coverage": {
     "level": "candidate",
-    "n_entities": 18,
-    "n_independent_candidates": 18,
+    "n_entities": 19,
+    "n_independent_candidates": 19,
     "per_dimension": {
      "agreement_with_published_precision": {
       "constant": false,
-      "coverage": 0.1111111111111111,
+      "coverage": 0.10526315789473684,
       "n": 2,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
        "measured": 2,
-       "unavailable": 16
+       "unavailable": 17
       }
      },
      "constraining_power": {
       "constant": false,
-      "coverage": 0.05555555555555555,
+      "coverage": 0.05263157894736842,
       "n": 1,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
        "measured": 1,
        "not_applicable": 1,
-       "unavailable": 16
+       "unavailable": 17
       }
      },
      "cpu_seconds": {
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "not_computed": 3,
+       "not_computed": 4,
        "unavailable": 15
       }
      },
@@ -50,54 +50,73 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "criterion:C2": {
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "criterion:C3": {
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "criterion:C4": {
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "criterion:C5": {
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "criterion:C6": {
       "constant": true,
-      "coverage": 0.16666666666666666,
+      "coverage": 0.15789473684210525,
       "n": 3,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
        "measured": 3,
+       "unavailable": 16
+      }
+     },
+     "criterion:C6a": {
+      "constant": false,
+      "coverage": 0.0,
+      "n": 0,
+      "n_applicable": 19,
+      "status": {
+       "unavailable": 19
+      }
+     },
+     "criterion:C6b": {
+      "constant": true,
+      "coverage": 0.21052631578947367,
+      "n": 4,
+      "n_applicable": 19,
+      "status": {
+       "measured": 4,
        "unavailable": 15
       }
      },
@@ -105,18 +124,18 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "criterion:C8": {
-      "constant": true,
-      "coverage": 0.16666666666666666,
-      "n": 3,
-      "n_applicable": 18,
+      "constant": false,
+      "coverage": 0.21052631578947367,
+      "n": 4,
+      "n_applicable": 19,
       "status": {
-       "measured": 3,
+       "measured": 4,
        "unavailable": 15
       }
      },
@@ -124,58 +143,58 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "unavailable": 18
+       "unavailable": 19
       }
      },
      "departure_from_lcdm": {
       "constant": false,
-      "coverage": 0.1111111111111111,
+      "coverage": 0.10526315789473684,
       "n": 2,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
        "measured": 2,
-       "unavailable": 16
+       "unavailable": 17
       }
      },
      "evidence_vs_lcdm": {
       "constant": false,
-      "coverage": 0.16666666666666666,
-      "n": 3,
-      "n_applicable": 18,
+      "coverage": 0.21052631578947367,
+      "n": 4,
+      "n_applicable": 19,
       "status": {
-       "measured": 3,
+       "measured": 4,
        "unavailable": 15
       }
      },
      "parsimony_penalty": {
       "constant": false,
-      "coverage": 0.16666666666666666,
-      "n": 3,
-      "n_applicable": 18,
+      "coverage": 0.21052631578947367,
+      "n": 4,
+      "n_applicable": 19,
       "status": {
-       "measured": 3,
+       "measured": 4,
        "unavailable": 15
       }
      },
      "w0_spread_across_combos": {
       "constant": false,
-      "coverage": 0.1111111111111111,
+      "coverage": 0.10526315789473684,
       "n": 2,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
        "measured": 2,
-       "unavailable": 16
+       "unavailable": 17
       }
      },
      "wall_seconds": {
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18,
+      "n_applicable": 19,
       "status": {
-       "not_computed": 3,
+       "not_computed": 4,
        "unavailable": 15
       }
      }
@@ -186,189 +205,203 @@
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "1503.07690": {
       "candidate": 13,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2108.06089": {
       "candidate": 17,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2404.18579": {
       "candidate": 5,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2405.03933": {
       "candidate": 10,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2412.12905": {
       "candidate": 8,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2504.04417": {
       "candidate": 3,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2504.15190": {
       "candidate": 11,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2505.08051": {
       "candidate": 7,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2507.03743": {
       "candidate": 14,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2507.23355": {
       "candidate": 9,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2604.03756": {
       "candidate": 16,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2606.19090": {
       "candidate": 6,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "2606.21826": {
       "candidate": 4,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
      },
      "astro-ph-0611775": {
       "candidate": 15,
       "combo": null,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 18
+      "n_applicable": 20
+     },
+     "holographic_de": {
+      "candidate": 19,
+      "combo": null,
+      "coverage": 0.2,
+      "n": 4,
+      "n_applicable": 20
      },
      "lcdm": {
       "candidate": 1,
       "combo": null,
-      "coverage": 0.2222222222222222,
-      "n": 4,
-      "n_applicable": 18
+      "coverage": 0.25,
+      "n": 5,
+      "n_applicable": 20
      },
      "w0_const": {
       "candidate": 18,
       "combo": null,
-      "coverage": 0.3888888888888889,
-      "n": 7,
-      "n_applicable": 18
+      "coverage": 0.4,
+      "n": 8,
+      "n_applicable": 20
      },
      "w0wa_cpl": {
       "candidate": 2,
       "combo": null,
       "coverage": 0.5,
-      "n": 9,
-      "n_applicable": 18
+      "n": 10,
+      "n_applicable": 20
      }
     },
     "status_mix": {
      "agreement_with_published_precision": {
       "measured": 2,
-      "unavailable": 16
+      "unavailable": 17
      },
      "constraining_power": {
       "measured": 1,
       "not_applicable": 1,
-      "unavailable": 16
+      "unavailable": 17
      },
      "cpu_seconds": {
-      "not_computed": 3,
+      "not_computed": 4,
       "unavailable": 15
      },
      "criterion:C1": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "criterion:C2": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "criterion:C3": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "criterion:C4": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "criterion:C5": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "criterion:C6": {
       "measured": 3,
+      "unavailable": 16
+     },
+     "criterion:C6a": {
+      "unavailable": 19
+     },
+     "criterion:C6b": {
+      "measured": 4,
       "unavailable": 15
      },
      "criterion:C7": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "criterion:C8": {
-      "measured": 3,
+      "measured": 4,
       "unavailable": 15
      },
      "criterion:C9": {
-      "unavailable": 18
+      "unavailable": 19
      },
      "departure_from_lcdm": {
       "measured": 2,
-      "unavailable": 16
+      "unavailable": 17
      },
      "evidence_vs_lcdm": {
-      "measured": 3,
+      "measured": 4,
       "unavailable": 15
      },
      "parsimony_penalty": {
-      "measured": 3,
+      "measured": 4,
       "unavailable": 15
      },
      "w0_spread_across_combos": {
       "measured": 2,
-      "unavailable": 16
+      "unavailable": 17
      },
      "wall_seconds": {
-      "not_computed": 3,
+      "not_computed": 4,
       "unavailable": 15
      }
     }
@@ -377,18 +410,18 @@
    "eligible_dimensions": [],
    "excluded_constant_dimensions": [
     "criterion:C6",
-    "criterion:C8"
+    "criterion:C6b"
    ],
    "independence": {
-    "n_entities": 18,
-    "n_independent_candidates": 18,
-    "note": "18 entities from 18 candidates.",
+    "n_entities": 19,
+    "n_independent_candidates": 19,
+    "note": "19 entities from 19 candidates.",
     "pseudo_replicated": false
    },
    "level": "candidate",
    "n_dimensions_eligible": 0,
-   "n_dimensions_total": 18,
-   "n_entities": 18,
+   "n_dimensions_total": 20,
+   "n_entities": 19,
    "pca": null,
    "plottable_entities": [
     "w0wa_cpl"
@@ -402,7 +435,7 @@
     "axes from different levels are never paired"
    ],
    "sufficiency": {
-    "reason": "18 candidate(s) but only 0 eligible dimension(s): the population is mostly unmeasured, so nothing can be paired or projected. Fill the queue (or lower --min-coverage, which trades off honestly) before reading anything into this space.",
+    "reason": "19 candidate(s) but only 0 eligible dimension(s): the population is mostly unmeasured, so nothing can be paired or projected. Fill the queue (or lower --min-coverage, which trades off honestly) before reading anything into this space.",
     "sufficient": false
    },
    "top_pairs": [],
@@ -422,6 +455,7 @@
     "2606.19090",
     "2606.21826",
     "astro-ph-0611775",
+    "holographic_de",
     "lcdm",
     "w0_const"
    ]
@@ -464,6 +498,13 @@
      {
       "dimension": "H0@bao_cmb_eu",
       "n": 3,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "H0@bao_cmb_eu#mcmc",
+      "n": 0,
       "note": "too few complete cases (<4)",
       "r2": null,
       "residual": null
@@ -735,6 +776,20 @@
       "residual": null
      },
      {
+      "dimension": "hessian_over_posterior_sigma@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "min_ess@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "n_extra_params@bao",
       "n": 0,
       "note": "too few complete cases (<4)",
@@ -833,6 +888,13 @@
       "residual": null
      },
      {
+      "dimension": "omega_m@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "omega_m@pp_bao",
       "n": 0,
       "note": "too few complete cases (<4)",
@@ -854,6 +916,13 @@
       "residual": null
      },
      {
+      "dimension": "r_minus_one@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "sigma_H0@bao_cmb_chw",
       "n": 0,
       "note": "too few complete cases (<4)",
@@ -863,6 +932,13 @@
      {
       "dimension": "sigma_H0@bao_cmb_eu",
       "n": 2,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "sigma_H0@bao_cmb_eu#mcmc",
+      "n": 0,
       "note": "too few complete cases (<4)",
       "r2": null,
       "residual": null
@@ -896,6 +972,13 @@
       "residual": null
      },
      {
+      "dimension": "sigma_ratio_vs_published@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "sigma_w0@bao_cmb_chw",
       "n": 0,
       "note": "too few complete cases (<4)",
@@ -910,7 +993,28 @@
       "residual": null
      },
      {
+      "dimension": "sigma_w0@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "sigma_w0@pp_bao_cmb_eu",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "sigma_w0@ppshoes_bao",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "sigma_wa@bao_cmb_eu#mcmc",
       "n": 0,
       "note": "too few complete cases (<4)",
       "r2": null,
@@ -931,7 +1035,21 @@
       "residual": null
      },
      {
+      "dimension": "w0@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "w0@pp_bao_cmb_eu",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "w0@ppshoes_bao",
       "n": 0,
       "note": "too few complete cases (<4)",
       "r2": null,
@@ -952,7 +1070,42 @@
       "residual": null
      },
      {
+      "dimension": "w0_pull_vs_lcdm@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
       "dimension": "w0_pull_vs_lcdm@pp_bao_cmb_eu",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "w0_pull_vs_lcdm@ppshoes_bao",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "wa@bao_cmb_eu#mcmc",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "wa@ppshoes_bao",
+      "n": 0,
+      "note": "too few complete cases (<4)",
+      "r2": null,
+      "residual": null
+     },
+     {
+      "dimension": "wa_pull_vs_lcdm@bao_cmb_eu#mcmc",
       "n": 0,
       "note": "too few complete cases (<4)",
       "r2": null,
@@ -971,22 +1124,22 @@
    "class_members": {
     "constant_w": 3,
     "cpl_parametrisation": 7,
+    "holographic": 2,
     "reference": 6
    },
    "class_provenance": "declared",
    "coverage": {
     "level": "configuration",
-    "n_entities": 21,
-    "n_independent_candidates": 3,
+    "n_entities": 18,
+    "n_independent_candidates": 4,
     "per_dimension": {
      "H0@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "H0@bao_cmb_chw": {
@@ -1009,22 +1162,20 @@
      },
      "H0@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "H0@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "H0@pp_bao_cmb_eu": {
@@ -1038,22 +1189,20 @@
      },
      "H0@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "chi2@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "chi2@bao_cmb_chw": {
@@ -1076,12 +1225,11 @@
      },
      "chi2@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "chi2@pp_bao_cmb_eu": {
@@ -1095,22 +1243,20 @@
      },
      "chi2@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "chi2_per_dof@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "chi2_per_dof@bao_cmb_chw": {
@@ -1133,12 +1279,11 @@
      },
      "chi2_per_dof@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "chi2_per_dof@pp_bao_cmb_eu": {
@@ -1152,22 +1297,20 @@
      },
      "chi2_per_dof@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "delta_aic_vs_lcdm@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "delta_aic_vs_lcdm@bao_cmb_chw": {
@@ -1190,12 +1333,11 @@
      },
      "delta_aic_vs_lcdm@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "delta_aic_vs_lcdm@pp_bao_cmb_eu": {
@@ -1209,22 +1351,20 @@
      },
      "delta_aic_vs_lcdm@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "delta_bic_vs_lcdm@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "delta_bic_vs_lcdm@bao_cmb_chw": {
@@ -1247,12 +1387,11 @@
      },
      "delta_bic_vs_lcdm@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "delta_bic_vs_lcdm@pp_bao_cmb_eu": {
@@ -1266,22 +1405,20 @@
      },
      "delta_bic_vs_lcdm@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "delta_chi2_vs_lcdm@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "delta_chi2_vs_lcdm@bao_cmb_chw": {
@@ -1304,12 +1441,11 @@
      },
      "delta_chi2_vs_lcdm@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "delta_chi2_vs_lcdm@pp_bao_cmb_eu": {
@@ -1323,12 +1459,11 @@
      },
      "delta_chi2_vs_lcdm@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "delta_dic_vs_lcdm@bao": {
@@ -1380,19 +1515,18 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "unavailable": 3
+       "unavailable": 2
       }
      },
      "dof@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "dof@bao_cmb_chw": {
@@ -1415,12 +1549,11 @@
      },
      "dof@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "dof@pp_bao_cmb_eu": {
@@ -1434,15 +1567,33 @@
      },
      "dof@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "hessian_over_posterior_sigma@bao_cmb_eu#mcmc": {
+      "constant": false,
+      "coverage": 1.0,
+      "n": 1,
+      "n_applicable": 1,
+      "status": {
+       "measured": 1
+      }
+     },
+     "holographic_c@bao": {
+      "constant": false,
+      "coverage": 0.3333333333333333,
+      "n": 1,
+      "n_applicable": 3,
+      "status": {
+       "measured": 1,
+       "unavailable": 2
+      }
+     },
+     "holographic_c@pp_bao": {
       "constant": false,
       "coverage": 0.3333333333333333,
       "n": 1,
@@ -1454,22 +1605,20 @@
      },
      "min_ess@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "n_data@bao": {
       "constant": true,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "n_data@bao_cmb_chw": {
@@ -1492,12 +1641,11 @@
      },
      "n_data@pp_bao": {
       "constant": true,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "n_data@pp_bao_cmb_eu": {
@@ -1511,22 +1659,20 @@
      },
      "n_data@ppshoes_bao": {
       "constant": true,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "n_extra_params@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "n_extra_params@bao_cmb_chw": {
@@ -1549,12 +1695,11 @@
      },
      "n_extra_params@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "n_extra_params@pp_bao_cmb_eu": {
@@ -1568,22 +1713,20 @@
      },
      "n_extra_params@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "n_free_params@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "n_free_params@bao_cmb_chw": {
@@ -1606,12 +1749,11 @@
      },
      "n_free_params@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "n_free_params@pp_bao_cmb_eu": {
@@ -1625,22 +1767,20 @@
      },
      "n_free_params@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "omega_m@bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "omega_m@bao_cmb_chw": {
@@ -1663,22 +1803,20 @@
      },
      "omega_m@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "omega_m@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "omega_m@pp_bao_cmb_eu": {
@@ -1692,22 +1830,20 @@
      },
      "omega_m@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 2
       }
      },
      "r_minus_one@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "sigma_H0@bao": {
@@ -1717,8 +1853,7 @@
       "n_applicable": 3,
       "status": {
        "measured": 1,
-       "refused": 1,
-       "unavailable": 1
+       "refused": 2
       }
      },
      "sigma_H0@bao_cmb_chw": {
@@ -1743,22 +1878,20 @@
      },
      "sigma_H0@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "sigma_H0@pp_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
-      "n": 2,
+      "coverage": 1.0,
+      "n": 3,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 3
       }
      },
      "sigma_H0@pp_bao_cmb_eu": {
@@ -1772,12 +1905,31 @@
      },
      "sigma_H0@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.6666666666666666,
+      "coverage": 1.0,
       "n": 2,
+      "n_applicable": 2,
+      "status": {
+       "measured": 2
+      }
+     },
+     "sigma_holographic_c@bao": {
+      "constant": false,
+      "coverage": 0.3333333333333333,
+      "n": 1,
       "n_applicable": 3,
       "status": {
-       "measured": 2,
-       "unavailable": 1
+       "measured": 1,
+       "unavailable": 2
+      }
+     },
+     "sigma_holographic_c@pp_bao": {
+      "constant": false,
+      "coverage": 0.3333333333333333,
+      "n": 1,
+      "n_applicable": 3,
+      "status": {
+       "measured": 1,
+       "unavailable": 2
       }
      },
      "sigma_omega_m@bao": {
@@ -1829,9 +1981,9 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "unavailable": 3
+       "unavailable": 2
       }
      },
      "sigma_ratio_vs_published@bao": {
@@ -1864,12 +2016,11 @@
      },
      "sigma_ratio_vs_published@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "not_applicable": 2
+       "measured": 1
       }
      },
      "sigma_ratio_vs_published@pp_bao": {
@@ -1894,9 +2045,9 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
-       "not_applicable": 3
+       "not_applicable": 2
       }
      },
      "sigma_w0@bao": {
@@ -1931,12 +2082,11 @@
      },
      "sigma_w0@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "sigma_w0@pp_bao": {
@@ -1961,12 +2111,12 @@
      },
      "sigma_w0@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 0.5,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
        "measured": 1,
-       "unavailable": 2
+       "unavailable": 1
       }
      },
      "sigma_wa@bao": {
@@ -2001,12 +2151,11 @@
      },
      "sigma_wa@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "sigma_wa@pp_bao": {
@@ -2033,10 +2182,10 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
        "refused": 1,
-       "unavailable": 2
+       "unavailable": 1
       }
      },
      "w0@bao": {
@@ -2071,12 +2220,11 @@
      },
      "w0@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "w0@pp_bao": {
@@ -2101,12 +2249,12 @@
      },
      "w0@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 0.5,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
        "measured": 1,
-       "unavailable": 2
+       "unavailable": 1
       }
      },
      "w0_pull_vs_lcdm@bao": {
@@ -2141,12 +2289,11 @@
      },
      "w0_pull_vs_lcdm@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "w0_pull_vs_lcdm@pp_bao": {
@@ -2171,12 +2318,12 @@
      },
      "w0_pull_vs_lcdm@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 0.5,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
        "measured": 1,
-       "unavailable": 2
+       "unavailable": 1
       }
      },
      "wa@bao": {
@@ -2211,12 +2358,11 @@
      },
      "wa@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "wa@pp_bao": {
@@ -2241,12 +2387,12 @@
      },
      "wa@ppshoes_bao": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 0.5,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
        "measured": 1,
-       "unavailable": 2
+       "unavailable": 1
       }
      },
      "wa_pull_vs_lcdm@bao": {
@@ -2281,12 +2427,11 @@
      },
      "wa_pull_vs_lcdm@bao_cmb_eu#mcmc": {
       "constant": false,
-      "coverage": 0.3333333333333333,
+      "coverage": 1.0,
       "n": 1,
-      "n_applicable": 3,
+      "n_applicable": 1,
       "status": {
-       "measured": 1,
-       "unavailable": 2
+       "measured": 1
       }
      },
      "wa_pull_vs_lcdm@pp_bao": {
@@ -2313,20 +2458,34 @@
       "constant": false,
       "coverage": 0.0,
       "n": 0,
-      "n_applicable": 3,
+      "n_applicable": 2,
       "status": {
        "refused": 1,
-       "unavailable": 2
+       "unavailable": 1
       }
      }
     },
     "per_entity": {
+     "holographic_de@bao": {
+      "candidate": 19,
+      "combo": "bao",
+      "coverage": 0.5652173913043478,
+      "n": 13,
+      "n_applicable": 23
+     },
+     "holographic_de@pp_bao": {
+      "candidate": 19,
+      "combo": "pp_bao",
+      "coverage": 0.6086956521739131,
+      "n": 14,
+      "n_applicable": 23
+     },
      "lcdm@bao": {
       "candidate": 1,
       "combo": "bao",
-      "coverage": 0.5714285714285714,
+      "coverage": 0.5217391304347826,
       "n": 12,
-      "n_applicable": 21
+      "n_applicable": 23
      },
      "lcdm@bao_cmb_chw": {
       "candidate": 1,
@@ -2342,19 +2501,12 @@
       "n": 12,
       "n_applicable": 21
      },
-     "lcdm@bao_cmb_eu#mcmc": {
-      "candidate": 1,
-      "combo": "bao_cmb_eu#mcmc",
-      "coverage": 0.0,
-      "n": 0,
-      "n_applicable": 13
-     },
      "lcdm@pp_bao": {
       "candidate": 1,
       "combo": "pp_bao",
-      "coverage": 0.5714285714285714,
+      "coverage": 0.5217391304347826,
       "n": 12,
-      "n_applicable": 21
+      "n_applicable": 23
      },
      "lcdm@pp_bao_cmb_eu": {
       "candidate": 1,
@@ -2368,13 +2520,6 @@
       "combo": "ppshoes_bao",
       "coverage": 0.5714285714285714,
       "n": 12,
-      "n_applicable": 21
-     },
-     "w0_const@bao": {
-      "candidate": 18,
-      "combo": "bao",
-      "coverage": 0.0,
-      "n": 0,
       "n_applicable": 21
      },
      "w0_const@bao_cmb_chw": {
@@ -2391,20 +2536,6 @@
       "n": 16,
       "n_applicable": 21
      },
-     "w0_const@bao_cmb_eu#mcmc": {
-      "candidate": 18,
-      "combo": "bao_cmb_eu#mcmc",
-      "coverage": 0.0,
-      "n": 0,
-      "n_applicable": 13
-     },
-     "w0_const@pp_bao": {
-      "candidate": 18,
-      "combo": "pp_bao",
-      "coverage": 0.0,
-      "n": 0,
-      "n_applicable": 21
-     },
      "w0_const@pp_bao_cmb_eu": {
       "candidate": 18,
       "combo": "pp_bao_cmb_eu",
@@ -2412,19 +2543,12 @@
       "n": 15,
       "n_applicable": 21
      },
-     "w0_const@ppshoes_bao": {
-      "candidate": 18,
-      "combo": "ppshoes_bao",
-      "coverage": 0.0,
-      "n": 0,
-      "n_applicable": 21
-     },
      "w0wa_cpl@bao": {
       "candidate": 2,
       "combo": "bao",
-      "coverage": 0.7142857142857143,
+      "coverage": 0.6521739130434783,
       "n": 15,
-      "n_applicable": 21
+      "n_applicable": 23
      },
      "w0wa_cpl@bao_cmb_chw": {
       "candidate": 2,
@@ -2450,9 +2574,9 @@
      "w0wa_cpl@pp_bao": {
       "candidate": 2,
       "combo": "pp_bao",
-      "coverage": 0.8571428571428571,
+      "coverage": 0.782608695652174,
       "n": 18,
-      "n_applicable": 21
+      "n_applicable": 23
      },
      "w0wa_cpl@pp_bao_cmb_eu": {
       "candidate": 2,
@@ -2471,8 +2595,7 @@
     },
     "status_mix": {
      "H0@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "H0@bao_cmb_chw": {
       "measured": 3
@@ -2481,23 +2604,19 @@
       "measured": 3
      },
      "H0@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "H0@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "H0@pp_bao_cmb_eu": {
       "measured": 3
      },
      "H0@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "chi2@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "chi2@bao_cmb_chw": {
       "measured": 3
@@ -2506,19 +2625,16 @@
       "measured": 3
      },
      "chi2@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "chi2@pp_bao_cmb_eu": {
       "measured": 3
      },
      "chi2@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "chi2_per_dof@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "chi2_per_dof@bao_cmb_chw": {
       "measured": 3
@@ -2527,19 +2643,16 @@
       "measured": 3
      },
      "chi2_per_dof@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "chi2_per_dof@pp_bao_cmb_eu": {
       "measured": 3
      },
      "chi2_per_dof@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "delta_aic_vs_lcdm@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "delta_aic_vs_lcdm@bao_cmb_chw": {
       "measured": 3
@@ -2548,19 +2661,16 @@
       "measured": 3
      },
      "delta_aic_vs_lcdm@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "delta_aic_vs_lcdm@pp_bao_cmb_eu": {
       "measured": 3
      },
      "delta_aic_vs_lcdm@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "delta_bic_vs_lcdm@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "delta_bic_vs_lcdm@bao_cmb_chw": {
       "measured": 3
@@ -2569,19 +2679,16 @@
       "measured": 3
      },
      "delta_bic_vs_lcdm@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "delta_bic_vs_lcdm@pp_bao_cmb_eu": {
       "measured": 3
      },
      "delta_bic_vs_lcdm@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "delta_chi2_vs_lcdm@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "delta_chi2_vs_lcdm@bao_cmb_chw": {
       "measured": 3
@@ -2590,15 +2697,13 @@
       "measured": 3
      },
      "delta_chi2_vs_lcdm@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "delta_chi2_vs_lcdm@pp_bao_cmb_eu": {
       "measured": 3
      },
      "delta_chi2_vs_lcdm@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "delta_dic_vs_lcdm@bao": {
       "unavailable": 3
@@ -2616,11 +2721,10 @@
       "unavailable": 3
      },
      "delta_dic_vs_lcdm@ppshoes_bao": {
-      "unavailable": 3
+      "unavailable": 2
      },
      "dof@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "dof@bao_cmb_chw": {
       "measured": 3
@@ -2629,27 +2733,30 @@
       "measured": 3
      },
      "dof@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "dof@pp_bao_cmb_eu": {
       "measured": 3
      },
      "dof@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "hessian_over_posterior_sigma@bao_cmb_eu#mcmc": {
+      "measured": 1
+     },
+     "holographic_c@bao": {
+      "measured": 1,
+      "unavailable": 2
+     },
+     "holographic_c@pp_bao": {
       "measured": 1,
       "unavailable": 2
      },
      "min_ess@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "n_data@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "n_data@bao_cmb_chw": {
       "measured": 3
@@ -2658,19 +2765,16 @@
       "measured": 3
      },
      "n_data@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "n_data@pp_bao_cmb_eu": {
       "measured": 3
      },
      "n_data@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "n_extra_params@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "n_extra_params@bao_cmb_chw": {
       "measured": 3
@@ -2679,19 +2783,16 @@
       "measured": 3
      },
      "n_extra_params@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "n_extra_params@pp_bao_cmb_eu": {
       "measured": 3
      },
      "n_extra_params@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "n_free_params@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "n_free_params@bao_cmb_chw": {
       "measured": 3
@@ -2700,19 +2801,16 @@
       "measured": 3
      },
      "n_free_params@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "n_free_params@pp_bao_cmb_eu": {
       "measured": 3
      },
      "n_free_params@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "omega_m@bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "omega_m@bao_cmb_chw": {
       "measured": 3
@@ -2721,28 +2819,23 @@
       "measured": 3
      },
      "omega_m@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "omega_m@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "omega_m@pp_bao_cmb_eu": {
       "measured": 3
      },
      "omega_m@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
      },
      "r_minus_one@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "sigma_H0@bao": {
       "measured": 1,
-      "refused": 1,
-      "unavailable": 1
+      "refused": 2
      },
      "sigma_H0@bao_cmb_chw": {
       "measured": 2,
@@ -2753,19 +2846,24 @@
       "refused": 1
      },
      "sigma_H0@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "sigma_H0@pp_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 3
      },
      "sigma_H0@pp_bao_cmb_eu": {
       "measured": 3
      },
      "sigma_H0@ppshoes_bao": {
-      "measured": 2,
-      "unavailable": 1
+      "measured": 2
+     },
+     "sigma_holographic_c@bao": {
+      "measured": 1,
+      "unavailable": 2
+     },
+     "sigma_holographic_c@pp_bao": {
+      "measured": 1,
+      "unavailable": 2
      },
      "sigma_omega_m@bao": {
       "unavailable": 3
@@ -2783,7 +2881,7 @@
       "unavailable": 3
      },
      "sigma_omega_m@ppshoes_bao": {
-      "unavailable": 3
+      "unavailable": 2
      },
      "sigma_ratio_vs_published@bao": {
       "not_applicable": 3
@@ -2796,8 +2894,7 @@
       "unavailable": 1
      },
      "sigma_ratio_vs_published@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "not_applicable": 2
+      "measured": 1
      },
      "sigma_ratio_vs_published@pp_bao": {
       "not_applicable": 3
@@ -2806,7 +2903,7 @@
       "not_applicable": 3
      },
      "sigma_ratio_vs_published@ppshoes_bao": {
-      "not_applicable": 3
+      "not_applicable": 2
      },
      "sigma_w0@bao": {
       "measured": 1,
@@ -2821,8 +2918,7 @@
       "unavailable": 1
      },
      "sigma_w0@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "sigma_w0@pp_bao": {
       "measured": 1,
@@ -2834,7 +2930,7 @@
      },
      "sigma_w0@ppshoes_bao": {
       "measured": 1,
-      "unavailable": 2
+      "unavailable": 1
      },
      "sigma_wa@bao": {
       "refused": 1,
@@ -2849,8 +2945,7 @@
       "unavailable": 2
      },
      "sigma_wa@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "sigma_wa@pp_bao": {
       "measured": 1,
@@ -2862,7 +2957,7 @@
      },
      "sigma_wa@ppshoes_bao": {
       "refused": 1,
-      "unavailable": 2
+      "unavailable": 1
      },
      "w0@bao": {
       "measured": 1,
@@ -2877,8 +2972,7 @@
       "unavailable": 1
      },
      "w0@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "w0@pp_bao": {
       "measured": 1,
@@ -2890,7 +2984,7 @@
      },
      "w0@ppshoes_bao": {
       "measured": 1,
-      "unavailable": 2
+      "unavailable": 1
      },
      "w0_pull_vs_lcdm@bao": {
       "measured": 1,
@@ -2905,8 +2999,7 @@
       "unavailable": 1
      },
      "w0_pull_vs_lcdm@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "w0_pull_vs_lcdm@pp_bao": {
       "measured": 1,
@@ -2918,7 +3011,7 @@
      },
      "w0_pull_vs_lcdm@ppshoes_bao": {
       "measured": 1,
-      "unavailable": 2
+      "unavailable": 1
      },
      "wa@bao": {
       "measured": 1,
@@ -2933,8 +3026,7 @@
       "unavailable": 2
      },
      "wa@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "wa@pp_bao": {
       "measured": 1,
@@ -2946,7 +3038,7 @@
      },
      "wa@ppshoes_bao": {
       "measured": 1,
-      "unavailable": 2
+      "unavailable": 1
      },
      "wa_pull_vs_lcdm@bao": {
       "refused": 1,
@@ -2961,8 +3053,7 @@
       "unavailable": 2
      },
      "wa_pull_vs_lcdm@bao_cmb_eu#mcmc": {
-      "measured": 1,
-      "unavailable": 2
+      "measured": 1
      },
      "wa_pull_vs_lcdm@pp_bao": {
       "measured": 1,
@@ -2974,7 +3065,7 @@
      },
      "wa_pull_vs_lcdm@ppshoes_bao": {
       "refused": 1,
-      "unavailable": 2
+      "unavailable": 1
      }
     }
    },
@@ -2983,6 +3074,7 @@
     "H0@bao",
     "H0@bao_cmb_chw",
     "H0@bao_cmb_eu",
+    "H0@bao_cmb_eu#mcmc",
     "H0@pp_bao",
     "H0@pp_bao_cmb_eu",
     "H0@ppshoes_bao",
@@ -3022,6 +3114,8 @@
     "dof@pp_bao",
     "dof@pp_bao_cmb_eu",
     "dof@ppshoes_bao",
+    "hessian_over_posterior_sigma@bao_cmb_eu#mcmc",
+    "min_ess@bao_cmb_eu#mcmc",
     "n_extra_params@bao",
     "n_extra_params@bao_cmb_chw",
     "n_extra_params@bao_cmb_eu",
@@ -3037,24 +3131,38 @@
     "omega_m@bao",
     "omega_m@bao_cmb_chw",
     "omega_m@bao_cmb_eu",
+    "omega_m@bao_cmb_eu#mcmc",
     "omega_m@pp_bao",
     "omega_m@pp_bao_cmb_eu",
     "omega_m@ppshoes_bao",
+    "r_minus_one@bao_cmb_eu#mcmc",
     "sigma_H0@bao_cmb_chw",
     "sigma_H0@bao_cmb_eu",
+    "sigma_H0@bao_cmb_eu#mcmc",
     "sigma_H0@pp_bao",
     "sigma_H0@pp_bao_cmb_eu",
     "sigma_H0@ppshoes_bao",
     "sigma_ratio_vs_published@bao_cmb_eu",
+    "sigma_ratio_vs_published@bao_cmb_eu#mcmc",
     "sigma_w0@bao_cmb_chw",
     "sigma_w0@bao_cmb_eu",
+    "sigma_w0@bao_cmb_eu#mcmc",
     "sigma_w0@pp_bao_cmb_eu",
+    "sigma_w0@ppshoes_bao",
+    "sigma_wa@bao_cmb_eu#mcmc",
     "w0@bao_cmb_chw",
     "w0@bao_cmb_eu",
+    "w0@bao_cmb_eu#mcmc",
     "w0@pp_bao_cmb_eu",
+    "w0@ppshoes_bao",
     "w0_pull_vs_lcdm@bao_cmb_chw",
     "w0_pull_vs_lcdm@bao_cmb_eu",
-    "w0_pull_vs_lcdm@pp_bao_cmb_eu"
+    "w0_pull_vs_lcdm@bao_cmb_eu#mcmc",
+    "w0_pull_vs_lcdm@pp_bao_cmb_eu",
+    "w0_pull_vs_lcdm@ppshoes_bao",
+    "wa@bao_cmb_eu#mcmc",
+    "wa@ppshoes_bao",
+    "wa_pull_vs_lcdm@bao_cmb_eu#mcmc"
    ],
    "excluded_constant_dimensions": [
     "n_data@bao",
@@ -3065,20 +3173,20 @@
     "n_data@ppshoes_bao"
    ],
    "independence": {
-    "n_entities": 21,
-    "n_independent_candidates": 3,
-    "note": "21 entities from 3 independent candidate(s): entity-level statistics describe measurements of the same models under different conditions and must NOT be read as 21 independent samples.",
+    "n_entities": 18,
+    "n_independent_candidates": 4,
+    "note": "18 entities from 4 independent candidate(s): entity-level statistics describe measurements of the same models under different conditions and must NOT be read as 18 independent samples.",
     "pseudo_replicated": true
    },
    "level": "configuration",
-   "n_dimensions_eligible": 75,
-   "n_dimensions_total": 139,
-   "n_entities": 21,
+   "n_dimensions_eligible": 92,
+   "n_dimensions_total": 143,
+   "n_entities": 18,
    "pca": {
-    "error": "need >=3 complete cases across all 75 dimensions; have 0",
+    "error": "need >=3 complete cases across all 92 dimensions; have 0",
     "level": "configuration",
     "n_complete_cases": 0,
-    "n_dimensions": 75
+    "n_dimensions": 92
    },
    "plottable_entities": [
     "lcdm@bao",
@@ -3096,64 +3204,44 @@
     "w0wa_cpl@ppshoes_bao",
     "w0_const@bao_cmb_chw",
     "w0_const@bao_cmb_eu",
-    "w0_const@pp_bao_cmb_eu"
+    "w0_const@pp_bao_cmb_eu",
+    "holographic_de@bao",
+    "holographic_de@pp_bao"
    ],
    "rank_stability": {
     "level": "configuration",
-    "mean_spearman_between_views": 0.2143,
+    "mean_spearman_between_views": 0.6429,
     "n_views": 8,
     "rank_stability": [
      {
       "best": 1,
-      "entity": "w0wa_cpl@bao_cmb_eu",
-      "n_views": 3,
-      "range": 2,
-      "ranks": [
-       2,
-       3,
-       1
-      ],
-      "worst": 3
-     },
-     {
-      "best": 1,
-      "entity": "w0wa_cpl@bao_cmb_chw",
-      "n_views": 3,
-      "range": 2,
-      "ranks": [
-       2,
-       3,
-       1
-      ],
-      "worst": 3
-     },
-     {
-      "best": 1,
-      "entity": "lcdm@bao_cmb_eu",
-      "n_views": 3,
+      "entity": "lcdm@bao",
+      "n_views": 4,
       "range": 1,
       "ranks": [
        1,
+       2,
        1,
        2
+      ],
+      "worst": 2
+     },
+     {
+      "best": 1,
+      "entity": "w0wa_cpl@bao",
+      "n_views": 4,
+      "range": 1,
+      "ranks": [
+       2,
+       1,
+       2,
+       1
       ],
       "worst": 2
      },
      {
       "best": 1,
       "entity": "lcdm@bao_cmb_chw",
-      "n_views": 3,
-      "range": 1,
-      "ranks": [
-       1,
-       1,
-       2
-      ],
-      "worst": 2
-     },
-     {
-      "best": 1,
-      "entity": "lcdm@pp_bao_cmb_eu",
       "n_views": 2,
       "range": 1,
       "ranks": [
@@ -3164,7 +3252,7 @@
      },
      {
       "best": 1,
-      "entity": "w0wa_cpl@pp_bao_cmb_eu",
+      "entity": "w0wa_cpl@bao_cmb_chw",
       "n_views": 2,
       "range": 1,
       "ranks": [
@@ -3174,25 +3262,75 @@
       "worst": 2
      },
      {
-      "best": 2,
-      "entity": "w0_const@bao_cmb_eu",
-      "n_views": 3,
-      "range": 1,
+      "best": 1,
+      "entity": "lcdm@bao_cmb_eu",
+      "n_views": 1,
+      "range": 0,
       "ranks": [
-       3,
-       2,
+       1
+      ],
+      "worst": 1
+     },
+     {
+      "best": 1,
+      "entity": "lcdm@pp_bao_cmb_eu",
+      "n_views": 1,
+      "range": 0,
+      "ranks": [
+       1
+      ],
+      "worst": 1
+     },
+     {
+      "best": 2,
+      "entity": "w0wa_cpl@bao_cmb_eu",
+      "n_views": 1,
+      "range": 0,
+      "ranks": [
+       2
+      ],
+      "worst": 2
+     },
+     {
+      "best": 2,
+      "entity": "w0wa_cpl@pp_bao_cmb_eu",
+      "n_views": 1,
+      "range": 0,
+      "ranks": [
+       2
+      ],
+      "worst": 2
+     },
+     {
+      "best": 3,
+      "entity": "w0_const@bao_cmb_eu",
+      "n_views": 1,
+      "range": 0,
+      "ranks": [
        3
       ],
       "worst": 3
      },
      {
-      "best": 2,
-      "entity": "w0_const@bao_cmb_chw",
-      "n_views": 3,
-      "range": 1,
+      "best": 3,
+      "entity": "holographic_de@bao",
+      "n_views": 4,
+      "range": 0,
       "ranks": [
        3,
-       2,
+       3,
+       3,
+       3
+      ],
+      "worst": 3
+     },
+     {
+      "best": 3,
+      "entity": "w0_const@bao_cmb_chw",
+      "n_views": 2,
+      "range": 0,
+      "ranks": [
+       3,
        3
       ],
       "worst": 3
@@ -3200,10 +3338,9 @@
      {
       "best": 3,
       "entity": "w0_const@pp_bao_cmb_eu",
-      "n_views": 2,
+      "n_views": 1,
       "range": 0,
       "ranks": [
-       3,
        3
       ],
       "worst": 3
@@ -3222,6 +3359,19 @@
       "view": [
        "delta_bic_vs_lcdm@bao_cmb_eu",
        "n_extra_params@bao_cmb_eu"
+      ]
+     },
+     {
+      "ranking": [
+       "lcdm@bao",
+       "w0wa_cpl@bao",
+       "holographic_de@bao"
+      ],
+      "score": 1.361915,
+      "score_basis": "salience",
+      "view": [
+       "delta_aic_vs_lcdm@bao",
+       "n_extra_params@bao"
       ]
      },
      {
@@ -3252,9 +3402,35 @@
      },
      {
       "ranking": [
+       "w0wa_cpl@bao",
+       "lcdm@bao",
+       "holographic_de@bao"
+      ],
+      "score": 1.046729,
+      "score_basis": "salience",
+      "view": [
+       "delta_bic_vs_lcdm@bao",
+       "delta_chi2_vs_lcdm@bao"
+      ]
+     },
+     {
+      "ranking": [
+       "lcdm@bao",
+       "w0wa_cpl@bao",
+       "holographic_de@bao"
+      ],
+      "score": 0.930022,
+      "score_basis": "salience",
+      "view": [
+       "delta_bic_vs_lcdm@bao",
+       "n_extra_params@bao"
+      ]
+     },
+     {
+      "ranking": [
+       "w0wa_cpl@bao_cmb_chw",
        "lcdm@bao_cmb_chw",
-       "w0_const@bao_cmb_chw",
-       "w0wa_cpl@bao_cmb_chw"
+       "w0_const@bao_cmb_chw"
       ],
       "score": 0.796106,
       "score_basis": "salience",
@@ -3265,54 +3441,15 @@
      },
      {
       "ranking": [
-       "lcdm@bao_cmb_eu",
-       "w0_const@bao_cmb_eu",
-       "w0wa_cpl@bao_cmb_eu"
+       "w0wa_cpl@bao",
+       "lcdm@bao",
+       "holographic_de@bao"
       ],
-      "score": 0.759126,
+      "score": 0.786302,
       "score_basis": "salience",
       "view": [
-       "delta_bic_vs_lcdm@bao_cmb_eu",
-       "delta_chi2_vs_lcdm@bao_cmb_eu"
-      ]
-     },
-     {
-      "ranking": [
-       "w0wa_cpl@pp_bao_cmb_eu",
-       "lcdm@pp_bao_cmb_eu",
-       "w0_const@pp_bao_cmb_eu"
-      ],
-      "score": 0.71244,
-      "score_basis": "salience",
-      "view": [
-       "delta_aic_vs_lcdm@pp_bao_cmb_eu",
-       "sigma_H0@pp_bao_cmb_eu"
-      ]
-     },
-     {
-      "ranking": [
-       "w0wa_cpl@bao_cmb_eu",
-       "lcdm@bao_cmb_eu",
-       "w0_const@bao_cmb_eu"
-      ],
-      "score": 0.708055,
-      "score_basis": "salience",
-      "view": [
-       "delta_bic_vs_lcdm@bao_cmb_eu",
-       "n_free_params@bao_cmb_eu"
-      ]
-     },
-     {
-      "ranking": [
-       "w0wa_cpl@bao_cmb_chw",
-       "lcdm@bao_cmb_chw",
-       "w0_const@bao_cmb_chw"
-      ],
-      "score": 0.678878,
-      "score_basis": "salience",
-      "view": [
-       "delta_aic_vs_lcdm@bao_cmb_chw",
-       "n_extra_params@bao_cmb_chw"
+       "delta_aic_vs_lcdm@bao",
+       "n_free_params@bao"
       ]
      }
     ]
@@ -3325,7 +3462,16 @@
     "axes from different levels are never paired"
    ],
    "sufficiency": {
-    "reason": "3 independent candidates across 21 entities. A pair ranking is now computable, but every within-combination pair rests on n=3 points -- below the 4 complete cases information_loss() needs -- so a view can be drawn while its losses cannot be quantified. Treat any ordering as provisional and lean on the declared axes, not the score.",
+    "per_combo": {
+     "bao": 3,
+     "bao_cmb_chw": 3,
+     "bao_cmb_eu": 3,
+     "bao_cmb_eu#mcmc": 1,
+     "pp_bao": 3,
+     "pp_bao_cmb_eu": 3,
+     "ppshoes_bao": 2
+    },
+    "reason": "4 independent candidates across 18 entities. A pair ranking is now computable; information_loss() needs 4 complete cases per combination: quantifiable on none; NOT on ['bao', 'bao_cmb_chw', 'bao_cmb_eu', 'bao_cmb_eu#mcmc', 'pp_bao', 'pp_bao_cmb_eu', 'ppshoes_bao'] (fewer than 4 candidates measured there), where a view can be drawn but its losses cannot be quantified. Treat any ordering as provisional and lean on the declared axes, not the score.",
     "sufficient": "marginal"
    },
    "top_pairs": [
@@ -3340,6 +3486,19 @@
      "n": 3,
      "salience": 2.0612,
      "score": 1.416111,
+     "score_basis": "salience"
+    },
+    {
+     "a": "delta_aic_vs_lcdm@bao",
+     "abs_r": 0.2662,
+     "b": "n_extra_params@bao",
+     "coverage": 1.0,
+     "discrimination": null,
+     "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
+     "level": "configuration",
+     "n": 3,
+     "salience": 1.8561,
+     "score": 1.361915,
      "score_basis": "salience"
     },
     {
@@ -3369,6 +3528,32 @@
      "score_basis": "salience"
     },
     {
+     "a": "delta_bic_vs_lcdm@bao",
+     "abs_r": 0.28,
+     "b": "delta_chi2_vs_lcdm@bao",
+     "coverage": 1.0,
+     "discrimination": null,
+     "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
+     "level": "configuration",
+     "n": 3,
+     "salience": 1.4539,
+     "score": 1.046729,
+     "score_basis": "salience"
+    },
+    {
+     "a": "delta_bic_vs_lcdm@bao",
+     "abs_r": 0.1906,
+     "b": "n_extra_params@bao",
+     "coverage": 1.0,
+     "discrimination": null,
+     "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
+     "level": "configuration",
+     "n": 3,
+     "salience": 1.1491,
+     "score": 0.930022,
+     "score_basis": "salience"
+    },
+    {
      "a": "delta_bic_vs_lcdm@bao_cmb_chw",
      "abs_r": 0.6047,
      "b": "delta_chi2_vs_lcdm@bao_cmb_chw",
@@ -3382,65 +3567,20 @@
      "score_basis": "salience"
     },
     {
-     "a": "delta_bic_vs_lcdm@bao_cmb_eu",
-     "abs_r": 0.707,
-     "b": "delta_chi2_vs_lcdm@bao_cmb_eu",
+     "a": "delta_aic_vs_lcdm@bao",
+     "abs_r": 0.2662,
+     "b": "n_free_params@bao",
      "coverage": 1.0,
      "discrimination": null,
      "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
      "level": "configuration",
      "n": 3,
-     "salience": 2.5905,
-     "score": 0.759126,
-     "score_basis": "salience"
-    },
-    {
-     "a": "delta_aic_vs_lcdm@pp_bao_cmb_eu",
-     "abs_r": 0.3109,
-     "b": "sigma_H0@pp_bao_cmb_eu",
-     "coverage": 1.0,
-     "discrimination": null,
-     "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
-     "level": "configuration",
-     "n": 3,
-     "salience": 1.0338,
-     "score": 0.71244,
-     "score_basis": "salience"
-    },
-    {
-     "a": "delta_bic_vs_lcdm@bao_cmb_eu",
-     "abs_r": 0.313,
-     "b": "n_free_params@bao_cmb_eu",
-     "coverage": 1.0,
-     "discrimination": null,
-     "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
-     "level": "configuration",
-     "n": 3,
-     "salience": 1.0306,
-     "score": 0.708055,
-     "score_basis": "salience"
-    },
-    {
-     "a": "delta_aic_vs_lcdm@bao_cmb_chw",
-     "abs_r": 0.6683,
-     "b": "n_extra_params@bao_cmb_chw",
-     "coverage": 1.0,
-     "discrimination": null,
-     "discrimination_reason": "needs >=2 classes with >=2 members each; have 3 class(es), largest usable set 1",
-     "level": "configuration",
-     "n": 3,
-     "salience": 2.0465,
-     "score": 0.678878,
+     "salience": 1.0716,
+     "score": 0.786302,
      "score_basis": "salience"
     }
    ],
-   "unplaceable_entities": [
-    "lcdm@bao_cmb_eu#mcmc",
-    "w0_const@bao",
-    "w0_const@bao_cmb_eu#mcmc",
-    "w0_const@pp_bao",
-    "w0_const@ppshoes_bao"
-   ]
+   "unplaceable_entities": []
   }
  },
  "store": {
@@ -3714,6 +3854,21 @@
     "slug": "w0_const",
     "source_arxiv_id": null,
     "state": "evaluated"
+   },
+   {
+    "attempts": 0,
+    "created_utc": "2026-12-16T17:12:21Z",
+    "declares_perturbations": 0,
+    "family": "holographic",
+    "id": 19,
+    "is_nested_in_lcdm": 0,
+    "n_free_params": 3,
+    "name": "HolographicDE (Li 2004 event-horizon, c)",
+    "notes": "Event-horizon holographic dark energy: rho_DE = 3 c^2 M_p^2 / R_h^2 on the future event horizon, one knob c, implemented in cosmoviability.models.HolographicDE and evaluated through cosmoviability.cobaya_theory.TabulatedW (reports/holographic_de.md). NOT nested in LCDM: w = -1/3 - 2 sqrt(Omega_DE)/(3c), so c -> infinity gives w -> -1/3 and c = 1 reaches w = -1 only as Omega_DE -> 1 (at Omega_DE = 0.685, c=1 gives w(0) = -0.887) -- a Delta-chi2 against LCDM compares two non-nested models, which is what is_nested_in_lcdm=false records. Background-only: no perturbation sector, so C6b stays UNMENTIONED. n_free_params = 3 is the fitted set (H0, omch2, c) in this harness's parameterisation, not a claim about the model's structure.",
+    "priority": 0,
+    "slug": "holographic_de",
+    "source_arxiv_id": "hep-th/0403127",
+    "state": "evaluated"
    }
   ],
   "criterion_profiles": [
@@ -3721,35 +3876,35 @@
     "candidate_id": 1,
     "criterion_id": "C1",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 1,
     "criterion_id": "C2",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 1,
     "criterion_id": "C3",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 1,
     "criterion_id": "C4",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 1,
     "criterion_id": "C5",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
@@ -3761,58 +3916,72 @@
    },
    {
     "candidate_id": 1,
+    "criterion_id": "C6a",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 1,
+    "criterion_id": "C6b",
+    "evidence": "background-only H(z) plus the linear growth amplitude (C6a): no C_l spectra, lensing or scale dependence, so predictions at that level are refused (C6b)",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "status": "UNMENTIONED"
+   },
+   {
+    "candidate_id": 1,
     "criterion_id": "C7",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 1,
     "criterion_id": "C8",
     "evidence": "contains LCDM at (w=-1, wa=0)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "status": "SOLVED"
    },
    {
     "candidate_id": 1,
     "criterion_id": "C9",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C1",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:26",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C2",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:26",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C3",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:26",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C4",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C5",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
@@ -3824,58 +3993,72 @@
    },
    {
     "candidate_id": 2,
+    "criterion_id": "C6a",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 2,
+    "criterion_id": "C6b",
+    "evidence": "background-only H(z) plus the linear growth amplitude (C6a): no C_l spectra, lensing or scale dependence, so predictions at that level are refused (C6b)",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "status": "UNMENTIONED"
+   },
+   {
+    "candidate_id": 2,
     "criterion_id": "C7",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C8",
     "evidence": "contains LCDM at (w=-1, wa=0)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "status": "SOLVED"
    },
    {
     "candidate_id": 2,
     "criterion_id": "C9",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:26",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C1",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C2",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C3",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C4",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C5",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
@@ -3887,34 +4070,118 @@
    },
    {
     "candidate_id": 18,
+    "criterion_id": "C6a",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 18,
+    "criterion_id": "C6b",
+    "evidence": "background-only H(z) plus the linear growth amplitude (C6a): no C_l spectra, lensing or scale dependence, so predictions at that level are refused (C6b)",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "status": "UNMENTIONED"
+   },
+   {
+    "candidate_id": 18,
     "criterion_id": "C7",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C8",
     "evidence": "contains LCDM at (w=-1, wa=0)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "status": "SOLVED"
    },
    {
     "candidate_id": 18,
     "criterion_id": "C9",
     "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
-    "recorded_utc": "2026-12-13 09:54:25",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C1",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C2",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C3",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C4",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C5",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C6a",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C6b",
+    "evidence": "background-only H(z) plus the linear growth amplitude (C6a): no C_l spectra, lensing or scale dependence, so predictions at that level are refused (C6b)",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "status": "UNMENTIONED"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C7",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
+    "status": "NOT_APPLICABLE"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C8",
+    "evidence": "LCDM is not a member of this family",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "status": "FAILED"
+   },
+   {
+    "candidate_id": 19,
+    "criterion_id": "C9",
+    "evidence": "harness-level criterion, assessed once for the assessment in reports/criteria.json",
+    "recorded_utc": "2026-12-16 17:15:20",
     "status": "NOT_APPLICABLE"
    }
   ],
-  "exported_utc": "2026-12-13T09:55:35Z",
+  "exported_utc": "2026-12-16T17:15:21Z",
   "measurements": [
    {
     "candidate_id": 1,
     "combo": "bao",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 68.67948736330516
@@ -3924,7 +4191,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 68.52218479835516
@@ -3934,7 +4201,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 68.35256495116317
@@ -3944,7 +4211,7 @@
     "combo": "pp_bao",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 68.75664059604537
@@ -3954,7 +4221,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 68.24568309618827
@@ -3964,7 +4231,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 69.55251941304886
@@ -3974,7 +4241,7 @@
     "combo": "bao",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 10.281867259814279
@@ -3984,7 +4251,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 14.293726554603365
@@ -3994,7 +4261,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 15.227954785928778
@@ -4004,7 +4271,7 @@
     "combo": "pp_bao",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 1416.176162152686
@@ -4014,7 +4281,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 1421.023682372371
@@ -4024,7 +4291,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 1487.0742163210648
@@ -4034,7 +4301,7 @@
     "combo": "bao",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 0.9347152054376617
@@ -4044,7 +4311,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 0.549758713638591
@@ -4054,7 +4321,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 0.5856905686895684
@@ -4064,7 +4331,7 @@
     "combo": "pp_bao",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 0.8845572530622648
@@ -4074,7 +4341,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 0.8793463381017147
@@ -4084,7 +4351,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 0.8915313047488398
@@ -4094,7 +4361,7 @@
     "combo": "",
     "measure_id": "constraining_power",
     "reason": "LCDM has no extra axis, so prior-vs-posterior width is not the question being asked",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -4104,7 +4371,7 @@
     "combo": "",
     "measure_id": "cpu_seconds",
     "reason": "CPU time is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_computed",
     "value": null
@@ -4114,7 +4381,7 @@
     "combo": "bao",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4124,7 +4391,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4134,7 +4401,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4144,7 +4411,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4154,7 +4421,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4164,7 +4431,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4174,7 +4441,7 @@
     "combo": "bao",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4184,7 +4451,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4194,7 +4461,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4204,7 +4471,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4214,7 +4481,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4224,7 +4491,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4234,7 +4501,7 @@
     "combo": "bao",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4244,7 +4511,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4254,7 +4521,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4264,7 +4531,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4274,7 +4541,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4284,7 +4551,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4294,7 +4561,7 @@
     "combo": "bao",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "unavailable",
     "value": null
@@ -4304,7 +4571,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -4314,7 +4581,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -4324,7 +4591,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "unavailable",
     "value": null
@@ -4334,7 +4601,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -4344,7 +4611,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "unavailable",
     "value": null
@@ -4354,7 +4621,7 @@
     "combo": "bao",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 11.0
@@ -4364,7 +4631,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 26.0
@@ -4374,7 +4641,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 26.0
@@ -4384,7 +4651,7 @@
     "combo": "pp_bao",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 1601.0
@@ -4394,7 +4661,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 1616.0
@@ -4404,7 +4671,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 1668.0
@@ -4414,7 +4681,7 @@
     "combo": "bao",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 13.0
@@ -4424,7 +4691,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 29.0
@@ -4434,7 +4701,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 29.0
@@ -4444,7 +4711,7 @@
     "combo": "pp_bao",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 1603.0
@@ -4454,7 +4721,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 1619.0
@@ -4464,7 +4731,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 1670.0
@@ -4474,7 +4741,7 @@
     "combo": "bao",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4484,7 +4751,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4494,7 +4761,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4504,7 +4771,7 @@
     "combo": "pp_bao",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4514,7 +4781,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 0.0
@@ -4524,7 +4791,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.0
@@ -4534,7 +4801,7 @@
     "combo": "bao",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 2.0
@@ -4544,7 +4811,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 3.0
@@ -4554,7 +4821,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 3.0
@@ -4564,7 +4831,7 @@
     "combo": "pp_bao",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 2.0
@@ -4574,7 +4841,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 3.0
@@ -4584,7 +4851,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 2.0
@@ -4594,7 +4861,7 @@
     "combo": "bao",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 0.2958232053754674
@@ -4604,7 +4871,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 0.2997107046578752
@@ -4614,7 +4881,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 0.2991577601579966
@@ -4624,7 +4891,7 @@
     "combo": "pp_bao",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 0.30260918263953746
@@ -4634,7 +4901,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 0.30054493776890606
@@ -4644,7 +4911,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 0.3087484604270464
@@ -4654,7 +4921,7 @@
     "combo": "bao",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "measured",
     "value": 0.400314026861156
@@ -4664,7 +4931,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "measured",
     "value": 0.29932019667592397
@@ -4674,7 +4941,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 0.2975377768804036
@@ -4684,7 +4951,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "measured",
     "value": 0.40285058452778566
@@ -4694,7 +4961,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "measured",
     "value": 0.29163951092869633
@@ -4704,7 +4971,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "measured",
     "value": 0.38619390418611904
@@ -4714,7 +4981,7 @@
     "combo": "bao",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|lcdm",
     "status": "unavailable",
     "value": null
@@ -4724,7 +4991,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|lcdm",
     "status": "unavailable",
     "value": null
@@ -4734,7 +5001,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|lcdm",
     "status": "unavailable",
     "value": null
@@ -4744,7 +5011,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|lcdm",
     "status": "unavailable",
     "value": null
@@ -4754,7 +5021,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|lcdm",
     "status": "unavailable",
     "value": null
@@ -4764,7 +5031,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|lcdm",
     "status": "unavailable",
     "value": null
@@ -4774,7 +5041,7 @@
     "combo": "bao",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -4784,17 +5051,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
-    "source": null,
-    "status": "not_applicable",
-    "value": null
-   },
-   {
-    "candidate_id": 1,
-    "combo": "bao_cmb_eu#mcmc",
-    "measure_id": "sigma_ratio_vs_published",
-    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -4804,7 +5061,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -4814,7 +5071,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -4824,7 +5081,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -4834,7 +5091,7 @@
     "combo": "",
     "measure_id": "wall_seconds",
     "reason": "wall clock is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_computed",
     "value": null
@@ -4844,7 +5101,7 @@
     "combo": "bao",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 63.34859245636705
@@ -4854,7 +5111,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 64.10835576696637
@@ -4864,7 +5121,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 63.63524956155749
@@ -4874,7 +5131,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 63.839827037544445
@@ -4884,7 +5141,7 @@
     "combo": "pp_bao",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 67.05253355008163
@@ -4894,7 +5151,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 67.49163687238028
@@ -4904,7 +5161,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 71.11530423174486
@@ -4914,7 +5171,7 @@
     "combo": "bao",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 5.618407664705054
@@ -4924,7 +5181,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 6.884134521141283
@@ -4934,7 +5191,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 7.152035232547002
@@ -4944,7 +5201,7 @@
     "combo": "pp_bao",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 1411.2764825768818
@@ -4954,7 +5211,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 1413.419332961794
@@ -4964,7 +5221,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 1473.3974717703295
@@ -4974,7 +5231,7 @@
     "combo": "bao",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 0.6242675183005616
@@ -4984,7 +5241,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 0.2868389383808868
@@ -4994,7 +5251,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.29800146802279176
@@ -5004,7 +5261,7 @@
     "combo": "pp_bao",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 0.8825994262519586
@@ -5014,7 +5271,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.8757244937805415
@@ -5024,7 +5281,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 0.884392239958181
@@ -5034,7 +5291,7 @@
     "combo": "",
     "measure_id": "constraining_power",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/criteria.json C7 (prior/posterior width on wa)",
     "status": "measured",
     "value": 4.492919864498863
@@ -5044,7 +5301,7 @@
     "combo": "",
     "measure_id": "cpu_seconds",
     "reason": "CPU time is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_computed",
     "value": null
@@ -5054,7 +5311,7 @@
     "combo": "bao",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": -0.6634595951092246
@@ -5064,7 +5321,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -3.409592033462082
@@ -5074,7 +5331,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -4.075919553381777
@@ -5084,7 +5341,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": -0.8996795758041571
@@ -5094,7 +5351,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -3.604349410577015
@@ -5104,7 +5361,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": -9.676744550735293
@@ -5114,7 +5371,7 @@
     "combo": "bao",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 0.4664391198138489
@@ -5124,7 +5381,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -0.6750003734891337
@@ -5134,7 +5391,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -1.3413278934088284
@@ -5144,7 +5401,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 9.859584729414948
@@ -5154,7 +5411,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 7.174778496778256
@@ -5164,7 +5421,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 1.1644132600863077
@@ -5174,7 +5431,7 @@
     "combo": "bao",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": -4.663459595109225
@@ -5184,7 +5441,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -7.409592033462082
@@ -5194,7 +5451,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -8.075919553381777
@@ -5204,7 +5461,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": -4.899679575804157
@@ -5214,7 +5471,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -7.604349410577015
@@ -5224,7 +5481,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": -13.676744550735293
@@ -5234,7 +5491,7 @@
     "combo": "bao",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "unavailable",
     "value": null
@@ -5244,7 +5501,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -5254,7 +5511,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -5264,7 +5521,7 @@
     "combo": "pp_bao",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "unavailable",
     "value": null
@@ -5274,7 +5531,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -5284,7 +5541,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "unavailable",
     "value": null
@@ -5294,7 +5551,7 @@
     "combo": "bao",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 9.0
@@ -5304,7 +5561,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 24.0
@@ -5314,7 +5571,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 24.0
@@ -5324,7 +5581,7 @@
     "combo": "pp_bao",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 1599.0
@@ -5334,7 +5591,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 1614.0
@@ -5344,7 +5601,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 1666.0
@@ -5354,7 +5611,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "hessian_over_posterior_sigma",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 0.4921239254424585
@@ -5364,7 +5621,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "min_ess",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 2556.0
@@ -5374,7 +5631,7 @@
     "combo": "bao",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 13.0
@@ -5384,7 +5641,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 29.0
@@ -5394,7 +5651,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 29.0
@@ -5404,7 +5661,7 @@
     "combo": "pp_bao",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 1603.0
@@ -5414,7 +5671,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 1619.0
@@ -5424,7 +5681,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 1670.0
@@ -5434,7 +5691,7 @@
     "combo": "bao",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 2.0
@@ -5444,7 +5701,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 2.0
@@ -5454,7 +5711,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 2.0
@@ -5464,7 +5721,7 @@
     "combo": "pp_bao",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 2.0
@@ -5474,7 +5731,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 2.0
@@ -5484,7 +5741,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json",
     "status": "measured",
     "value": 2.0
@@ -5494,7 +5751,7 @@
     "combo": "bao",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 4.0
@@ -5504,7 +5761,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 5.0
@@ -5514,7 +5771,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 5.0
@@ -5524,7 +5781,7 @@
     "combo": "pp_bao",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 4.0
@@ -5534,7 +5791,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 5.0
@@ -5544,7 +5801,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 4.0
@@ -5554,7 +5811,7 @@
     "combo": "bao",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 0.38461093176910327
@@ -5564,7 +5821,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 0.34728877745081865
@@ -5574,7 +5831,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.35019890620480815
@@ -5584,7 +5841,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 0.348897235851904
@@ -5594,7 +5851,7 @@
     "combo": "pp_bao",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 0.30340656202408867
@@ -5604,7 +5861,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.30948745357931357
@@ -5614,7 +5871,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 0.32686244166411527
@@ -5624,7 +5881,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "r_minus_one",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 0.0009306858703310716
@@ -5634,7 +5891,7 @@
     "combo": "bao",
     "measure_id": "sigma_H0",
     "reason": "NOT A MEASUREMENT (BOUNDED along its principal axis) (C9: a bounded or flat axis gets a one-sided limit, never a Gaussian sigma)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "refused",
     "value": null
@@ -5644,7 +5901,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_H0",
     "reason": "NOT A MEASUREMENT (FLAT along its principal axis) (C9: a bounded or flat axis gets a one-sided limit, never a Gaussian sigma)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "refused",
     "value": null
@@ -5654,7 +5911,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_H0",
     "reason": "NOT A MEASUREMENT (FLAT along its principal axis) (C9: a bounded or flat axis gets a one-sided limit, never a Gaussian sigma)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "refused",
     "value": null
@@ -5664,7 +5921,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 1.8531063917323751
@@ -5674,7 +5931,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 1.7239298812663237
@@ -5684,7 +5941,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.5882257372953515
@@ -5694,7 +5951,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 0.7229675511879136
@@ -5704,7 +5961,7 @@
     "combo": "bao",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "unavailable",
     "value": null
@@ -5714,7 +5971,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "unavailable",
     "value": null
@@ -5724,7 +5981,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "unavailable",
     "value": null
@@ -5734,7 +5991,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "unavailable",
     "value": null
@@ -5744,7 +6001,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "unavailable",
     "value": null
@@ -5754,7 +6011,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "unavailable",
     "value": null
@@ -5764,7 +6021,7 @@
     "combo": "bao",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -5774,7 +6031,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -5784,7 +6041,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_ratio_vs_published",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "ratio to DESI DR2 Results II, Table V (BAO+SNe+CMB prior)",
     "status": "measured",
     "value": 0.4830585909806881
@@ -5794,7 +6051,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "sigma_ratio_vs_published",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json (posterior, not Hessian)",
     "status": "measured",
     "value": 0.981714107001874
@@ -5804,7 +6061,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -5814,7 +6071,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -5824,7 +6081,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -5834,7 +6091,7 @@
     "combo": "bao",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 0.18983758362169956
@@ -5844,7 +6101,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 0.13562211601821914
@@ -5854,7 +6111,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.08539256190928514
@@ -5864,7 +6121,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 0.21232209683843886
@@ -5874,7 +6131,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 0.06479685615720839
@@ -5884,7 +6141,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.04803609617028901
@@ -5894,7 +6151,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 0.04308623143633313
@@ -5904,7 +6161,7 @@
     "combo": "bao",
     "measure_id": "sigma_wa",
     "reason": "NOT A MEASUREMENT (BOUNDED along its principal axis) (C9: a bounded or flat axis gets a one-sided limit, never a Gaussian sigma)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "refused",
     "value": null
@@ -5914,7 +6171,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 0.43651996042311414
@@ -5924,7 +6181,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.3091574982276404
@@ -5934,7 +6191,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "sigma_wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 0.6282970284811994
@@ -5944,7 +6201,7 @@
     "combo": "pp_bao",
     "measure_id": "sigma_wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 0.43045116986245396
@@ -5954,7 +6211,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 0.18364660372078564
@@ -5964,7 +6221,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "sigma_wa",
     "reason": "NOT A MEASUREMENT (FLAT along its principal axis) (C9: a bounded or flat axis gets a one-sided limit, never a Gaussian sigma)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "refused",
     "value": null
@@ -5974,7 +6231,7 @@
     "combo": "bao",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": -0.17974454596266715
@@ -5984,7 +6241,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": -0.4728577632681974
@@ -5994,7 +6251,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": -0.4362296516369484
@@ -6004,7 +6261,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": -0.44481932222907616
@@ -6014,7 +6271,7 @@
     "combo": "pp_bao",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": -0.8903557429615631
@@ -6024,7 +6281,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": -0.8528212175241379
@@ -6034,7 +6291,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": -0.8580571131713288
@@ -6044,7 +6301,7 @@
     "combo": "bao",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": 4.320827511542202
@@ -6054,7 +6311,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 3.8868456871811943
@@ -6064,7 +6321,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 6.60210135119216
@@ -6074,7 +6331,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 2.6148040455411223
@@ -6084,7 +6341,7 @@
     "combo": "pp_bao",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 1.6921230988803069
@@ -6094,7 +6351,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 3.06392055578601
@@ -6104,7 +6361,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": 3.2943908551949996
@@ -6114,7 +6371,7 @@
     "combo": "bao",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "measured",
     "value": -2.711662027868563
@@ -6124,7 +6381,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": -1.568544704935136
@@ -6134,7 +6391,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": -1.6706111311079688
@@ -6144,7 +6401,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": -1.6713459715144818
@@ -6154,7 +6411,7 @@
     "combo": "pp_bao",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": -0.21304141079857128
@@ -6164,7 +6421,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": -0.5237593928604841
@@ -6174,7 +6431,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "wa",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "measured",
     "value": -1.0522310798535608
@@ -6184,7 +6441,7 @@
     "combo": "bao",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": "no Gaussian sigma on wa (C9)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:bao|w0wa",
     "status": "refused",
     "value": null
@@ -6194,7 +6451,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0wa",
     "status": "measured",
     "value": 3.59329434423746
@@ -6204,7 +6461,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 5.4037542051716825
@@ -6214,7 +6471,7 @@
     "combo": "bao_cmb_eu#mcmc",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/mcmc_posterior.json",
     "status": "measured",
     "value": 2.6601207641466567
@@ -6224,7 +6481,7 @@
     "combo": "pp_bao",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:pp_bao|w0wa",
     "status": "measured",
     "value": 0.4949258492354577
@@ -6234,7 +6491,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0wa",
     "status": "measured",
     "value": 2.8519960742470487
@@ -6244,7 +6501,7 @@
     "combo": "ppshoes_bao",
     "measure_id": "wa_pull_vs_lcdm",
     "reason": "no Gaussian sigma on wa (C9)",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/control_fits.json:ppshoes_bao|w0wa",
     "status": "refused",
     "value": null
@@ -6254,7 +6511,7 @@
     "combo": "",
     "measure_id": "wall_seconds",
     "reason": "wall clock is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_computed",
     "value": null
@@ -6264,7 +6521,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 69.10424787478392
@@ -6274,7 +6531,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 68.99336265789402
@@ -6284,7 +6541,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 67.78948092300062
@@ -6294,7 +6551,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 13.875967670193203
@@ -6304,7 +6561,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 14.715079513225495
@@ -6314,7 +6571,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "chi2",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 1420.2047663244398
@@ -6324,7 +6581,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 0.5550387068077282
@@ -6334,7 +6591,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.5886031805290198
@@ -6344,7 +6601,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "chi2_per_dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.8793837562380432
@@ -6354,7 +6611,7 @@
     "combo": "",
     "measure_id": "cpu_seconds",
     "reason": "CPU time is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_computed",
     "value": null
@@ -6364,7 +6621,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 1.582241115589838
@@ -6374,7 +6631,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 1.4871247272967167
@@ -6384,7 +6641,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_aic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 1.181083952068775
@@ -6394,7 +6651,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 2.949536945576312
@@ -6404,7 +6661,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 2.854420557283191
@@ -6414,7 +6671,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_bic_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 6.5706479057464104
@@ -6424,7 +6681,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -0.41775888441016207
@@ -6434,7 +6691,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -0.5128752727032833
@@ -6444,7 +6701,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_chi2_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": -0.818916047931225
@@ -6454,7 +6711,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -6464,7 +6721,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -6474,7 +6731,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "delta_dic_vs_lcdm",
     "reason": "DIC needs a sampled posterior per model; only w0waCDM on bao_cmb_eu has one",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "reports/stage2_cmb.json",
     "status": "unavailable",
     "value": null
@@ -6484,7 +6741,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 25.0
@@ -6494,7 +6751,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 25.0
@@ -6504,7 +6761,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "dof",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 1615.0
@@ -6514,7 +6771,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 29.0
@@ -6524,7 +6781,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 29.0
@@ -6534,7 +6791,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_data",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 1619.0
@@ -6544,7 +6801,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 1.0
@@ -6554,7 +6811,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 1.0
@@ -6564,7 +6821,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_extra_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json",
     "status": "measured",
     "value": 1.0
@@ -6574,7 +6831,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 4.0
@@ -6584,7 +6841,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 4.0
@@ -6594,7 +6851,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "n_free_params",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 4.0
@@ -6604,7 +6861,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 0.2955453044738938
@@ -6614,7 +6871,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.2945677329641376
@@ -6624,7 +6881,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "omega_m",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.30362878883567873
@@ -6634,7 +6891,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 0.9441697166858335
@@ -6644,7 +6901,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 1.0177993287265137
@@ -6654,7 +6911,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_H0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.5775709741852064
@@ -6664,7 +6921,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "unavailable",
     "value": null
@@ -6674,7 +6931,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "unavailable",
     "value": null
@@ -6684,19 +6941,9 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_omega_m",
     "reason": "the fit reports Omega_m but not its uncertainty",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "unavailable",
-    "value": null
-   },
-   {
-    "candidate_id": 18,
-    "combo": "bao",
-    "measure_id": "sigma_ratio_vs_published",
-    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
-    "source": null,
-    "status": "not_applicable",
     "value": null
    },
    {
@@ -6704,7 +6951,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -6714,47 +6961,17 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_ratio_vs_published",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": "ratio to DESI DR2 Results II, Table V (BAO+SNe+CMB prior)",
     "status": "measured",
     "value": 0.19119201768460767
    },
    {
     "candidate_id": 18,
-    "combo": "bao_cmb_eu#mcmc",
-    "measure_id": "sigma_ratio_vs_published",
-    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
-    "source": null,
-    "status": "not_applicable",
-    "value": null
-   },
-   {
-    "candidate_id": 18,
-    "combo": "pp_bao",
-    "measure_id": "sigma_ratio_vs_published",
-    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
-    "source": null,
-    "status": "not_applicable",
-    "value": null
-   },
-   {
-    "candidate_id": 18,
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_ratio_vs_published",
     "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
-    "source": null,
-    "status": "not_applicable",
-    "value": null
-   },
-   {
-    "candidate_id": 18,
-    "combo": "ppshoes_bao",
-    "measure_id": "sigma_ratio_vs_published",
-    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_applicable",
     "value": null
@@ -6764,7 +6981,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 0.038947276335981225
@@ -6774,7 +6991,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.042062243890613686
@@ -6784,7 +7001,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "sigma_w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.02355929784030017
@@ -6794,7 +7011,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": -1.0252809997936978
@@ -6804,7 +7021,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": -1.0278816331341432
@@ -6814,7 +7031,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "w0",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": -0.9783026609293001
@@ -6824,7 +7041,7 @@
     "combo": "bao_cmb_chw",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_chw|w0",
     "status": "measured",
     "value": 0.6491082861766662
@@ -6834,7 +7051,7 @@
     "combo": "bao_cmb_eu",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.66286604220763
@@ -6844,7 +7061,7 @@
     "combo": "pp_bao_cmb_eu",
     "measure_id": "w0_pull_vs_lcdm",
     "reason": null,
-    "recorded_utc": "2026-12-13T09:54:25Z",
+    "recorded_utc": "2026-12-16T17:15:19Z",
     "source": "reports/stage2_cmb.json:pp_bao_cmb_eu|w0",
     "status": "measured",
     "value": 0.9209671365326005
@@ -6854,7 +7071,367 @@
     "combo": "",
     "measure_id": "wall_seconds",
     "reason": "wall clock is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
-    "recorded_utc": "2026-12-13T09:54:26Z",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": null,
+    "status": "not_computed",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "H0",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 64.52647122431006
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "H0",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 63.69141599895833
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "chi2",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 10.030390596692683
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "chi2",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 1412.7148051437914
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "chi2_per_dof",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 1.0030390596692684
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "chi2_per_dof",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 0.8829467532148696
+   },
+   {
+    "candidate_id": 19,
+    "combo": "",
+    "measure_id": "cpu_seconds",
+    "reason": "CPU time is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": null,
+    "status": "not_computed",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "delta_aic_vs_lcdm",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": 1.7485233368784048
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "delta_aic_vs_lcdm",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": -1.461357008894538
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "delta_bic_vs_lcdm",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": 2.3134726943399415
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "delta_bic_vs_lcdm",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": 3.9182751437150145
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "delta_chi2_vs_lcdm",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": -0.2514766631215952
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "delta_chi2_vs_lcdm",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": -3.461357008894538
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "delta_dic_vs_lcdm",
+    "reason": "DIC needs a sampled posterior; this model was minimised (best fit + inverse Hessian) only",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "unavailable",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "delta_dic_vs_lcdm",
+    "reason": "DIC needs a sampled posterior; this model was minimised (best fit + inverse Hessian) only",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "unavailable",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "dof",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 10.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "dof",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 1600.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "holographic_c",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 0.9321364170528345
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "holographic_c",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 0.9893917276459469
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "n_data",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 13.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "n_data",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 1603.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "n_extra_params",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": 1.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "n_extra_params",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json",
+    "status": "measured",
+    "value": 1.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "n_free_params",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 3.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "n_free_params",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 3.0
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "omega_m",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 0.2706836183805416
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "omega_m",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 0.27055747098681066
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "sigma_H0",
+    "reason": "NOT A MEASUREMENT (FLAT along its principal axis) (C9: a bounded or flat axis gets a one-sided limit, never a Gaussian sigma)",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "refused",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "sigma_H0",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 1.1311036923714721
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "sigma_holographic_c",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "measured",
+    "value": 0.1490111350327605
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "sigma_holographic_c",
+    "reason": null,
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "measured",
+    "value": 0.07699603162281791
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "sigma_omega_m",
+    "reason": "the fit reports Omega_m but not its uncertainty",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:bao",
+    "status": "unavailable",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "sigma_omega_m",
+    "reason": "the fit reports Omega_m but not its uncertainty",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": "reports/holographic_de.json:pp_bao",
+    "status": "unavailable",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "bao",
+    "measure_id": "sigma_ratio_vs_published",
+    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": null,
+    "status": "not_applicable",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "pp_bao",
+    "measure_id": "sigma_ratio_vs_published",
+    "reason": "DESI publishes no counterpart for this combination; the SNe+BAO rows are internally validated only, so a ratio would be against nothing",
+    "recorded_utc": "2026-12-16T17:15:20Z",
+    "source": null,
+    "status": "not_applicable",
+    "value": null
+   },
+   {
+    "candidate_id": 19,
+    "combo": "",
+    "measure_id": "wall_seconds",
+    "reason": "wall clock is recorded per batch in reports/*.json (wall_seconds), not per fit; add per-fit timing to the fit report before claiming a cost dimension",
+    "recorded_utc": "2026-12-16T17:15:20Z",
     "source": null,
     "status": "not_computed",
     "value": null
@@ -6978,7 +7555,7 @@
     "arxiv_id": "2503.14738",
     "authors": " DESI Collaboration, M. Abdul-Karim, J. Aguilar, S. Ahlen, S. Alam, L. Allen, C. Allende Prieto, O. Alves, A. Anand, U. Andrade, E. Armengaud, A. Aviles, S. Bailey, C. Baltay, P. Bansal, A. Bault, J. Behera, S. BenZvi, D. Bianchi, C. Blake, S. Brieden, A. Brodzeller, D. Brooks, E. Buckley-Geer, E. Burtin, R. Calderon, R. Canning, A. Carnero Rosell, P. Carrilho, L. Casas, F. J. Castander, R. Cereskaite, M. Charles, E. Chaussidon, J. Chaves-Montero, D. Chebat, X. Chen, T. Claybaugh, S. Cole, A. P. Cooper, A. Cuceu, K. S. Dawson, A. de la Macorra, A. de Mattia, N. Deiosso, J. Della Costa, R. Demina, A. Dey, B. Dey, Z. Ding, P. Doel, J. Edelstein, D. J. Eisenstein, W. Elbers, P. Fagrelius, K. Fanning, E. Fern\u00e1ndez-Garc\u00eda, S. Ferraro, A. Font-Ribera, J. E. Forero-Romero, C. S. Frenk, C. Garcia-Quintero, L. H. Garrison, E. Gazta\u00f1aga, H. Gil-Mar\u00edn, S. Gontcho A Gontcho, D. Gonzalez, A. X. Gonzalez-Morales, C. Gordon, D. Green, G. Gutierrez, J. Guy, B. Hadzhiyska, C. Hahn, S. He, M. Herbold, H. K. Herrera-Alcantar, M. Ho, K. Honscheid, C. Howlett, D. Huterer, M. Ishak, S. Juneau, N. V. Kamble, N. G. Kara\u00e7ayl\u0131, R. Kehoe, S. Kent, A. G. Kim, D. Kirkby, T. Kisner, S. E. Koposov, A. Kremin, A. Krolewski, O. Lahav, C. Lamman, M. Landriau, D. Lang, J. Lasker, J. M. Le Goff, L. Le Guillou, A. Leauthaud, M. E. Levi, Q. Li, T. S. Li, K. Lodha, M. Lokken, F. Lozano-Rodr\u00edguez, C. Magneville, M. Manera, P. Martini, W. L. Matthewson, A. Meisner, J. Mena-Fern\u00e1ndez, A. Menegas, T. Mergulh\u00e3o, R. Miquel, J. Moustakas, A. Mu\u00f1oz-Guti\u00e9rrez, D. Mu\u00f1oz-Santos, A. D. Myers, S. Nadathur, K. Naidoo, L. Napolitano, J. A. Newman, G. Niz, H. E. Noriega, E. Paillas, N. Palanque-Delabrouille, J. Pan, J. Peacock, Marcos Pellejero Ibanez, W. J. Percival, A. P\u00e9rez-Fern\u00e1ndez, I. P\u00e9rez-R\u00e0fols, M. M. Pieri, C. Poppett, F. Prada, D. Rabinowitz, A. Raichoor, C. Ram\u00edrez-P\u00e9rez, M. Rashkovetskyi, C. Ravoux, J. Rich, A. Rocher, C. Rockosi, J. Rohlf, J. O. Rom\u00e1n-Herrera, A. J. Ross, G. Rossi, R. Ruggeri, V. Ruhlmann-Kleider, L. Samushia, E. Sanchez, N. Sanders, D. Schlegel, M. Schubnell, H. Seo, A. Shafieloo, R. Sharples, J. Silber, F. Sinigaglia, D. Sprayberry, T. Tan, G. Tarl\u00e9, P. Taylor, W. Turner, L. A. Ure\u00f1a-L\u00f3pez, R. Vaisakh, F. Valdes, G. Valogiannis, M. Vargas-Maga\u00f1a, L. Verde, M. Walther, B. A. Weaver, D. H. Weinberg, M. White, M. Wolfson, C. Y\u00e8che, J. Yu, E. A. Zaborowski, P. Zarrouk, Z. Zhai, H. Zhang, C. Zhao, G. B. Zhao, R. Zhou, H. Zou",
     "doi": "10.1103/tr6y-kpc6",
-    "fetched_utc": "2026-12-13T09:51:02Z",
+    "fetched_utc": "2026-12-16T17:12:21Z",
     "journal_ref": "Phys. Rev. D 112, 083515, 2025",
     "primary_category": "astro-ph.CO",
     "published": "2025-03-18",
@@ -6992,7 +7569,7 @@
     "arxiv_id": "2503.14739",
     "authors": " DESI Collaboration, M. Abdul-Karim, J. Aguilar, S. Ahlen, C. Allende Prieto, O. Alves, A. Anand, U. Andrade, E. Armengaud, A. Aviles, S. Bailey, A. Bault, J. Behera, S. BenZvi, D. Bianchi, C. Blake, A. Brodzeller, D. Brooks, E. Buckley-Geer, E. Burtin, R. Calderon, R. Canning, A. Carnero Rosell, P. Carrilho, L. Casas, F. J. Castander, R. Cereskaite, M. Charles, E. Chaussidon, J. Chaves-Montero, D. Chebat, T. Claybaugh, S. Cole, A. P. Cooper, A. Cuceu, K. S. Dawson, R. de Belsunce, A. de la Macorra, A. de Mattia, N. Deiosso, J. Della Costa, A. Dey, B. Dey, Z. Ding, P. Doel, J. Edelstein, D. J. Eisenstein, W. Elbers, P. Fagrelius, K. Fanning, S. Ferraro, A. Font-Ribera, J. E. Forero-Romero, C. Garcia-Quintero, L. H. Garrison, E. Gazta\u00f1aga, H. Gil-Mar\u00edn, S. Gontcho A Gontcho, A. X. Gonzalez-Morales, C. Gordon, D. Green, G. Gutierrez, J. Guy, C. Hahn, M. Herbold, H. K. Herrera-Alcantar, M. -F. Ho, K. Honscheid, C. Howlett, D. Huterer, M. Ishak, S. Juneau, N. G. Kara\u00e7ayl\u0131, R. Kehoe, S. Kent, D. Kirkby, T. Kisner, F. -S. Kitaura, S. E. Koposov, A. Kremin, O. Lahav, C. Lamman, M. Landriau, D. Lang, J. Lasker, J. M. Le Goff, L. Le Guillou, A. Leauthaud, M. E. Levi, Q. Li, T. S. Li, K. Lodha, M. Lokken, C. Magneville, M. Manera, P. Martini, W. L. Matthewson, P. McDonald, A. Meisner, J. Mena-Fern\u00e1ndez, R. Miquel, J. Moustakas, D. Mu\u00f1oz Santos, A. Mu\u00f1oz-Guti\u00e9rrez, A. D. Myers, J. A. Newman, G. Niz, H. E. Noriega, E. Paillas, N. Palanque-Delabrouille, J. Pan, W. J. Percival, I. P\u00e9rez-R\u00e0fols, M. M. Pieri, C. Poppett, F. Prada, D. Rabinowitz, A. Raichoor, C. Ram\u00edrez-P\u00e9rez, M. Rashkovetskyi, C. Ravoux, J. Rich, C. Rockosi, A. J. Ross, G. Rossi, V. Ruhlmann-Kleider, E. Sanchez, N. Sanders, S. Satyavolu, D. Schlegel, M. Schubnell, H. Seo, A. Shafieloo, R. Sharples, J. Silber, F. Sinigaglia, D. Sprayberry, T. Tan, G. Tarl\u00e9, P. Taylor, W. Turner, F. Valdes, M. Vargas-Maga\u00f1a, M. Walther, B. A. Weaver, M. Wolfson, C. Y\u00e8che, P. Zarrouk, R. Zhou, H. Zou",
     "doi": "10.1103/2wwn-xjm5",
-    "fetched_utc": "2026-12-13T09:51:02Z",
+    "fetched_utc": "2026-12-16T17:12:21Z",
     "journal_ref": null,
     "primary_category": "astro-ph.CO",
     "published": "2025-03-18",
@@ -7048,7 +7625,7 @@
     "arxiv_id": "2404.07312",
     "authors": "M. Maus, S. Chen, M. White, J. Aguilar, S. Ahlen, A. Aviles, S. Brieden, D. Brooks, T. Claybaugh, S. Cole, A. de la Macorra, Arjun Dey, P. Doel, S. Ferraro, N. Findlay, J. E. Forero-Romero, E. Gazta\u00f1aga, H. Gil-Mar\u00edn, S. Gontcho A Gontcho, C. Hahn, K. Honscheid, C. Howlett, M. Ishak, S. Juneau, A. Kremin, Y. Lai, M. Landriau, M. E. Levi, M. Manera, R. Miquel, E. Mueller, A. D. Myers, S. Nadathur, J. Nie, H. E. Noriega, N. Palanque-Delabrouille, W. J. Percival, C. Poppett, S. Ramirez-Solano, M. Rezaie, A. Rocher, G. Rossi, E. Sanchez, D. Schlegel, M. Schubnell, H. Seo, D. Sprayberry, G. Tarl\u00e9, M. Vargas-Maga\u00f1a, B. A. Weaver, S. Yuan, P. Zarrouk, H. Zhang, R. Zhou, H. Zou",
     "doi": null,
-    "fetched_utc": "2026-12-13T09:51:02Z",
+    "fetched_utc": "2026-12-16T17:12:21Z",
     "journal_ref": null,
     "primary_category": "astro-ph.CO",
     "published": "2024-04-10",
@@ -7062,7 +7639,7 @@
     "arxiv_id": "2404.03002",
     "authors": " DESI Collaboration, A. G. Adame, J. Aguilar, S. Ahlen, S. Alam, D. M. Alexander, M. Alvarez, O. Alves, A. Anand, U. Andrade, E. Armengaud, S. Avila, A. Aviles, H. Awan, B. Bahr-Kalus, S. Bailey, C. Baltay, A. Bault, J. Behera, S. BenZvi, A. Bera, F. Beutler, D. Bianchi, C. Blake, R. Blum, S. Brieden, A. Brodzeller, D. Brooks, E. Buckley-Geer, E. Burtin, R. Calderon, R. Canning, A. Carnero Rosell, R. Cereskaite, J. L. Cervantes-Cota, S. Chabanier, E. Chaussidon, J. Chaves-Montero, S. Chen, X. Chen, T. Claybaugh, S. Cole, A. Cuceu, T. M. Davis, K. Dawson, A. de la Macorra, A. de Mattia, N. Deiosso, A. Dey, B. Dey, Z. Ding, P. Doel, J. Edelstein, S. Eftekharzadeh, D. J. Eisenstein, A. Elliott, P. Fagrelius, K. Fanning, S. Ferraro, J. Ereza, N. Findlay, B. Flaugher, A. Font-Ribera, D. Forero-S\u00e1nchez, J. E. Forero-Romero, C. S. Frenk, C. Garcia-Quintero, E. Gazta\u00f1aga, H. Gil-Mar\u00edn, S. Gontcho A Gontcho, A. X. Gonzalez-Morales, V. Gonzalez-Perez, C. Gordon, D. Green, D. Gruen, R. Gsponer, G. Gutierrez, J. Guy, B. Hadzhiyska, C. Hahn, M. M. S Hanif, H. K. Herrera-Alcantar, K. Honscheid, C. Howlett, D. Huterer, V. Ir\u0161i\u010d, M. Ishak, S. Juneau, N. G. Kara\u00e7ayl\u0131, R. Kehoe, S. Kent, D. Kirkby, A. Kremin, A. Krolewski, Y. Lai, T. -W. Lan, M. Landriau, D. Lang, J. Lasker, J. M. Le Goff, L. Le Guillou, A. Leauthaud, M. E. Levi, T. S. Li, E. Linder, K. Lodha, C. Magneville, M. Manera, D. Margala, P. Martini, M. Maus, P. McDonald, L. Medina-Varela, A. Meisner, J. Mena-Fern\u00e1ndez, R. Miquel, J. Moon, S. Moore, J. Moustakas, N. Mudur, E. Mueller, A. Mu\u00f1oz-Guti\u00e9rrez, A. D. Myers, S. Nadathur, L. Napolitano, R. Neveux, J. A. Newman, N. M. Nguyen, J. Nie, G. Niz, H. E. Noriega, N. Padmanabhan, E. Paillas, N. Palanque-Delabrouille, J. Pan, S. Penmetsa, W. J. Percival, M. M. Pieri, M. Pinon, C. Poppett, A. Porredon, F. Prada, A. P\u00e9rez-Fern\u00e1ndez, I. P\u00e9rez-R\u00e0fols, D. Rabinowitz, A. Raichoor, C. Ram\u00edrez-P\u00e9rez, S. Ramirez-Solano, C. Ravoux, M. Rashkovetskyi, M. Rezaie, J. Rich, A. Rocher, C. Rockosi, N. A. Roe, A. Rosado-Marin, A. J. Ross, G. Rossi, R. Ruggeri, V. Ruhlmann-Kleider, L. Samushia, E. Sanchez, C. Saulder, E. F. Schlafly, D. Schlegel, M. Schubnell, H. Seo, A. Shafieloo, R. Sharples, J. Silber, A. Slosar, A. Smith, D. Sprayberry, T. Tan, G. Tarl\u00e9, P. Taylor, S. Trusov, L. A. Ure\u00f1a-L\u00f3pez, R. Vaisakh, D. Valcin, F. Valdes, M. Vargas-Maga\u00f1a, L. Verde, M. Walther, B. Wang, M. S. Wang, B. A. Weaver, N. Weaverdyck, R. H. Wechsler, D. H. Weinberg, M. White, J. Yu, Y. Yu, S. Yuan, C. Y\u00e8che, E. A. Zaborowski, P. Zarrouk, H. Zhang, C. Zhao, R. Zhao, R. Zhou, T. Zhuang, H. Zou",
     "doi": "10.1088/1475-7516/2025/02/021",
-    "fetched_utc": "2026-12-13T09:51:02Z",
+    "fetched_utc": "2026-12-16T17:12:21Z",
     "journal_ref": "JCAP 02 (2025) 021",
     "primary_category": "astro-ph.CO",
     "published": "2024-04-03",
@@ -7090,7 +7667,7 @@
     "arxiv_id": "1808.05724",
     "authors": "Lu Chen, Qing-Guo Huang, Ke Wang",
     "doi": "10.1088/1475-7516/2019/02/028",
-    "fetched_utc": "2026-12-13T09:51:02Z",
+    "fetched_utc": "2026-12-16T17:12:21Z",
     "journal_ref": null,
     "primary_category": "astro-ph.CO",
     "published": "2018-08-17",
@@ -7104,7 +7681,7 @@
     "arxiv_id": "1807.06209",
     "authors": " Planck Collaboration, N. Aghanim, Y. Akrami, M. Ashdown, J. Aumont, C. Baccigalupi, M. Ballardini, A. J. Banday, R. B. Barreiro, N. Bartolo, S. Basak, R. Battye, K. Benabed, J. -P. Bernard, M. Bersanelli, P. Bielewicz, J. J. Bock, J. R. Bond, J. Borrill, F. R. Bouchet, F. Boulanger, M. Bucher, C. Burigana, R. C. Butler, E. Calabrese, J. -F. Cardoso, J. Carron, A. Challinor, H. C. Chiang, J. Chluba, L. P. L. Colombo, C. Combet, D. Contreras, B. P. Crill, F. Cuttaia, P. de Bernardis, G. de Zotti, J. Delabrouille, J. -M. Delouis, E. Di Valentino, J. M. Diego, O. Dor\u00e9, M. Douspis, A. Ducout, X. Dupac, S. Dusini, G. Efstathiou, F. Elsner, T. A. En\u00dflin, H. K. Eriksen, Y. Fantaye, M. Farhang, J. Fergusson, R. Fernandez-Cobos, F. Finelli, F. Forastieri, M. Frailis, A. A. Fraisse, E. Franceschi, A. Frolov, S. Galeotta, S. Galli, K. Ganga, R. T. G\u00e9nova-Santos, M. Gerbino, T. Ghosh, J. Gonz\u00e1lez-Nuevo, K. M. G\u00f3rski, S. Gratton, A. Gruppuso, J. E. Gudmundsson, J. Hamann, W. Handley, F. K. Hansen, D. Herranz, S. R. Hildebrandt, E. Hivon, Z. Huang, A. H. Jaffe, W. C. Jones, A. Karakci, E. Keih\u00e4nen, R. Keskitalo, K. Kiiveri, J. Kim, T. S. Kisner, L. Knox, N. Krachmalnicoff, M. Kunz, H. Kurki-Suonio, G. Lagache, J. -M. Lamarre, A. Lasenby, M. Lattanzi, C. R. Lawrence, M. Le Jeune, P. Lemos, J. Lesgourgues, F. Levrier, A. Lewis, M. Liguori, P. B. Lilje, M. Lilley, V. Lindholm, M. L\u00f3pez-Caniego, P. M. Lubin, Y. -Z. Ma, J. F. Mac\u00edas-P\u00e9rez, G. Maggio, D. Maino, N. Mandolesi, A. Mangilli, A. Marcos-Caballero, M. Maris, P. G. Martin, M. Martinelli, E. Mart\u00ednez-Gonz\u00e1lez, S. Matarrese, N. Mauri, J. D. McEwen, P. R. Meinhold, A. Melchiorri, A. Mennella, M. Migliaccio, M. Millea, S. Mitra, M. -A. Miville-Desch\u00eanes, D. Molinari, L. Montier, G. Morgante, A. Moss, P. Natoli, H. U. N\u00f8rgaard-Nielsen, L. Pagano, D. Paoletti, B. Partridge, G. Patanchon, H. V. Peiris, F. Perrotta, V. Pettorino, F. Piacentini, L. Polastri, G. Polenta, J. -L. Puget, J. P. Rachen, M. Reinecke, M. Remazeilles, A. Renzi, G. Rocha, C. Rosset, G. Roudier, J. A. Rubi\u00f1o-Mart\u00edn, B. Ruiz-Granados, L. Salvati, M. Sandri, M. Savelainen, D. Scott, E. P. S. Shellard, C. Sirignano, G. Sirri, L. D. Spencer, R. Sunyaev, A. -S. Suur-Uski, J. A. Tauber, D. Tavagnacco, M. Tenti, L. Toffolatti, M. Tomasi, T. Trombetti, L. Valenziano, J. Valiviita, B. Van Tent, L. Vibert, P. Vielva, F. Villa, N. Vittorio, B. D. Wandelt, I. K. Wehus, M. White, S. D. M. White, A. Zacchei, A. Zonca",
     "doi": "10.1051/0004-6361/201833910",
-    "fetched_utc": "2026-12-13T09:51:02Z",
+    "fetched_utc": "2026-12-16T17:12:21Z",
     "journal_ref": "A&A 641, A6 (2020)",
     "primary_category": "astro-ph.CO",
     "published": "2018-07-17",
@@ -7154,6 +7731,20 @@
     "title": "Accelerating cosmologies tested by distance measures",
     "updated": "2007-01-23",
     "version": "3"
+   },
+   {
+    "abstract": "A model for holographic dark energy is proposed, following the idea that the short distance cut-off is related to the infrared cut-off. We assume that the infrared cut-off relevant to the dark energy is the size of the event horizon. With the input $\u03a9_\u039b=0.73$, we predict the equation of state of the dark energy at the present time be characterized by $w=-0.90$. The cosmic coincidence problem can be resolved by inflation in our scenario, provided we assume the minimal number of e-folds.",
+    "arxiv_id": "hep-th/0403127",
+    "authors": "Miao Li",
+    "doi": "10.1016/j.physletb.2004.10.014",
+    "fetched_utc": "2026-12-16T17:12:21Z",
+    "journal_ref": "Phys.Lett.B603:1,2004",
+    "primary_category": "hep-th",
+    "published": "2004-03-11",
+    "role": "candidate_source",
+    "title": "A Model of Holographic Dark Energy",
+    "updated": "2004-08-13",
+    "version": "4"
    }
   ],
   "queue": [
@@ -7162,7 +7753,7 @@
     "state": "deferred"
    },
    {
-    "n": 3,
+    "n": 4,
     "state": "evaluated"
    }
   ],
@@ -7306,7 +7897,7 @@
      "family": "metadata",
      "id": "declares_perturbations",
      "label": "declares a perturbation sector",
-     "reading": "C6. 0 means no growth or CMB prediction is defined for this candidate, so those dimensions are 'not_applicable' rather than missing.",
+     "reading": "C6b. 0 means no perturbation sector beyond the linear growth amplitude, so C_l/lensing dimensions are 'not_applicable' rather than missing.",
      "unit": "bool"
     },
     {
@@ -7329,11 +7920,11 @@
     },
     {
      "combo_scoped": true,
-     "direction": "higher_better",
+     "direction": "lower_better",
      "family": "evidence",
      "id": "delta_chi2_vs_lcdm",
-     "label": "Delta chi-square (LCDM - model)",
-     "reading": "Positive means the candidate fits better than LCDM on this combination. Not an evidence statement: you cannot compare 1 free parameter with 2 without the penalty term.",
+     "label": "Delta chi-square (model - LCDM)",
+     "reading": "MODEL minus LCDM, the same convention as the AIC/BIC rows below and as synthetic.py (checked against the stored w0wa rows on 2026-12-16: pp_bao delta_chi2 = -4.8997 because w0waCDM has the LOWER chi2). NEGATIVE means the candidate fits better. The direction was 'higher_better' until 2026-12-16, which contradicted every stored value (the id is a stable key, the direction was not). Still not an evidence statement: 1 free parameter cannot be compared with 2 without the penalty term.",
      "unit": "dimensionless"
     },
     {
@@ -7362,6 +7953,15 @@
      "label": "Hessian sigma / posterior sigma",
      "reading": "How much of the constraint was Gaussiansation. Measured at 0.39-0.48 for this pipeline before the MCMC leg.",
      "unit": "ratio"
+    },
+    {
+     "combo_scoped": true,
+     "direction": "neutral",
+     "family": "outcome",
+     "id": "holographic_c",
+     "label": "c (HolographicDE knob)",
+     "reading": "The one free knob of the event-horizon holographic DE model: rho_DE = 3 c^2 M_p^2 / R_h^2 on the future event horizon. NOT a Lambda-CDM parameter and not comparable to one (c -> infinity gives w -> -1/3, and c = 1 reaches w = -1 only as Omega_DE -> 1, so the family does not contain LCDM). Stored so a view can show which knob value produced a fit, never as a merit ordering.",
+     "unit": "dimensionless"
     },
     {
      "combo_scoped": false,
@@ -7434,6 +8034,15 @@
      "label": "sigma(H0)",
      "reading": "Absent where the H0 principal axis is BOUNDED/FLAT rather than quadratic.",
      "unit": "km/s/Mpc"
+    },
+    {
+     "combo_scoped": true,
+     "direction": "lower_better",
+     "family": "outcome",
+     "id": "sigma_holographic_c",
+     "label": "sigma(c), holographic knob",
+     "reading": "Inverse-Hessian error on the knob where the axis is quadratic and interior (C9); a bounded or flat axis is stored as a refusal, not a number.",
+     "unit": "dimensionless"
     },
     {
      "combo_scoped": true,

@@ -406,7 +406,7 @@ fixed. `reports/holographic_de.{md,json}`:
 
 - **DESI DR2 BAO only (13)**: χ² 10.030 (dof 10), c = 0.932 ± 0.149, Ω_m = 0.2707,
   H0 FLAGGED FLAT (not quoted); Δχ² = +0.251, ΔAIC −1.75, ΔBIC −2.31 vs the control.
-- **Pantheon+ (M marginalised) + DESI DR2 BAO (1670)**: χ² 1412.715 (dof 1600,
+- **Pantheon+ (M marginalised) + DESI DR2 BAO (1603)**: χ² 1412.715 (dof 1600,
   χ²/dof 0.883), H0 = 63.69 ± 1.13, omch2 = 0.0874 ± 0.0064, **c = 0.989 ± 0.077**,
   Ω_m = 0.2706; Δχ² = +3.461, ΔAIC +1.46, ΔBIC −3.92.
 
@@ -426,6 +426,45 @@ both caches when the knob values move; verify check **W3b** now pins it (one mod
 instance, χ² at c=1 1535.944 vs c=2 2414.670, and c=1 again reproduces 1535.944 exactly).
 Every earlier wrapper check built a fresh model per point, which is exactly why none of
 them could see it.
+
+**Enqueued and ingested (2026-12-16).** The implementation existing was not the same as the
+candidate existing: `holographic_de` was missing from the queue entirely. Now:
+
+- `data/queue-seeds.json` carries the source paper **hep-th/0403127** ("A Model of
+  Holographic Dark Energy", Li 2004, Phys.Lett. B603:1) — verified against the live arXiv
+  API by `refresh_queue.py`'s `expect`-in-title gate before it was stored, so the citation
+  is not from memory. Its abstract predicts w = −0.90 today at Ω_DE = 0.73; our c = 1
+  evaluation gives w(0) = −0.887 at Ω_DE = 0.685, the same statement at our densities.
+- the candidate row declares `is_nested_in_lcdm: false` (this family does not contain
+  ΛCDM at any finite c), `declares_perturbations: false`, `n_free_params: 3` = the fitted
+  set (H0, omch2, c).
+- `scripts/ingest_fitness.py` gained `ingest_model_fits()`: one report per
+  non-CAMB-native model (`reports/<slug>.json`, slug inside), same rules as the controls —
+  deltas recomputed from the raw fits and cross-checked against the report block to 1e-9
+  (14 checks, all PASS), C9 honoured (a flagged σ becomes a `refused` row), DIC recorded
+  `unavailable` because there is no sampled posterior. New registry ids
+  `holographic_c` / `sigma_holographic_c` (outcome, combo-scoped).
+- queue state: `evaluated` 4, `deferred` 15. Store: 18 configuration entities, 143
+  dimensions, 75 eligible; `sufficient: marginal` (4 independent candidates).
+
+Three things this ingest fixed, each a real defect rather than a preference:
+
+1. **A registry direction that contradicted every stored value.** `delta_chi2_vs_lcdm` was
+   `higher_better` while every row (and `synthetic.py`) stores MODEL − LCDM, so negative =
+   better. Direction corrected to `lower_better`; the id is stable, the direction was not.
+2. **Entities invented on combinations a candidate was never fitted to.** The
+   `sigma_ratio_vs_published` = `not_applicable` loop walked EVERY combination in the
+   store, so the fourth candidate got rows (and thus entities) on six combinations it has
+   no measurement on — which made the sufficiency text claim 4 complete cases where there
+   were 3. The loop now visits only combinations the candidate was measured on, and
+   deletes stale rows so the store heals on the next ingest.
+3. **A sufficiency sentence that went stale the moment n reached 4.** It read "rests on
+   n=4 points — below the 4 complete cases information_loss() needs". `_sufficiency()` now
+   states, per combination, where a loss number is computable. Honest answer at present:
+   **nowhere** — `bao` and `pp_bao` have 3 candidates each (lcdm, w0wa_cpl, holographic_de;
+   w0_const was only fitted on the compressed-CMB combinations), so the loss panel is
+   still empty. The cheapest way to fill it is to fit w0CDM on `bao`/`pp_bao` (2 fits,
+   ~20 s) or thawing-quintessence next.
 
 ---
 

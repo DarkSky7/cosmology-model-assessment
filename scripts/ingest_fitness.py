@@ -47,6 +47,13 @@ MODEL_SLUG = {"Lambda-CDM": "lcdm", "w0CDM": "w0_const", "w0waCDM": "w0wa_cpl"}
 # model would silently have read the wrong fit.
 TAG_BY_SLUG = {"lcdm": "lcdm", "w0_const": "w0", "w0wa_cpl": "w0wa"}
 
+# Candidates whose measurements come from their OWN report (not control_fits.json):
+# the non-CAMB-native models fitted through cosmoviability.cobaya_theory, one report
+# per model, `slug` recorded inside it. Kept separate from MODEL_SLUG so the control
+# ingester cannot mistake a model fit for a control fit.
+EXTRA_SLUGS = ["holographic_de"]
+ALL_SLUGS = list(MODEL_SLUG.values()) + EXTRA_SLUGS
+
 # DESI DR2 Results II (arXiv:2503.14738) Table V / Eqs. 23-25, for the ONE
 # combination that has a published counterpart. Used only to compute a
 # comparability ratio, never as a target the fit is allowed to be tuned toward.
@@ -220,6 +227,99 @@ def ingest_fits(store, reports, *, verbose=True):
     return checks
 
 
+def ingest_model_fits(store, reports, *, verbose=True):
+    """reports/<model>.json -> measurements for the candidate named inside it.
+
+    One report per non-CAMB-native model (`slug` is in the JSON). Rules are the
+    controls': recompute every delta from the raw fit numbers and cross-check it
+    against the block the report wrote (a mismatch is a hard failure), never quote
+    a sigma the fit flagged unreliable (C9), and record the absence of anything
+    that was not computed.
+
+    Sign convention is the registry's, not the report's: `delta_*_vs_lcdm` are
+    MODEL MINUS LCDM (negative AIC/BIC favours the candidate), while the model
+    report prints control-minus-model so a positive number reads as "better".
+    """
+    checks = []
+    controls_path = reports / "control_fits.json"
+    controls = json.loads(controls_path.read_text(encoding="utf-8"))["fits"] \
+        if controls_path.exists() else {}
+    for slug_in in EXTRA_SLUGS:
+        path = reports / f"{slug_in}.json"        # convention: report is named after the slug
+        if not path.exists():
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        slug = doc.get("slug")
+        label = f"reports/{path.name}"
+        if not slug:
+            checks.append({"check": f"{label}:slug", "ok": False,
+                           "detail": "report has no `slug`; refusing to guess the candidate"})
+            continue
+        try:
+            cid = store.candidate_id(slug)
+        except KeyError as exc:
+            checks.append({"check": f"{label}:slug", "ok": False, "detail": str(exc)})
+            continue
+        for combo, fit in sorted(doc["fits"].items()):
+            source = f"{label}:{combo}"
+            _record_fit(store, cid, combo, fit, source=source)
+
+            # the model's own knob: value always, sigma only when it is a measurement
+            knob = (fit.get("params") or {}).get("c")
+            if knob and knob.get("value") is not None:
+                store.record_measure(cid, "holographic_c", knob["value"], combo=combo,
+                                     source=source)
+                if knob.get("sigma") is not None:
+                    store.record_measure(cid, "sigma_holographic_c", knob["sigma"],
+                                         combo=combo, source=source)
+                else:
+                    store.record_measure(
+                        cid, "sigma_holographic_c", combo=combo, status="refused",
+                        reason=f"{knob.get('sigma_kind', 'no sigma')} (C9: a bounded or "
+                               f"flat axis gets a one-sided limit, never a Gaussian sigma)",
+                        source=source)
+
+            ctrl = controls.get(f"{combo}|lcdm")
+            if ctrl is None:
+                checks.append({"check": f"{label}:{combo}", "ok": False,
+                               "detail": "no LCDM control fit for this combination; "
+                                         "deltas would be against nothing"})
+                continue
+            dk = fit["k"] - ctrl["k"]
+            dchi2 = fit["chi2_min"] - ctrl["chi2_min"]
+            daic = dchi2 + 2 * dk
+            dbic = dchi2 + math.log(fit["n_data"]) * dk
+            store.record_measure(cid, "n_extra_params", dk, combo=combo, source=label)
+            store.record_measure(cid, "delta_chi2_vs_lcdm", dchi2, combo=combo,
+                                 source=label)
+            store.record_measure(cid, "delta_aic_vs_lcdm", daic, combo=combo,
+                                 source=label)
+            store.record_measure(cid, "delta_bic_vs_lcdm", dbic, combo=combo,
+                                 source=label)
+            store.record_measure(cid, "delta_dic_vs_lcdm", combo=combo,
+                                 status="unavailable",
+                                 reason="DIC needs a sampled posterior; this model was "
+                                        "minimised (best fit + inverse Hessian) only",
+                                 source=label)
+
+            # cross-check: the report's own block is control-minus-model
+            rep = (doc.get("deltas") or {}).get(combo)
+            if rep:
+                for key, mine, sign in (("delta_chi2", dchi2, -1.0),
+                                        ("delta_aic", daic, -1.0),
+                                        ("delta_bic", dbic, -1.0)):
+                    theirs = rep.get(key)
+                    if theirs is None:
+                        continue
+                    ok = abs(theirs - sign * mine) < 1e-9
+                    checks.append({"check": f"{label}:{combo}:{key}", "ok": ok,
+                                   "detail": f"report {theirs:.12g} vs recomputed "
+                                             f"{sign * mine:.12g}"})
+        if verbose:
+            print(f"{label}: {len(doc['fits'])} fit(s) ingested for {slug}")
+    return checks
+
+
 def ingest_published_ratios(store, *, verbose=True):
     """sigma_ratio_vs_published, only where a published counterpart exists."""
     for combo, pub in PUBLISHED.items():
@@ -236,16 +336,33 @@ def ingest_published_ratios(store, *, verbose=True):
                                  combo=combo, source=f"ratio to {pub['citation']}")
             found = True
         if not found:
-            for slug in MODEL_SLUG.values():
+            for slug in ALL_SLUGS:
                 store.record_measure(store.candidate_id(slug), "sigma_ratio_vs_published",
                                      combo=combo, status="unavailable",
                                      reason="no measured sigma on this combination")
     # every other combination: no published counterpart, and say so per combination
-    all_combos = {r["combo"] for r in store.measurements() if r["combo"]}
-    for combo in sorted(all_combos - set(PUBLISHED)):
-        for slug in MODEL_SLUG.values():
+    # -- but only on combinations the candidate was ACTUALLY measured on. The
+    # earlier version looped over every combination in the store, which after the
+    # fourth candidate was added created entities for it on six combinations it was
+    # never fitted to (their only row was this not_applicable note), inflating the
+    # per-combination entity count and making the loss panel claim 4 complete cases
+    # where there were 3. Stale rows from before the fix are deleted here, so the
+    # store heals on the next ingest.
+    for slug in ALL_SLUGS:
+        cid = store.candidate_id(slug)
+        mine = {r["combo"] for r in store.measurements()
+                if r["candidate_id"] == cid and r["combo"]
+                and r["status"] == "measured"}
+        stale = [r for r in store.measurements()
+                 if r["candidate_id"] == cid and r["measure_id"] == "sigma_ratio_vs_published"
+                 and r["combo"] and r["combo"] not in mine]
+        for row in stale:
+            store.db.execute(
+                "DELETE FROM measurements WHERE candidate_id=? AND measure_id=? AND combo=?",
+                (cid, "sigma_ratio_vs_published", row["combo"]))
+        for combo in sorted(mine - set(PUBLISHED)):
             store.record_measure(
-                store.candidate_id(slug), "sigma_ratio_vs_published", combo=combo,
+                cid, "sigma_ratio_vs_published", combo=combo,
                 status="not_applicable",
                 reason="DESI publishes no counterpart for this combination; the "
                        "SNe+BAO rows are internally validated only, so a ratio would "
@@ -321,7 +438,7 @@ def ingest_criteria(store, reports, *, verbose=True):
     doc = _load(reports / "criteria.json")
     harness_level = {"C1", "C2", "C3", "C4", "C5", "C6a", "C7", "C9"}
     recorded = 0
-    for slug in MODEL_SLUG.values():
+    for slug in ALL_SLUGS:
         cid = store.candidate_id(slug)
         row = next((c for c in store.candidates() if c["slug"] == slug), {})
         dec = row.get("declares_perturbations")
@@ -368,7 +485,7 @@ def ingest_cost_placeholders(store):
     unpopulated rather than silently absent -- the coverage status mix then names
     the reason instead of showing a mysterious gap.
     """
-    for slug in MODEL_SLUG.values():
+    for slug in ALL_SLUGS:
         cid = store.candidate_id(slug)
         for mid, label in (("wall_seconds", "wall clock"), ("cpu_seconds", "CPU time")):
             store.record_measure(
@@ -402,6 +519,7 @@ def main(argv=None):
 
     with Store(args.db) as store:
         checks = ingest_fits(store, reports)
+        checks += ingest_model_fits(store, reports)
         ingest_published_ratios(store)
         checks += ingest_mcmc(store, reports)
         verdict = ingest_criteria(store, reports)

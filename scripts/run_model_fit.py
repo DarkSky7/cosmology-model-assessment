@@ -102,6 +102,7 @@ def main():
 
     payload = {
         "date": time.strftime("%Y-%m-%d"),
+        "slug": "holographic_de",
         "model": MODEL, "knobs": KNOBS, "free": FREE,
         "prior": {"c": list(RF.BOUNDS["c"]), "uniform": True,
                   "note": "range is a stated choice, not a measurement"},

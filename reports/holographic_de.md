@@ -1,6 +1,6 @@
 # HolographicDE (c) on the real likelihoods — first non-CAMB-native fit
 
-**Date:** 2026-12-16 · **model** Li (2004) event-horizon holographic dark energy, flat · **knob** c · **theory** `cosmoviability.cobaya_theory.TabulatedW` (w(a) table per point, `dark_energy_model: ppf`) · **wall** 28.2 s
+**Date:** 2026-12-16 · **model** Li (2004) event-horizon holographic dark energy, flat · **knob** c · **theory** `cosmoviability.cobaya_theory.TabulatedW` (w(a) table per point, `dark_energy_model: ppf`) · **wall** 22.4 s
 
 Fit protocol, data (`DESI/`, git-ignored) and fixed parameters are the
 Stage-1b controls' own (`run_fit.fit`, `builder` swapped). **ombh2 h^2 =** 
