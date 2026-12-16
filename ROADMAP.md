@@ -356,6 +356,50 @@ loader). Ledger rebuilt: C6a evidence now names both datasets; verdict unchanged
 
 ---
 
+## Stage 5d — Cobaya wrapper for non-CAMB-native models   ✅ 2026-12-16
+
+The queue's bottleneck was that nothing but CAMB-native models could sit in front of
+the likelihoods: `theory.from_model` fed `verify_growth.py`, never a fit.
+`cosmoviability/cobaya_theory.py` adds `TabulatedW`, a subclass of Cobaya's own
+`camb` theory that overrides ONE method (`set`) to hand CAMB the model's w(a) table
+via `set_dark_energy(use_tabulated_w=True, …)` — the same call the rung-0 bridge
+makes, so the fit path and the validation path cannot drift. Products (`Hubble`,
+`angular_diameter_distance`, derived `rdrag`), parameter translation and bookkeeping
+are inherited untouched, which is what makes a Δχ² against the controls meaningful.
+
+Checks: `scripts/verify_tabulated_theory.py`, 17 checks, all measured —
+
+- **W1 identity**: `model="LCDM"` (w(a) ≡ −1) through the wrapper reproduces native
+  CAMB exactly: D_A 0.0e+00, H 0.0e+00, rdrag rel 8.3e-15, SNe χ² 1403.754300 and
+  BAO χ² 28.906710 identical to 6 decimals.
+- **W2 same path**: wrapper(HolographicDE, c=2) vs `theory.from_model` → D_A 1.3e-10,
+  H 0.0e+00, rdrag rel 1.45e-6 (Cobaya's camb sets recombination accuracy slightly
+  differently than `_base_params`; 2e-4 Mpc, irrelevant to distances).
+- **W3 sensitivity**: c = 3 vs c = 2 moves the BAO χ² by 553.6 and D_A by 2.6%
+  (a knob that is declared but never read would fail here).
+- **W4 crossing**: c = 0.8 (w(0) = −1.023) evaluates, χ² = 35.159 — the `ppf` default
+  is required, the fluid DE refuses a crossing table.
+- **W5 no double-count**: the wrapper's w(0) = −0.609196 equals the prediction from
+  CAMB's densities to 1e-9 and differs from the model's own Ω_m=0.20 default by 2.2e-2.
+- **W6 refusal**: an unknown model name raises `ValueError` at setup.
+- **W7 χ² delta**: wrapper(LCDM) − native(LCDM) = 0.0 and −1.6e-12 in two cosmologies.
+
+Three things this cost, each a trap for the next person who writes a Cobaya theory:
+
+1. **`get_can_support_params()` must list the model's knobs.** Without it Cobaya
+   refuses the run with *"Could not find anything to use input parameter(s) {'c'}"* —
+   a declared parameter nobody claims is dead.
+2. **`params_values_dict` does NOT contain them.** Measured: the dict holds
+   `H0, mnu, ombh2, omch2, tau` only; the knob must come from
+   `self.provider.get_param("c")`, and `state["params"]` has the same narrow list.
+3. **Cobaya components take ONE positional info dict** (`TabulatedW({"model": …})`),
+   not keyword arguments — the standalone-unit-test path.
+
+Cost: ~4 s per likelihood evaluation path including SNe (1657 z) + BAO, i.e. the
+wrapper adds nothing measurable to the fit budget. Tests: 96 pass (+8 wrapper tests).
+
+---
+
 ## Running total (token spend, off-peak)
 
 | stage | status | effort | projected $ | actual $ |

@@ -36,11 +36,27 @@ verdict is unchanged. The split is in `refusals.py`, `docs/CRITERIA.md` and
 `ROADMAP.md` = staged plan and spend;
 `docs/VERIFICATION.md` = the L0-L5 ladder; `docs/CRITERIA.md` = pre-registered C1-C9.
 
+**Wrapper for non-CAMB-native models (2026-12-16).** `cosmoviability/cobaya_theory.py`
+adds `TabulatedW`, a subclass of Cobaya's own `camb` theory whose only override hands
+CAMB the model's w(a) table (`set_dark_energy(use_tabulated_w=True, …)` — the same call
+the rung-0 bridge makes). Products, parameter translation and derived `rdrag` are
+inherited, so a model run and a ΛCDM control differ in w(a) and nothing else.
+`scripts/verify_tabulated_theory.py`: 17 checks — w(a)≡−1 through the wrapper reproduces
+native CAMB exactly (D_A 0.0e+00, H 0.0e+00, rdrag rel 8.3e-15, SNe χ² 1403.754300 and
+BAO χ² 28.906710 unchanged), wrapper(HolographicDE) == `theory.from_model` to 1.3e-10 in
+D_A, c moves the BAO χ² by 553.6 (c=3 vs 2), c=0.8 (w(0)=−1.023) evaluates through
+`ppf` at χ² 35.159, and the model's Ω_m is CAMB's (w(0) −0.609196 vs the Ω_m=0.20 default
+−0.631459). Traps recorded: `get_can_support_params()` must list the knobs;
+`params_values_dict` carries only H0/mnu/ombh2/omch2/tau so a knob comes from
+`self.provider.get_param(...)`; Cobaya components take one positional info dict.
+First model this puts in front of the data: **HolographicDE (c)** — see `ROADMAP.md` Stage 5d.
+
 ## Verifying it
 
 ```bash
-.venv/Scripts/python.exe -m pytest -q          # 83 offline unit tests
+.venv/Scripts/python.exe -m pytest -q          # 96 offline unit tests
 .venv/Scripts/python.exe scripts/run_fit.py    # Stage 1b control fits, ~70 s, 26 self-checks
+.venv/Scripts/python.exe scripts/verify_tabulated_theory.py  # Cobaya wrapper for non-CAMB models, 17 checks
 .venv/Scripts/python.exe scripts/verify_growth.py   # growth sector rung 0, 6 checks
 .venv/Scripts/python.exe scripts/run_growth_fit.py  # f*sigma8 fit + report, ~2.5 min
 .venv/Scripts/python.exe scripts/verify_cmb.py # CMB compression vs its published sources, 11 checks
@@ -66,6 +82,8 @@ framework — it is the smallest thing that can say *"this model is indistinguis
 ```
 cosmoviability/models.py      LCDM | HolographicDE (Li 2004 event horizon) | TabulatedH
 cosmoviability/theory.py      CAMB Theory hook: a model's w(a) -> use_tabulated_w
+cosmoviability/cobaya_theory.py  Cobaya Theory wrapper: puts a non-CAMB-native model
+                              (HolographicDE, TabulatedH) in front of the real likelihoods
 cosmoviability/fitkit.py      chi2, analytic M marginalisation, Delta-chi2/AIC/BIC
                               (likelihoods themselves come from Cobaya, not this package)
 cosmoviability/rsd.py         f*sigma8 likelihood: analytic sigma8 marginalisation,
