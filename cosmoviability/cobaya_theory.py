@@ -90,6 +90,7 @@ class TabulatedW(CAMB):
             knobs = list(getattr(self._model_cls, "free_knobs", ()))
         self._knobs = list(knobs)
         self._cache = {}
+        self._last_knobs = None
         super().initialize()
 
     # -- what Cobaya needs to know about the parameter list ----------------
@@ -102,6 +103,43 @@ class TabulatedW(CAMB):
         """
         base = list(super().get_can_support_params())
         return base + [k for k in getattr(self, "_knobs", ()) if k not in base]
+
+    # -- cache invalidation: the knob must reach the cache key ---------------
+    def _knob_values(self):
+        try:
+            return {k: float(self.provider.get_param(k)) for k in self._knobs}
+        except Exception:                      # noqa: BLE001 - no provider yet
+            return None
+
+    def check_cache_and_compute(self, params_values_dict, dependency_params=None,
+                                want_derived=False, cached=True):
+        """Force a recompute whenever a model knob changes.
+
+        TRAP, measured 2026-12-16: neither this theory's state cache nor its
+        helper's (CambTransfers, which builds the CAMBparams) is keyed on the
+        knobs, because Cobaya only caches on the params a component is assigned
+        -- and `c` reaches us through the provider, not through
+        `params_values_dict`. The result was a fit whose chi2 was *identical* at
+        c=0.5, 1, 2 and 3 and an optimiser that walked to the prior edge chasing
+        a surface that was flat by accident. Clearing both caches when the knob
+        values move makes the cache honest again (and keeps it useful: within one
+        knob value nothing is recomputed).
+        """
+        kv = self._knob_values()
+        if kv is not None and kv != self._last_knobs:
+            self._last_knobs = kv
+            try:
+                self._states.clear()
+            except Exception:                  # noqa: BLE001
+                pass
+            for helper in (getattr(self, "_helpers", None) or {}).values():
+                try:
+                    helper._states.clear()     # noqa: SLF001 - cobaya's own cache
+                except Exception:              # noqa: BLE001
+                    pass
+        return super().check_cache_and_compute(
+            params_values_dict, dependency_params=dependency_params,
+            want_derived=want_derived, cached=cached)
 
     # -- the one object this wrapper owns -----------------------------------
     def w_table(self, params_values_dict):

@@ -65,6 +65,10 @@ BOUNDS = {
     "omch2": (0.08, 0.16),
     "w": (-3.0, 0.0),
     "wa": (-3.0, 3.0),
+    # HolographicDE's own knob (run_model_fit.py). Prior, not a measurement:
+    # the literature range for c is O(1); the edges are wide and explicit so a
+    # best fit landing on one is visible rather than hidden.
+    "c": (0.2, 5.0),
     # Only freed when a compressed-CMB prior is present -- that prior is what
     # constrains omega_b h^2, so the "don't hand a parameter to a dataset that
     # cannot see it" rule is satisfied rather than bypassed.
@@ -74,7 +78,8 @@ BOUNDS = {
 LCDM = ["H0", "omch2"]
 W0WA = ["H0", "omch2", "w", "wa"]
 
-START = {"H0": 68.0, "omch2": 0.12, "w": -1.0, "wa": 0.0, "ombh2": 0.02237}
+START = {"H0": 68.0, "omch2": 0.12, "w": -1.0, "wa": 0.0, "ombh2": 0.02237,
+         "c": 1.0}
 
 DATASETS = {
     "bao": {
@@ -188,13 +193,18 @@ def hessian(f, theta0, h_rel=2e-3):
     return H
 
 
-def fit(model_name, free, ds_key, ppf=False, adaptive_hessian=False):
+def fit(model_name, free, ds_key, ppf=False, adaptive_hessian=False, builder=None):
     # ds_key may be a key into DATASETS (Stage 1b rows) or a dataset dict (Stage 2
     # CMB rows, which live in run_cmb_fits.py). Behaviour for a key is unchanged.
+    # `builder` lets another script (run_model_fit.py) swap the theory block in
+    # while keeping this fitting protocol -- same minimiser, same Hessian ladder,
+    # same PASS/BOUNDED/FLAT classification -- so a model fit and its control are
+    # produced by one implementation and are comparable by construction.
+    build_ = builder or build
     ds = DATASETS[ds_key] if isinstance(ds_key, str) else ds_key
     print("\n=== %s on %s  (k=%d: %s) ===" % (model_name, ds["label"], len(free),
                                              ", ".join(free)), flush=True)
-    model, n_data = build(free, ds["like"], ppf=ppf, n_extra=ds.get("n_extra", 0))
+    model, n_data = build_(free, ds["like"], ppf=ppf, n_extra=ds.get("n_extra", 0))
     obj = Objective(model, free)
 
     x0 = np.array([START[p] for p in free], dtype=float)
@@ -293,7 +303,7 @@ def fit(model_name, free, ds_key, ppf=False, adaptive_hessian=False):
                 unreliable[free[worst]] = kind
 
     # Per-likelihood chi2 at the minimum.
-    model2, _ = build(free, ds["like"], ppf=ppf)
+    model2, _ = build_(free, ds["like"], ppf=ppf)
     params = {p: float(v) for p, v in zip(free, theta)}
     model2.loglike(dict(FIXED, **params))
     chi2_parts = {name: -2.0 * float(like.logp())

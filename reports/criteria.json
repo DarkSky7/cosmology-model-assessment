@@ -3,7 +3,7 @@
     "model": "Lambda-CDM + w0waCDM controls fitted through the same harness; no candidate model assessed yet",
     "spec_revision": "cosmoviability 0.1 + stage2 CMB leg (2026-12-12)",
     "data_release": "DESI DR2 (arXiv:2503.14738 v3); Pantheon+ (M marg.); Planck-era compressed CMB priors (DESI Eq.A1/A2; CHW 2019)",
-    "date": "2026-12-15"
+    "date": "2026-12-16"
   },
   "criteria": [
     {

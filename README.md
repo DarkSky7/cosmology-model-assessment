@@ -49,14 +49,24 @@ D_A, c moves the BAO χ² by 553.6 (c=3 vs 2), c=0.8 (w(0)=−1.023) evaluates t
 −0.631459). Traps recorded: `get_can_support_params()` must list the knobs;
 `params_values_dict` carries only H0/mnu/ombh2/omch2/tau so a knob comes from
 `self.provider.get_param(...)`; Cobaya components take one positional info dict.
-First model this puts in front of the data: **HolographicDE (c)** — see `ROADMAP.md` Stage 5d.
+First model this puts in front of the data: **HolographicDE (c)** — see `ROADMAP.md` Stage
+5d. First fit, `scripts/run_model_fit.py` → `reports/holographic_de.{md,json}`, same fitting
+protocol as the controls (it imports `run_fit.fit` and swaps only the builder): Pantheon+
+(M marginalised) + DESI DR2 BAO gives **c = 0.989 ± 0.077**, H0 = 63.69 ± 1.13, omch2 =
+0.0874 ± 0.0064, χ² = 1412.715 (dof 1600), Δχ² = +3.461, ΔAIC +1.46, ΔBIC −3.92 against
+ΛCDM; BAO alone gives c = 0.932 ± 0.149 with H0 flagged FLAT. No verdict from it — C6b is
+still unmentioned and the errors are inverse-Hessian, not credible intervals. The first run
+of that fit was wrong in a way worth knowing: Cobaya's state cache is keyed on the params a
+component is *assigned*, and `c` arrives through `provider.get_param`, so χ² came back
+identical at c = 0.5, 1, 2, 3; verify check W3b now pins the fix.
 
 ## Verifying it
 
 ```bash
 .venv/Scripts/python.exe -m pytest -q          # 96 offline unit tests
 .venv/Scripts/python.exe scripts/run_fit.py    # Stage 1b control fits, ~70 s, 26 self-checks
-.venv/Scripts/python.exe scripts/verify_tabulated_theory.py  # Cobaya wrapper for non-CAMB models, 17 checks
+.venv/Scripts/python.exe scripts/verify_tabulated_theory.py  # Cobaya wrapper for non-CAMB models, 19 checks
+.venv/Scripts/python.exe scripts/run_model_fit.py  # HolographicDE(c) fit -> reports/holographic_de.md, ~30 s
 .venv/Scripts/python.exe scripts/verify_growth.py   # growth sector rung 0, 6 checks
 .venv/Scripts/python.exe scripts/run_growth_fit.py  # f*sigma8 fit + report, ~2.5 min
 .venv/Scripts/python.exe scripts/verify_cmb.py # CMB compression vs its published sources, 11 checks
@@ -84,6 +94,8 @@ cosmoviability/models.py      LCDM | HolographicDE (Li 2004 event horizon) | Tab
 cosmoviability/theory.py      CAMB Theory hook: a model's w(a) -> use_tabulated_w
 cosmoviability/cobaya_theory.py  Cobaya Theory wrapper: puts a non-CAMB-native model
                               (HolographicDE, TabulatedH) in front of the real likelihoods
+scripts/run_model_fit.py      HolographicDE(c) fit through that wrapper -> reports/holographic_de.{md,json}
+scripts/verify_tabulated_theory.py  W1-W7 wrapper checks (identity, same path, cache, crossing, refusal)
 cosmoviability/fitkit.py      chi2, analytic M marginalisation, Delta-chi2/AIC/BIC
                               (likelihoods themselves come from Cobaya, not this package)
 cosmoviability/rsd.py         f*sigma8 likelihood: analytic sigma8 marginalisation,

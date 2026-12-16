@@ -193,6 +193,34 @@ def w4_crossing():
     check("w(0) really is below -1 there", w0_model < -1.0, "w(0) = %.4f" % w0_model)
 
 
+def w3b_cache():
+    print("\nW3b CACHE — ONE model instance must see the knob change")
+    # The trap this pins: Cobaya caches a theory state on the params the component
+    # is assigned, and `c` arrives via the provider, not in params_values_dict. A
+    # fit measured 2026-12-16 returned an IDENTICAL chi2 at c = 0.5, 1, 2, 3 and
+    # walked to the prior edge on a surface that was flat by accident. Every check
+    # above builds a fresh model, so only this one can catch it.
+    from cobaya.model import get_model
+
+    info = theory_block(model="HolographicDE", knobs=["c"])
+    info["cosmoviability.cobaya_theory.TabulatedW"]["extra_args"] = {
+        "num_massive_neutrinos": 1}
+    params = dict(C1)
+    params["c"] = {"prior": {"min": 0.2, "max": 5.0}}
+    model = get_model({"output": None, "packages_path": PACKAGES, "theory": info,
+                       "likelihood": LIKES, "params": params, "debug": False})
+
+    def chi2(c):
+        return -2.0 * float(model.loglike(dict(C1, c=c))[0])
+
+    a, b, a2 = chi2(1.0), chi2(2.0), chi2(1.0)
+    print("    chi2 c=1 %.3f | c=2 %.3f | c=1 again %.3f" % (a, b, a2))
+    check("the same model instance sees c move (|dchi2| > 1)",
+          abs(b - a) > 1.0, "%.3f" % abs(b - a))
+    check("returning to a cached knob value reproduces it exactly",
+          abs(a2 - a) < 1e-9, "%.2e" % abs(a2 - a))
+
+
 def w5_no_double_count():
     print("\nW5 NO DOUBLE-COUNT — the model's Omega_m must come from CAMB densities")
     c = 2.0
@@ -243,6 +271,7 @@ if __name__ == "__main__":
     chi2_c2 = w2_same_path()
     w3_sensitivity(chi2_c2)
     w4_crossing()
+    w3b_cache()
     w5_no_double_count()
     w6_refusal()
     w7_dchi2()

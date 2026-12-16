@@ -398,6 +398,35 @@ Three things this cost, each a trap for the next person who writes a Cobaya theo
 Cost: ~4 s per likelihood evaluation path including SNe (1657 z) + BAO, i.e. the
 wrapper adds nothing measurable to the fit budget. Tests: 96 pass (+8 wrapper tests).
 
+**First fit through it — HolographicDE (c), 2026-12-16.** `scripts/run_model_fit.py`
+imports `run_fit.fit` and swaps only the `builder`, so minimiser, Hessian ladder and the
+PASS/BOUNDED/FLAT classification are the controls' own code. k=3 (H0, omch2, c) vs the
+ΛCDM control's k=2, prior c ∈ [0.2, 5] uniform (a stated choice), ombh2 h² = 0.02237
+fixed. `reports/holographic_de.{md,json}`:
+
+- **DESI DR2 BAO only (13)**: χ² 10.030 (dof 10), c = 0.932 ± 0.149, Ω_m = 0.2707,
+  H0 FLAGGED FLAT (not quoted); Δχ² = +0.251, ΔAIC −1.75, ΔBIC −2.31 vs the control.
+- **Pantheon+ (M marginalised) + DESI DR2 BAO (1670)**: χ² 1412.715 (dof 1600,
+  χ²/dof 0.883), H0 = 63.69 ± 1.13, omch2 = 0.0874 ± 0.0064, **c = 0.989 ± 0.077**,
+  Ω_m = 0.2706; Δχ² = +3.461, ΔAIC +1.46, ΔBIC −3.92.
+
+Read that honestly: c sits within 0.15σ of 1, and in this family c = 1 is *not* ΛCDM
+(w(0) = −0.887 at Ω_DE = 0.685) — so the one-parameter model lands near the data's
+preferred expansion rate without buying a decisive improvement: Δχ² of 3.5 for one extra
+parameter is ΔAIC +1.5 and ΔBIC −3.9. No verdict follows from it (C6b unmentioned), and
+no sampled posterior exists yet — the sigmas are inverse-Hessian, not credible intervals.
+
+**A bug this fit found, worth carrying:** the first run returned an IDENTICAL χ² at
+c = 0.5, 1, 2 and 3, and the optimiser walked to the prior edge on a surface that was
+flat by accident. Cause: Cobaya caches a theory state on the *params the component is
+assigned*, and `c` reaches the wrapper via `provider.get_param` rather than through
+`params_values_dict`, so neither the wrapper's own state cache nor its helper's
+(`CambTransfers`) was keyed on it. Fixed by overriding `check_cache_and_compute` to clear
+both caches when the knob values move; verify check **W3b** now pins it (one model
+instance, χ² at c=1 1535.944 vs c=2 2414.670, and c=1 again reproduces 1535.944 exactly).
+Every earlier wrapper check built a fresh model per point, which is exactly why none of
+them could see it.
+
 ---
 
 ## Running total (token spend, off-peak)

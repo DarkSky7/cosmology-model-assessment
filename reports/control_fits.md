@@ -118,4 +118,4 @@ C6a (linear growth amplitude) is measured in reports/growth.md; this background-
 - ppshoes_bao|w0wa: SNe chi2/point 0.880 within [0.85,0.95] (measured baseline 0.902) — PASS (0.8797)
 - C5: SNe-sample variation in w0 reported (both samples fitted) — PASS (3.0000)
 
-Wall time: 91 s.
+Wall time: 81 s.
