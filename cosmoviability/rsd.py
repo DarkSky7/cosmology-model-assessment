@@ -146,6 +146,43 @@ def load_kp2018(path=None):
                             "Table II (63 RSD points, 2006-2018)")
 
 
+DESI_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "data", "rsd", "desi_dr1_fsigma8.csv")
+
+
+def load_desi_dr1(path=None):
+    """Load the six DESI DR1 full-shape f*sigma8 measurements (arXiv:2411.12021v5).
+
+    Extracted from Appendix A of the paper's PDF by scripts/extract_desi_rsd_table.py
+    (no retyping).  Two caveats, carried from the CSV header:
+      * only the DIAGONAL of the published covariance is kept (bins are correlated);
+      * the quoted number is the ShapeFit-compressed f*sigma8 (s8 convention, paper
+        Eq. 4.10), which Table 9 notes carries the m-correction factor.
+    A modern anchor for the growth SHAPE; not a drop-in sigma8-normalised compilation.
+    """
+    path = path or DESI_DEFAULT
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if line.startswith("#") or not line.strip():
+                continue
+            rows.append(line.rstrip())
+    reader = csv.DictReader(rows)
+    tr, z, v, s = [], [], [], []
+    for r in reader:
+        tr.append(r["tracer"].strip())
+        z.append(float(r["z_eff"]))
+        v.append(float(r["fsigma8"]))
+        s.append(float(r["sigma"]))
+    if len(z) != 6:
+        raise ValueError("%s: expected 6 DESI DR1 bins, found %d" % (path, len(z)))
+    order = np.argsort(z, kind="stable")
+    return RSDSample(np.array(z)[order], np.array(v)[order], np.array(s)[order],
+                     [tr[i] for i in order], np.array([2024] * len(z)),
+                     source="DESI 2024 V (DR1 full-shape), arXiv:2411.12021v5, "
+                            "Appendix A ShapeFit+BAO datavector (6 bins, diagonal errors)")
+
+
 def growth_shape(background, z):
     """g(z) = f(z) D(z)/D(0) -- the sigma8-independent shape of f*sigma8(z).
 

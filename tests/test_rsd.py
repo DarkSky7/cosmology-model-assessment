@@ -108,6 +108,20 @@ def test_omega_m_round_trip():
         check("unreachable Omega_m is refused", False, "no exception")
 
 
+def test_desi_dr1_dataset():
+    """The DESI DR1 loader: 6 bins, ascending z, spot values pinned to the paper's
+    Appendix A datavector, positive diagonal sigmas."""
+    d = rsd.load_desi_dr1()
+    check("DESI DR1 has 6 bins", len(d) == 6, str(len(d)))
+    check("DESI DR1 bins ascending in z", bool(np.all(np.diff(d.z) > 0)))
+    check("DESI DR1 tracers in order",
+          d.dataset == ["BGS", "LRG1", "LRG2", "LRG3", "ELG2", "QSO"], str(d.dataset))
+    check("DESI DR1 BGS spot value 0.396326", abs(d.fsigma8[0] - 0.396326) < 1e-6)
+    check("DESI DR1 QSO spot value 0.436849", abs(d.fsigma8[-1] - 0.436849) < 1e-6)
+    check("DESI DR1 sigmas positive", bool(np.all(d.sigma > 0)))
+    check("DESI DR1 source names the paper", "2411.12021" in d.source, d.source)
+
+
 if __name__ == "__main__":
     test_growth_shape_is_amplitude_free()
     test_marginalisation_matches_bruteforce()
@@ -115,5 +129,6 @@ if __name__ == "__main__":
     test_dataset_shape_and_split()
     test_mahalanobis_identity_covariance()
     test_omega_m_round_trip()
+    test_desi_dr1_dataset()
     print("\n%d failed" % len(FAILED))
     sys.exit(0 if not FAILED else 1)

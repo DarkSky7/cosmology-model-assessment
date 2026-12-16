@@ -35,7 +35,7 @@
     {
       "id": "C6a",
       "status": "SOLVED",
-      "evidence": "rsd.py + run_growth_fit.py: 63 RSD points; Omega_m=0.2739, sigma8=0.7794 vs published 0.28/0.78; Planck15 tension 6.06 -> 1.69 sigma (full -> latest, ours; theirs 4.97 -> 0.94); verify_growth.py 6 checks",
+      "evidence": "rsd.py + run_growth_fit.py: 63 RSD points; Omega_m=0.2739, sigma8=0.7794 vs published 0.28/0.78; Planck15 tension 6.06 -> 1.69 sigma (full -> latest, ours; theirs 4.97 -> 0.94); verify_growth.py 6 checks; second dataset DESI DR1 full-shape 6 bins: Omega_m=0.3090, sigma8=0.8292 (DESI published 0.296/0.841)",
       "note": "linear growth amplitude only: no lensing, no C_l spectra, no scale dependence -- that is C6b, which stays UNMENTIONED",
       "measured": 0.2738722596872949
     },

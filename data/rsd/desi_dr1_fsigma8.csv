@@ -1,0 +1,13 @@
+# DESI DR1 full-shape f*sigma8, ShapeFit+BAO compressed datavector
+# source: DESI 2024 V, arXiv:2411.12021v5, Appendix A (baseline: ShapeFit + BAO reconstruction)
+# extracted from the PDF text by scripts/extract_desi_rsd_table.py (not retyped)
+# sha256(pdftotext text) = 81489da432dfadcc5ac9f28a579d55bdbbeaf2db77c5cbc53d737e19100e54cd
+# caveats: DIAGONAL errors only (published bins are correlated); f*sigma8 is the
+# ShapeFit-compressed parameter (s8 convention, paper Eq. 4.10); no AP fiducial correction.
+tracer,z_eff,fsigma8,sigma,cov_diag_x1e4,year
+BGS,0.30,0.396326,0.089958,80.924891,2024
+LRG1,0.51,0.547632,0.059401,35.284297,2024
+LRG2,0.71,0.479541,0.048022,23.061044,2024
+LRG3,0.92,0.438454,0.041245,17.011310,2024
+ELG2,1.32,0.372661,0.034368,11.811326,2024
+QSO,1.49,0.436849,0.045857,21.028703,2024

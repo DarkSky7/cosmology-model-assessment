@@ -368,6 +368,12 @@ def _c6a_row(growth):
               full.get("tension_sigma_ours", float("nan")),
               late.get("tension_sigma_ours", float("nan")),
               ten.get("full", float("nan")), ten.get("late", float("nan"))))
+    desi = (growth.get("desi") or {}).get("fit")
+    if desi:
+        ev += ("; second dataset DESI DR1 full-shape %s bins: Omega_m=%.4f, sigma8=%.4f "
+               "(DESI published 0.296/0.841)" % (desi.get("n", "?"),
+                                                 desi.get("omega_m", float("nan")),
+                                                 desi.get("sigma8", float("nan"))))
     row = {"id": "C6a", "status": "SOLVED", "evidence": ev,
            "note": "linear growth amplitude only: no lensing, no C_l spectra, no scale "
                    "dependence -- that is C6b, which stays UNMENTIONED"}

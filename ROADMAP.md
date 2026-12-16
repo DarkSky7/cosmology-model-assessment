@@ -338,6 +338,22 @@ The deliberate, tested spec change Stage 5 left as Mike's call. On his go-ahead:
 Ledger now: C1–C5, **C6a**, C7–C9 SOLVED; **C6b UNMENTIONED**; verdict still
 `no_verdict_criterion_unmentioned` (C6b is the row that forces it).
 
+## Stage 5c — second, modern growth dataset: DESI DR1 full-shape   ✅ 2026-12-15
+
+`data/rsd/desi_dr1_fsigma8.csv` — the f·σ8 entry of the ShapeFit+BAO compressed datavector
+from **DESI 2024 V, arXiv:2411.12021v5, Appendix A**, parsed from the PDF by
+`scripts/extract_desi_rsd_table.py` (6-row count, tracer order, spot values and ascending z
+asserted; sha in the header). Loader `rsd.load_desi_dr1()` (6 bins, BGS→QSO). `run_growth_fit.py`
+fits it in the same harness; `reports/growth.md` has a "Second dataset" section.
+
+Measured: **Ω_m = 0.309 (+0.137/−0.092), σ8 = 0.829, χ²/dof = 1.08, Planck15 tension
+0.09σ**. Anchor: DESI's own ΛCDM numbers from the same paper are Ω_m = 0.296 ± 0.010,
+σ8 = 0.841 ± 0.034 (full-modelling + BAO; a different estimator) — ours sit 1.3σ and
+0.3σ away, the order-of-magnitude check passing. Caveats carried in the CSV header: only
+the published covariance's diagonal (bins are correlated), f·σ8 is the ShapeFit-compressed
+parameter (s8 convention, Eq. 4.10), no AP fiducial correction. Tests: 88 pass (+1 for the
+loader). Ledger rebuilt: C6a evidence now names both datasets; verdict unchanged.
+
 ---
 
 ## Running total (token spend, off-peak)

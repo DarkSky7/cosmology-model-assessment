@@ -26,7 +26,9 @@ Table II — machine-extracted from the PDF, not retyped), computed by CAMB on t
 run as the background. It reproduces the published fit: Omega_m = 0.274, sigma8 = 0.779
 against their 0.28 / 0.78, and the published collapse of the Planck15 tension with
 publication year (ours 6.06 -> 1.69 sigma for the 20 most recent points; theirs
-4.97 -> 0.94). **C6 is split (2026-12-15)**: C6a (linear growth amplitude, this
+4.97 -> 0.94). A **second, modern dataset** was added 2026-12-15 —
+DESI DR1 full-shape f·σ8, 6 bins from arXiv:2411.12021v5 Appendix A (parsed from the PDF):
+Ω_m = 0.309, σ8 = 0.829 against DESI's published 0.296 / 0.841. **C6 is split (2026-12-15)**: C6a (linear growth amplitude, this
 result) is SOLVED, C6b (lensing, spectra, scale dependence) stays UNMENTIONED — the
 verdict is unchanged. The split is in `refusals.py`, `docs/CRITERIA.md` and
 `tests/test_refusals.py`.
@@ -68,6 +70,7 @@ cosmoviability/fitkit.py      chi2, analytic M marginalisation, Delta-chi2/AIC/B
                               (likelihoods themselves come from Cobaya, not this package)
 cosmoviability/rsd.py         f*sigma8 likelihood: analytic sigma8 marginalisation,
                               publication-year split, tension metric, growth shape
+scripts/extract_desi_rsd_table.py  DESI DR1 f*sigma8 (arXiv:2411.12021v5 App.A) PDF -> CSV
 data/rsd/kp2018_fsigma8.csv   63-point RSD compilation, machine-extracted from the PDF
 scripts/run_fit.py            control fits + 26 self-checks -> reports/control_fits.{md,json}
 scripts/extract_rsd_table.py  PDF -> CSV (count, index continuity, spot values asserted)
