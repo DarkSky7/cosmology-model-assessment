@@ -468,6 +468,37 @@ Three things this ingest fixed, each a real defect rather than a preference:
 
 ---
 
+## Queue triage — "a paper is not a candidate", enforced (2026-12-16)
+
+`docs/SPACE.md` declares the invariant; the discovery keyword rule was violating it. Of the
+15 `deferred` candidates, **12 were not model specifications**: reviews, reanalyses of
+w0waCDM, forecasting studies, and constraints papers on the axion-EDE model defined
+elsewhere. Counting them as "the queue" overstated coverage by 5x.
+
+`scripts/triage_queue.py` + `data/queue-triage.json` (decisions made from the stored
+*abstract*, one reason each, recorded in the candidate's `notes` and `last_error`):
+
+| kept as model specs (deferred, reviewed family) | why |
+|---|---|
+| **2504.15190** thawing quintessence, curved background (quintessence) | explicit w(a) forms + a realistic scalar field; background-carryable through the tabulated-w bridge (curvature part would have to be dropped and said out loud). **Next implementation target.** |
+| **2507.03743** bimetric gravity (modified_gravity) | a definite H(z), but set by bimetric parameters — not a w(a) table; needs its own knob set. |
+| **0708.1817** CPL + `w0+wa z/(1+z)^2` with Ω_k (parametrisation_study) | a genuine non-CPL w(z), but the harness's theory block is flat (Ω_k is sampled nowhere) and its data are the 2007 Gold+ESSENCE sets. Lowest priority. |
+
+Refused, with the reason attached: 2504.04417 (BAO-bin reanalysis of w0waCDM), 2606.21826
+(review), 2404.18579 (w0waCDM + pre-recombination H0 resolutions), 2606.19090 / 2505.08051 /
+2507.23355 (constraints on axion EDE — no new spec, and EDE is pre-recombination physics a
+background-only w(a) harness cannot represent), 2412.12905 (Ω_m-tension/systematics
+analysis), 2405.03933 (parametrisation critique), 1503.07690 (void-counting forecast),
+2108.06089 (an *ensemble* of thawing k-essence models, not one spec — its own output is a
+relation between w0 and wa), astro-ph/0611775 (2006 parametrisation comparison), 2604.03756
+(LCDM/w0CDM/w0waCDM with A_L, Planck PR3 vs PR4).
+
+Queue after triage: **evaluated 4, deferred 3, refused 12**. The triage script refuses to
+run at all if any non-evaluated candidate has no decision, so a future discovery run cannot
+silently leave un-reviewed rows in the queue.
+
+---
+
 ## Running total (token spend, off-peak)
 
 | stage | status | effort | projected $ | actual $ |

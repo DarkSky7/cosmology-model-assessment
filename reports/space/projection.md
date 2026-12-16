@@ -8,7 +8,7 @@ A navigable, high-dimensional record of every fitness measure this harness has p
 
 A **queue of public papers** feeds it: `scripts/refresh_queue.py` verifies each arXiv ID against the live API before storing it, and only papers that *propose a model* spawn candidates — data releases, priors, methods and anchors are inputs, not candidates.
 
-**Queue:** `deferred` 15, `evaluated` 4
+**Queue:** `deferred` 3, `evaluated` 4, `refused` 12
 
 ## Why this space has many dimensions, and cannot have one
 

@@ -95,6 +95,7 @@ cosmoviability/theory.py      CAMB Theory hook: a model's w(a) -> use_tabulated_
 cosmoviability/cobaya_theory.py  Cobaya Theory wrapper: puts a non-CAMB-native model
                               (HolographicDE, TabulatedH) in front of the real likelihoods
 scripts/run_model_fit.py      HolographicDE(c) fit through that wrapper -> reports/holographic_de.{md,json}
+scripts/triage_queue.py       apply data/queue-triage.json: refuse papers, keep real model specs
 scripts/verify_tabulated_theory.py  W1-W7 wrapper checks (identity, same path, cache, crossing, refusal)
 cosmoviability/fitkit.py      chi2, analytic M marginalisation, Delta-chi2/AIC/BIC
                               (likelihoods themselves come from Cobaya, not this package)

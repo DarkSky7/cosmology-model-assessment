@@ -3624,11 +3624,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "How much has DESI dark energy evolved since DR1?",
-    "notes": "discovered from arXiv 2504.04417; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2504.04417; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: a Letter re-analysing DESI DR1/DR2 BAO within w0waCDM (fluctuations in individual BAO bins, LRG1/ELG1 outliers). No new model is specified -- w0waCDM is already evaluated (w0wa_cpl) and this is a data-systematics note.",
     "priority": -1,
     "slug": "2504.04417",
     "source_arxiv_id": "2504.04417",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3639,11 +3639,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Dark Energy in the DESI Era: A Brief Review of Evidence, Beyond-$\u039b$CDM Interpretations, and Tensions",
-    "notes": "discovered from arXiv 2606.21826; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2606.21826; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: an explicit review ('A Brief Review of Evidence, Beyond-LCDM Interpretations, and Tensions'). It surveys interacting DE, non-minimal coupling and non-standard dark matter without specifying one model.",
     "priority": -1,
     "slug": "2606.21826",
     "source_arxiv_id": "2606.21826",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3654,11 +3654,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Dark energy in light of recent DESI BAO and Hubble tension",
-    "notes": "discovered from arXiv 2404.18579; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2404.18579; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: an MCMC reanalysis of w0waCDM with pre-recombination resolutions of the Hubble tension. The model is w0waCDM (already evaluated); the added physics is early-universe, outside a background-only w(a) harness.",
     "priority": -1,
     "slug": "2404.18579",
     "source_arxiv_id": "2404.18579",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3669,11 +3669,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Resolving the Hubble Tension in the Early Dark Energy Framework with JWST and DESI Data",
-    "notes": "discovered from arXiv 2606.19090; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2606.19090; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: constraints on the canonical axion EDE model (defined elsewhere, e.g. Poulin et al. 2019) using Planck/ACT/SPT + DESI + JWST UVLF. Two independent reasons it is not a candidate here: it specifies no new model, and EDE acts pre-recombination (H(z) near equality) which a flat-universe tabulated-w(a) bridge cannot represent honestly.",
     "priority": -1,
     "slug": "2606.19090",
     "source_arxiv_id": "2606.19090",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3684,11 +3684,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Impact of ACT DR6 and DESI DR2 for Early Dark Energy and the Hubble tension",
-    "notes": "discovered from arXiv 2505.08051; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2505.08051; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: an update of constraints on the same axion EDE model with ACT DR6 + DESI DR2 (+ profile-likelihood prior-volume analysis). Constraints, not a specification; pre-recombination physics, same as 2606.19090.",
     "priority": -1,
     "slug": "2505.08051",
     "source_arxiv_id": "2505.08051",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3699,11 +3699,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "DESI and SNe: Dynamical Dark Energy, $\u03a9_m$ Tension or Systematics?",
-    "notes": "discovered from arXiv 2412.12905; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2412.12905; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: an analysis arguing the DESI+SNe preference is an Omega_m tension / systematics problem (DES SNe discrepant with DESI at 3.4 sigma). It proposes no model and re-derives Omega_m inside w0waCDM.",
     "priority": -1,
     "slug": "2412.12905",
     "source_arxiv_id": "2412.12905",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3714,11 +3714,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "SPT-3G D1: Axion Early Dark Energy with CMB experiments and DESI",
-    "notes": "discovered from arXiv 2507.23355; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2507.23355; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: SPT-3G D1 constraints on axion EDE (f_EDE < 0.12 at 95% CL from SPT alone, etc.). Same model as 2606.19090 / 2505.08051 and the same two objections: no new specification, pre-recombination physics.",
     "priority": -1,
     "slug": "2507.23355",
     "source_arxiv_id": "2507.23355",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3729,11 +3729,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Assessing observational constraints on dark energy",
-    "notes": "discovered from arXiv 2405.03933; family assigned by keyword rule 'parameterization'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2405.03933; family assigned by keyword rule 'parameterization'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: a parametrisation critique -- it shows NEC-satisfying quintessence predicts the same (w0, wa) sector that w0waCDM fits, and explains the contour shape by an approximate degeneracy. It lists model classes rather than specifying one.",
     "priority": -1,
     "slug": "2405.03933",
     "source_arxiv_id": "2405.03933",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3744,7 +3744,7 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Physical vs phantom dark energy after DESI: thawing quintessence in a curved background",
-    "notes": "discovered from arXiv 2504.15190; family assigned by keyword rule 'quintessence'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2504.15190; family assigned by keyword rule 'quintessence'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [model_spec]: Model specification: thawing quintessence (parametric and realistic scalar-field w(a)) in a curved background, argued to fit DESI-era data as well as w0waCDM in flat LCDM. Highest-priority implementation target: a thawing-quintessence w(a) is a background H(z) this harness can carry through the tabulated-w bridge (the curvature part would be dropped, and that omission has to be stated in any report).",
     "priority": -1,
     "slug": "2504.15190",
     "source_arxiv_id": "2504.15190",
@@ -3759,7 +3759,7 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Dark energy and cosmic curvature: Monte-Carlo Markov Chain approach",
-    "notes": "discovered from arXiv 0708.1817; family assigned by keyword rule 'parameterization'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 0708.1817; family assigned by keyword rule 'parameterization'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [model_spec]: Model specification: fits two explicit w(z) forms -- CPL w0+wa z/(1+z) and w0+wa z/(1+z)^2 -- jointly with cosmic curvature Omega_k. The non-CPL form is a genuine alternative to w0wa_cpl, but: (a) the harness's theory block is flat (Omega_k is not a sampled parameter anywhere), and (b) its data are the 2007 Gold+ESSENCE supernova sets, superseded by Pantheon+. Lowest priority of the three kept specs.",
     "priority": -1,
     "slug": "0708.1817",
     "source_arxiv_id": "0708.1817",
@@ -3774,22 +3774,22 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Counting voids to probe dark energy",
-    "notes": "discovered from arXiv 1503.07690; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 1503.07690; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: a Fisher-matrix forecast for counting voids as a dark-energy probe, assuming the CPL form. A forecasting study of a new observable, not a model; and the observable is not one this harness can compute.",
     "priority": -1,
     "slug": "1503.07690",
     "source_arxiv_id": "1503.07690",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
     "created_utc": "2026-12-13T04:21:03Z",
     "declares_perturbations": null,
-    "family": "unclassified",
+    "family": "modified_gravity",
     "id": 14,
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Bimetric gravity improves the fit to DESI BAO and eases the Hubble tension",
-    "notes": "discovered from arXiv 2507.03743; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2507.03743; family assigned by keyword rule (no keyword matched). FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [model_spec]: Model specification: bimetric gravity (a specific modified-gravity H(z) that yields phantom dark energy without a scalar-field EOS), contrasted against w0waCDM on DESI DR2 + CMB + SNe. Not a w(a) family in the tabulated-w sense -- its H(z) is set by the bimetric parameters, so implementing it needs an H(z) function and its own knob set, not a w(a) table alone.",
     "priority": -1,
     "slug": "2507.03743",
     "source_arxiv_id": "2507.03743",
@@ -3804,11 +3804,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Accelerating cosmologies tested by distance measures",
-    "notes": "discovered from arXiv astro-ph/0611775; family assigned by keyword rule 'modified gravity'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv astro-ph/0611775; family assigned by keyword rule 'modified gravity'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: a 2006 comparison of LambdaCDM, three wCDM variants and DGP against Gold/Platinum supernovae and the CMB shift parameter. All five models fit comparably; the w(a) variants are the standard ones, DGP is defined elsewhere, and the data are two decades superseded.",
     "priority": -1,
     "slug": "astro-ph-0611775",
     "source_arxiv_id": "astro-ph/0611775",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3819,11 +3819,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Is the $w_0w_a$CDM cosmological parameterization evidence for dark energy dynamics partially caused by the excess smoothing of Planck PR4 CMB anisotropy data?",
-    "notes": "discovered from arXiv 2604.03756; family assigned by keyword rule 'parameterization'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2604.03756; family assigned by keyword rule 'parameterization'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Paper is not a candidate: a parameterisation study of LCDM / w0CDM / w0waCDM with and without a varying lensing consistency parameter A_L, comparing Planck PR3 vs PR4. No new model; the question is whether the CMB data themselves bias the parametrisation fit.",
     "priority": -1,
     "slug": "2604.03756",
     "source_arxiv_id": "2604.03756",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -3834,11 +3834,11 @@
     "is_nested_in_lcdm": null,
     "n_free_params": null,
     "name": "Statistics of Thawing K-essence Dark Energy Models",
-    "notes": "discovered from arXiv 2108.06089; family assigned by keyword rule 'kinetic'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt.",
+    "notes": "discovered from arXiv 2108.06089; family assigned by keyword rule 'kinetic'. FAMILY IS A KEYWORD HEURISTIC, NOT A READING: it must be reviewed by a human before it is used to stratify anything, and the configuration space therefore classes by MODEL rather than by family. No implementation exists in this pipeline, so the candidate is expected to be 'deferred' after the first evaluation attempt. TRIAGE 2026-12-16 [refused]: Not one candidate: an ENSEMBLE study of thawing k-essence -- Taylor coefficients of L(phi, X) drawn from random matrices, screened by negative pressure and sub-horizon stability, then fitted to CPL. Its own result is a distribution and a relation w_a ~ -1.42 (Omega_m/0.3)^0.64 (1+w0), not a single model specification. Evaluating it would mean picking one member arbitrarily.",
     "priority": -1,
     "slug": "2108.06089",
     "source_arxiv_id": "2108.06089",
-    "state": "deferred"
+    "state": "refused"
    },
    {
     "attempts": 0,
@@ -4174,7 +4174,7 @@
     "status": "NOT_APPLICABLE"
    }
   ],
-  "exported_utc": "2026-12-16T17:15:21Z",
+  "exported_utc": "2026-12-16T17:17:22Z",
   "measurements": [
    {
     "candidate_id": 1,
@@ -7749,12 +7749,16 @@
   ],
   "queue": [
    {
-    "n": 15,
+    "n": 3,
     "state": "deferred"
    },
    {
     "n": 4,
     "state": "evaluated"
+   },
+   {
+    "n": 12,
+    "state": "refused"
    }
   ],
   "refusals": [],

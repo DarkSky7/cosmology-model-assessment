@@ -1,0 +1,85 @@
+{
+  "_comment": [
+    "Triage of the candidates that discovery swept in. The invariant is docs/SPACE.md's:",
+    "A PAPER IS NOT A CANDIDATE -- only a model specification is. Discovery matches keywords,",
+    "so it enqueued reviews, reanalyses, forecasts and constraints papers as if they were",
+    "models. Each decision below was made by reading the stored abstract (never the title",
+    "alone), and every decision says which kind of thing the paper is.",
+    "",
+    "verdict = refused     : not a model specification; reason says what it is instead",
+    "verdict = model_spec  : a definite model this harness could in principle evaluate;",
+    "                        family is the reviewed family (overrides the keyword guess)",
+    "",
+    "A candidate with NO decision here makes scripts/triage_queue.py exit non-zero, so a",
+    "future discovery run cannot quietly leave un-reviewed rows in the queue.",
+    "",
+    "Two verdicts are NOT reachable from here on purpose: 'evaluated' needs an actual fit,",
+    "and 'queued' would claim someone is about to implement it."
+  ],
+  "triaged_utc": "2026-12-16",
+  "decisions": {
+    "2504.04417": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: a Letter re-analysing DESI DR1/DR2 BAO within w0waCDM (fluctuations in individual BAO bins, LRG1/ELG1 outliers). No new model is specified -- w0waCDM is already evaluated (w0wa_cpl) and this is a data-systematics note."
+    },
+    "2606.21826": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: an explicit review ('A Brief Review of Evidence, Beyond-LCDM Interpretations, and Tensions'). It surveys interacting DE, non-minimal coupling and non-standard dark matter without specifying one model."
+    },
+    "2404.18579": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: an MCMC reanalysis of w0waCDM with pre-recombination resolutions of the Hubble tension. The model is w0waCDM (already evaluated); the added physics is early-universe, outside a background-only w(a) harness."
+    },
+    "2606.19090": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: constraints on the canonical axion EDE model (defined elsewhere, e.g. Poulin et al. 2019) using Planck/ACT/SPT + DESI + JWST UVLF. Two independent reasons it is not a candidate here: it specifies no new model, and EDE acts pre-recombination (H(z) near equality) which a flat-universe tabulated-w(a) bridge cannot represent honestly."
+    },
+    "2505.08051": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: an update of constraints on the same axion EDE model with ACT DR6 + DESI DR2 (+ profile-likelihood prior-volume analysis). Constraints, not a specification; pre-recombination physics, same as 2606.19090."
+    },
+    "2507.23355": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: SPT-3G D1 constraints on axion EDE (f_EDE < 0.12 at 95% CL from SPT alone, etc.). Same model as 2606.19090 / 2505.08051 and the same two objections: no new specification, pre-recombination physics."
+    },
+    "2412.12905": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: an analysis arguing the DESI+SNe preference is an Omega_m tension / systematics problem (DES SNe discrepant with DESI at 3.4 sigma). It proposes no model and re-derives Omega_m inside w0waCDM."
+    },
+    "2405.03933": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: a parametrisation critique -- it shows NEC-satisfying quintessence predicts the same (w0, wa) sector that w0waCDM fits, and explains the contour shape by an approximate degeneracy. It lists model classes rather than specifying one."
+    },
+    "0708.1817": {
+      "verdict": "model_spec",
+      "family": "parametrisation_study",
+      "reason": "Model specification: fits two explicit w(z) forms -- CPL w0+wa z/(1+z) and w0+wa z/(1+z)^2 -- jointly with cosmic curvature Omega_k. The non-CPL form is a genuine alternative to w0wa_cpl, but: (a) the harness's theory block is flat (Omega_k is not a sampled parameter anywhere), and (b) its data are the 2007 Gold+ESSENCE supernova sets, superseded by Pantheon+. Lowest priority of the three kept specs."
+    },
+    "1503.07690": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: a Fisher-matrix forecast for counting voids as a dark-energy probe, assuming the CPL form. A forecasting study of a new observable, not a model; and the observable is not one this harness can compute."
+    },
+    "2504.15190": {
+      "verdict": "model_spec",
+      "family": "quintessence",
+      "reason": "Model specification: thawing quintessence (parametric and realistic scalar-field w(a)) in a curved background, argued to fit DESI-era data as well as w0waCDM in flat LCDM. Highest-priority implementation target: a thawing-quintessence w(a) is a background H(z) this harness can carry through the tabulated-w bridge (the curvature part would be dropped, and that omission has to be stated in any report)."
+    },
+    "2108.06089": {
+      "verdict": "refused",
+      "reason": "Not one candidate: an ENSEMBLE study of thawing k-essence -- Taylor coefficients of L(phi, X) drawn from random matrices, screened by negative pressure and sub-horizon stability, then fitted to CPL. Its own result is a distribution and a relation w_a ~ -1.42 (Omega_m/0.3)^0.64 (1+w0), not a single model specification. Evaluating it would mean picking one member arbitrarily."
+    },
+    "2507.03743": {
+      "verdict": "model_spec",
+      "family": "modified_gravity",
+      "reason": "Model specification: bimetric gravity (a specific modified-gravity H(z) that yields phantom dark energy without a scalar-field EOS), contrasted against w0waCDM on DESI DR2 + CMB + SNe. Not a w(a) family in the tabulated-w sense -- its H(z) is set by the bimetric parameters, so implementing it needs an H(z) function and its own knob set, not a w(a) table alone."
+    },
+    "astro-ph-0611775": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: a 2006 comparison of LambdaCDM, three wCDM variants and DGP against Gold/Platinum supernovae and the CMB shift parameter. All five models fit comparably; the w(a) variants are the standard ones, DGP is defined elsewhere, and the data are two decades superseded."
+    },
+    "2604.03756": {
+      "verdict": "refused",
+      "reason": "Paper is not a candidate: a parameterisation study of LCDM / w0CDM / w0waCDM with and without a varying lensing consistency parameter A_L, comparing Planck PR3 vs PR4. No new model; the question is whether the CMB data themselves bias the parametrisation fit."
+    }
+  }
+}
